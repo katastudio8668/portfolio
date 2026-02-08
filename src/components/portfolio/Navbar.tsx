@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Globe } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const navKeys = [
@@ -76,6 +77,9 @@ const Navbar = () => {
             <Globe size={15} />
             <span className="uppercase font-mono text-xs">{lang === "vi" ? "EN" : "VI"}</span>
           </button>
+
+          {/* Theme toggle */}
+          <ThemeToggle />
         </div>
 
         {/* Mobile: lang + toggle */}
@@ -87,6 +91,7 @@ const Navbar = () => {
             <Globe size={14} />
             <span className="uppercase font-mono">{lang === "vi" ? "EN" : "VI"}</span>
           </button>
+          <ThemeToggle className="!w-8 !h-8" />
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="text-foreground p-2"
