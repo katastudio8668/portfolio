@@ -1,44 +1,121 @@
-import { motion } from "framer-motion";
-import { ArrowDown, Mail } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, Mail, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useEffect, useState, useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
+import MagneticButton from "./MagneticButton";
+import GradientOrbs from "./GradientOrbs";
+
+const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const current = texts[currentIndex];
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          setDisplayed(current.slice(0, displayed.length + 1));
+          if (displayed.length === current.length) {
+            setTimeout(() => setIsDeleting(true), 2000);
+          }
+        } else {
+          setDisplayed(current.slice(0, displayed.length - 1));
+          if (displayed.length === 0) {
+            setIsDeleting(false);
+            setCurrentIndex((prev) => (prev + 1) % texts.length);
+          }
+        }
+      },
+      isDeleting ? 40 : 80
+    );
+    return () => clearTimeout(timeout);
+  }, [displayed, isDeleting, currentIndex, texts]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      <motion.span
+        animate={{ opacity: [1, 0] }}
+        transition={{ duration: 0.6, repeat: Infinity }}
+        className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle"
+      />
+    </span>
+  );
+};
 
 const HeroSection = () => {
   const { t } = useLanguage();
+  const containerRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
     <section
       id="home"
+      ref={containerRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
-      </div>
+      {/* Parallax background */}
+      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60 scale-110" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background" />
+      </motion.div>
 
-      {/* Floating particles */}
-      {[...Array(20)].map((_, i) => (
+      <GradientOrbs variant="mixed" />
+
+      {/* Floating particles with variety */}
+      {[...Array(30)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute w-1 h-1 rounded-full bg-primary/40"
+          className={`absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
           style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-          animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2] }}
-          transition={{ duration: 3 + Math.random() * 4, repeat: Infinity, delay: Math.random() * 3 }}
+          animate={{
+            y: [0, -(20 + Math.random() * 40), 0],
+            x: [0, (Math.random() - 0.5) * 30, 0],
+            opacity: [0.1, 0.8, 0.1],
+          }}
+          transition={{
+            duration: 3 + Math.random() * 5,
+            repeat: Infinity,
+            delay: Math.random() * 4,
+          }}
         />
       ))}
 
       {/* Content */}
-      <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
+      <motion.div
+        className="relative z-10 text-center max-w-4xl mx-auto px-4"
+        style={{ y: contentY, opacity }}
+      >
         <motion.div
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          initial={{ scale: 0, rotate: -180 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           className="mb-8 inline-block"
         >
-          <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-primary/50 glow-primary mx-auto">
-            <img src={avatar} alt="Tài Trần" className="w-full h-full object-cover" />
+          <div className="relative">
+            <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-primary/50 glow-primary mx-auto">
+              <img src={avatar} alt="Tài Trần" className="w-full h-full object-cover" />
+            </div>
+            {/* Rotating ring */}
+            <motion.div
+              className="absolute -inset-3 rounded-full border border-dashed border-primary/30"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.div
+              className="absolute -inset-6 rounded-full border border-dashed border-accent/20"
+              animate={{ rotate: -360 }}
+              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+            />
           </div>
         </motion.div>
 
@@ -46,15 +123,15 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-muted-foreground text-lg mb-4 font-mono"
+          className="text-muted-foreground text-lg mb-4 font-mono-code"
         >
           {t("hero.greeting")}
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.7 }}
+          initial={{ opacity: 0, y: 30, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.5, duration: 0.7, type: "spring" }}
           className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-gradient-primary"
         >
           {t("hero.name")}
@@ -64,9 +141,12 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
-          className="text-xl md:text-3xl font-semibold text-foreground mb-6"
+          className="text-xl md:text-3xl font-semibold text-foreground mb-2"
         >
-          {t("hero.title")}
+          <TypingText
+            texts={["Senior Web Developer", "Frontend Engineer", "Full-stack Developer", "UI/UX Enthusiast"]}
+            className="text-gradient-accent"
+          />
         </motion.h2>
 
         <motion.p
@@ -84,28 +164,59 @@ const HeroSection = () => {
           transition={{ delay: 1.1, duration: 0.6 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <a
+          <MagneticButton
+            as="a"
             href="#projects"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all glow-primary"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all glow-primary group"
           >
             {t("hero.cta.projects")}
-          </a>
-          <a
+            <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          </MagneticButton>
+          <MagneticButton
+            as="a"
             href="#contact"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-glass-border bg-glass/40 backdrop-blur-sm text-foreground font-semibold text-sm hover:border-primary/40 transition-all"
           >
             <Mail size={18} />
             {t("hero.cta.contact")}
-          </a>
+          </MagneticButton>
         </motion.div>
-      </div>
+
+        {/* Stats bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+          className="mt-16 flex justify-center gap-8 md:gap-16"
+        >
+          {[
+            { value: "9+", labelKey: "hero.stat.years" },
+            { value: "15+", labelKey: "hero.stat.projects" },
+            { value: "400+", labelKey: "hero.stat.team" },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              className="text-center"
+              whileHover={{ scale: 1.1 }}
+            >
+              <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
+              <div className="text-xs text-muted-foreground mt-1">{t(stat.labelKey)}</div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
 
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        animate={{ y: [0, 12, 0] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
       >
-        <ArrowDown size={24} className="text-muted-foreground" />
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-xs text-muted-foreground font-mono-code tracking-widest uppercase">
+            Scroll
+          </span>
+          <ArrowDown size={20} className="text-primary" />
+        </div>
       </motion.div>
     </section>
   );

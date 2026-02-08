@@ -40,6 +40,12 @@ const translations: Record<Language, Record<string, string>> = {
     "about.expertise.label": "Chuyên môn",
     "about.expertise.value": "Full-stack",
     "about.years": "Năm KN",
+    "about.projects": "Dự Án",
+
+    // Hero stats
+    "hero.stat.years": "Năm Kinh Nghiệm",
+    "hero.stat.projects": "Dự Án",
+    "hero.stat.team": "Team Lớn Nhất",
 
     // Skills
     "skills.title": "Kỹ Năng Chính",
@@ -185,6 +191,12 @@ const translations: Record<Language, Record<string, string>> = {
     "about.expertise.label": "Expertise",
     "about.expertise.value": "Full-stack",
     "about.years": "Years Exp",
+    "about.projects": "Projects",
+
+    // Hero stats
+    "hero.stat.years": "Years Experience",
+    "hero.stat.projects": "Projects",
+    "hero.stat.team": "Largest Team",
 
     // Skills
     "skills.title": "Core Skills",
