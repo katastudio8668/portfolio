@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { Smartphone, Globe, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -33,14 +34,17 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const { t } = useLanguage();
+  const cardRef = useRef(null);
+  const isInView = useInView(cardRef, { once: false, margin: "-50px" });
 
   return (
     <motion.div
+      ref={cardRef}
       layout
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.9 }}
       exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.5, delay: index * 0.06 }}
+      transition={{ duration: 0.5, delay: index * 0.06, type: "spring", stiffness: 80 }}
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="glass-card group overflow-hidden flex flex-col"
     >
