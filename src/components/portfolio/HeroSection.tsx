@@ -5,7 +5,6 @@ import { useEffect, useState, useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 import MagneticButton from "./MagneticButton";
-import GradientOrbs from "./GradientOrbs";
 
 const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -61,7 +60,7 @@ const HeroSection = () => {
     <section
       id="home"
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Parallax background */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
@@ -69,10 +68,8 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background" />
       </motion.div>
 
-      <GradientOrbs variant="mixed" />
-
       {/* Floating particles with variety */}
-      {[...Array(30)].map((_, i) => (
+      {[...Array(20)].map((_, i) => (
         <motion.div
           key={i}
           className={`absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}

@@ -1,11 +1,10 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { MapPin, Clock, Code2, Download } from "lucide-react";
+import { MapPin, Clock, Code2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import profileImg from "@/assets/profile.jpg";
 import AnimatedCounter from "./AnimatedCounter";
 import TextReveal from "./TextReveal";
-import GradientOrbs from "./GradientOrbs";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -19,8 +18,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="section-padding bg-background relative" ref={ref}>
-      <GradientOrbs variant="primary" />
+    <section id="about" className="section-padding relative" ref={ref}>
       
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div

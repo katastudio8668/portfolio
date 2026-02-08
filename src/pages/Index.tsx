@@ -7,19 +7,30 @@ import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import ContactSection from "@/components/portfolio/ContactSection";
 import Footer from "@/components/portfolio/Footer";
 import FallingStickers from "@/components/portfolio/FallingStickers";
+import GlobalBackground from "@/components/portfolio/GlobalBackground";
+import SectionDivider from "@/components/portfolio/SectionDivider";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background overflow-x-hidden">
-      <FallingStickers />
-      <Navbar />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <ContactSection />
-      <Footer />
+    <main className="relative min-h-screen overflow-x-hidden">
+      <GlobalBackground />
+      <div className="relative z-10">
+        <FallingStickers />
+        <Navbar />
+        <HeroSection />
+        <SectionDivider variant="fade" />
+        <AboutSection />
+        <SectionDivider variant="glow" />
+        <SkillsSection />
+        <SectionDivider variant="wave" />
+        <ProjectsSection />
+        <SectionDivider variant="glow" />
+        <ExperienceSection />
+        <SectionDivider variant="fade" />
+        <ContactSection />
+        <SectionDivider variant="wave" />
+        <Footer />
+      </div>
     </main>
   );
 };
