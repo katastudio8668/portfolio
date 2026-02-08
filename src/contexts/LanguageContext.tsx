@@ -85,6 +85,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Footer
     "footer.madeWith": "Made with",
+    "footer.portfolios": "Các Portfolio Trước Đây",
 
     // Project descriptions
     "project.xeleb.desc":
@@ -117,6 +118,12 @@ const translations: Record<Language, Record<string, string>> = {
       "Bản đồ lịch sử Việt Nam tương tác với dữ liệu lịch sử chi tiết.",
     "project.maestro.desc":
       "Hệ thống quản lý lịch trình và sự kiện cho người nổi tiếng. Team 20 người.",
+    "project.vouucac.desc":
+      "Nền tảng đọc truyện online Tinh Văn Các với giao diện cổ phong. Có ứng dụng trên Google Play.",
+    "project.anspa.desc":
+      "Hệ thống đặt lịch hẹn online cho AN's Spa với đa ngôn ngữ (VI, EN, JP, KR), quản lý 3 chi nhánh.",
+    "project.thanso.desc":
+      "Nền tảng tra cứu thần số học online, bán sách & khóa học. Tích hợp blog và e-commerce.",
 
     // Experience descriptions
     "exp.freelance2024.role": "Senior Frontend / Full-stack Engineer",
@@ -236,6 +243,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Footer
     "footer.madeWith": "Made with",
+    "footer.portfolios": "Previous Portfolios",
 
     // Project descriptions
     "project.xeleb.desc":
@@ -268,6 +276,12 @@ const translations: Record<Language, Record<string, string>> = {
       "Interactive Vietnamese historical map with detailed historical data.",
     "project.maestro.desc":
       "Celebrity scheduling and event management system. 20-person team.",
+    "project.vouucac.desc":
+      "Online novel reading platform Tinh Van Cac with classical Chinese-style UI. Available on Google Play.",
+    "project.anspa.desc":
+      "Online booking system for AN's Spa with multi-language support (VI, EN, JP, KR), managing 3 branches.",
+    "project.thanso.desc":
+      "Numerology consultation platform with book sales & courses. Integrated blog and e-commerce.",
 
     // Experience descriptions
     "exp.freelance2024.role": "Senior Frontend / Full-stack Engineer",

@@ -6,10 +6,12 @@ import ProjectsSection from "@/components/portfolio/ProjectsSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import ContactSection from "@/components/portfolio/ContactSection";
 import Footer from "@/components/portfolio/Footer";
+import FallingStickers from "@/components/portfolio/FallingStickers";
 
 const Index = () => {
   return (
     <main className="min-h-screen bg-background overflow-x-hidden">
+      <FallingStickers />
       <Navbar />
       <HeroSection />
       <AboutSection />
