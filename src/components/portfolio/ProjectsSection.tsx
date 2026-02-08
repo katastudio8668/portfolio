@@ -1,23 +1,16 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import { Smartphone, Globe } from "lucide-react";
-import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import ProjectCard, { type Project, type ProjectCategory } from "./ProjectCard";
+import GradientOrbs from "./GradientOrbs";
 
-type ProjectCategory = "web" | "mobile" | "blockchain" | "ai" | "all";
-
-interface Project {
-  name: string;
-  statusKey: string;
-  descKey: string;
-  tech: string[];
-  role: string;
-  year: string;
-  url?: string;
-  mobileUrl?: string;
-  categories: ProjectCategory[];
-  highlights?: string[];
-  teamSize?: string;
-}
+// Import thumbnails
+import xelebThumb from "@/assets/projects/xeleb.png";
+import kataThumb from "@/assets/projects/kata.png";
+import financeThumb from "@/assets/projects/finance.png";
+import seoleoThumb from "@/assets/projects/seoleo.png";
+import forwardThumb from "@/assets/projects/4ward.png";
+import nixusThumb from "@/assets/projects/nixus.png";
 
 const projects: Project[] = [
   {
@@ -30,6 +23,20 @@ const projects: Project[] = [
     url: "https://xeleb-landing.vercel.app/",
     categories: ["web", "ai"],
     highlights: ["Parallax effects", "Complex animations", "High-converting CTA"],
+    thumbnail: xelebThumb,
+  },
+  {
+    name: "Finance Manager",
+    statusKey: "projects.status.developing",
+    descKey: "project.finance.desc",
+    tech: ["React Native", "Next.js", "PostgreSQL"],
+    role: "Full-stack Developer",
+    year: "2024",
+    url: "https://kata-smart-spend.vercel.app/",
+    mobileUrl: "https://play.google.com/store/apps/details?id=com.vouucac.quanlytaichinh",
+    categories: ["web", "mobile"],
+    highlights: ["Cross-platform", "Google Play", "Cloud sync"],
+    thumbnail: financeThumb,
   },
   {
     name: "Kata Makeup",
@@ -41,6 +48,7 @@ const projects: Project[] = [
     url: "https://kata.makeup/",
     categories: ["web"],
     highlights: ["Modern UI", "SEO optimized", "Booking integration"],
+    thumbnail: kataThumb,
   },
   {
     name: "Auvenir",
@@ -87,17 +95,6 @@ const projects: Project[] = [
     teamSize: "2",
   },
   {
-    name: "Command Center (ISOFH)",
-    statusKey: "projects.status.completed",
-    descKey: "project.command.desc",
-    tech: ["ReactJS", "Ant Design", "Redux"],
-    role: "Frontend Developer",
-    year: "2021 - 2022",
-    categories: ["web"],
-    highlights: ["Hospital management", "Solo module dev"],
-    teamSize: "30",
-  },
-  {
     name: "Titan Core",
     statusKey: "projects.status.completed",
     descKey: "project.titan.desc",
@@ -109,15 +106,15 @@ const projects: Project[] = [
     teamSize: "6",
   },
   {
-    name: "Finance Manager",
-    statusKey: "projects.status.developing",
-    descKey: "project.finance.desc",
-    tech: ["React Native", "Next.js", "PostgreSQL"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://kata-smart-spend.vercel.app/",
-    mobileUrl: "https://play.google.com/store/apps/details?id=com.vouucac.quanlytaichinh",
-    categories: ["web", "mobile"],
+    name: "Command Center (ISOFH)",
+    statusKey: "projects.status.completed",
+    descKey: "project.command.desc",
+    tech: ["ReactJS", "Ant Design", "Redux"],
+    role: "Frontend Developer",
+    year: "2021 - 2022",
+    categories: ["web"],
+    highlights: ["Hospital management", "Solo module dev"],
+    teamSize: "30",
   },
   {
     name: "CMS/UMS TTT Galaxy",
@@ -138,6 +135,7 @@ const projects: Project[] = [
     year: "2022",
     url: "https://seoleo.vercel.app/",
     categories: ["web", "blockchain"],
+    thumbnail: seoleoThumb,
   },
   {
     name: "4Ward AI",
@@ -148,6 +146,7 @@ const projects: Project[] = [
     year: "2022",
     url: "https://4wardai.vercel.app/",
     categories: ["web", "ai"],
+    thumbnail: forwardThumb,
   },
   {
     name: "Nixus AI",
@@ -158,10 +157,11 @@ const projects: Project[] = [
     year: "2022",
     url: "https://nixus.vercel.app/",
     categories: ["web", "ai"],
+    thumbnail: nixusThumb,
   },
   {
     name: "VN Historical Map",
-    statusKey: "projects.status.completed",
+    statusKey: "projects.status.developing",
     descKey: "project.vnmap.desc",
     tech: ["React", "Mapbox/Leaflet"],
     role: "Personal",
@@ -189,13 +189,6 @@ const filterCategories: { labelKey: string; value: ProjectCategory }[] = [
   { labelKey: "projects.filter.ai", value: "ai" },
 ];
 
-const statusColorMap: Record<string, string> = {
-  "projects.status.developing": "bg-primary/20 text-primary",
-  "projects.status.completed": "bg-green-500/20 text-green-400",
-  "projects.status.paused": "bg-accent/20 text-accent",
-  "projects.status.practice": "bg-blue-500/20 text-blue-400",
-};
-
 const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -208,117 +201,60 @@ const ProjectsSection = () => {
       : projects.filter((p) => p.categories.includes(activeCategory));
 
   return (
-    <section id="projects" className="section-padding" ref={ref}>
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="section-padding relative" ref={ref}>
+      <GradientOrbs variant="mixed" />
+      
+      <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
+          <motion.h2
+            className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, type: "spring" }}
+          >
             {t("projects.title")}
-          </h2>
-          <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-8" />
+          </motion.h2>
+          <motion.div
+            className="w-20 h-1 bg-primary mx-auto rounded-full mb-8"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          />
 
           <div className="flex flex-wrap justify-center gap-2">
-            {filterCategories.map((cat) => (
-              <button
+            {filterCategories.map((cat, i) => (
+              <motion.button
                 key={cat.value}
                 onClick={() => setActiveCategory(cat.value)}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.4 + i * 0.05 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
                   activeCategory === cat.value
-                    ? "bg-primary text-primary-foreground"
+                    ? "bg-primary text-primary-foreground shadow-[0_0_20px_-5px_hsl(var(--primary)/0.5)]"
                     : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
                 {t(cat.labelKey)}
-              </button>
+              </motion.button>
             ))}
           </div>
         </motion.div>
 
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.name}
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="glass-card-hover p-6 flex flex-col"
-            >
-              <div className="flex items-start justify-between mb-3">
-                <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
-                <span
-                  className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${
-                    statusColorMap[project.statusKey] || ""
-                  }`}
-                >
-                  {t(project.statusKey)}
-                </span>
-              </div>
-
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">
-                {t(project.descKey)}
-              </p>
-
-              {project.highlights && (
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {project.highlights.map((h) => (
-                    <span
-                      key={h}
-                      className="text-xs px-2 py-0.5 rounded-md bg-primary/5 text-primary/80 border border-primary/10"
-                    >
-                      {h}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.tech.map((techItem) => (
-                  <span key={techItem} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">
-                    {techItem}
-                  </span>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between pt-3 border-t border-border">
-                <div className="text-xs text-muted-foreground">
-                  <span className="text-foreground/70">{project.role}</span>
-                  {project.teamSize && <span> · Team {project.teamSize}</span>}
-                  <span> · {project.year}</span>
-                </div>
-                <div className="flex gap-2">
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                      title="Open website"
-                    >
-                      <Globe size={16} />
-                    </a>
-                  )}
-                  {project.mobileUrl && (
-                    <a
-                      href={project.mobileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-colors"
-                      title="Open mobile app"
-                    >
-                      <Smartphone size={16} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        <AnimatePresence mode="popLayout">
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard key={project.name} project={project} index={index} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
