@@ -2,7 +2,6 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ProjectCard, { type Project, type ProjectCategory } from "./ProjectCard";
-import GradientOrbs from "./GradientOrbs";
 
 // Import thumbnails
 import xelebThumb from "@/assets/projects/xeleb.png";
@@ -242,8 +241,7 @@ const ProjectsSection = () => {
       : projects.filter((p) => p.categories.includes(activeCategory));
 
   return (
-    <section id="projects" className="section-padding bg-background relative" ref={ref}>
-      <GradientOrbs variant="mixed" />
+    <section id="projects" className="section-padding relative" ref={ref}>
       
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div

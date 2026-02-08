@@ -20,7 +20,7 @@ const Footer = () => {
       ref={ref}
       initial={{ opacity: 0 }}
       animate={isInView ? { opacity: 1 } : {}}
-      className="py-12 px-4 bg-background"
+      className="py-12 px-4 relative"
     >
       <div className="max-w-6xl mx-auto">
         {/* Portfolio links */}

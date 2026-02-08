@@ -1,7 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import GradientOrbs from "./GradientOrbs";
 
 const skillCategories = [
   {
@@ -71,8 +70,7 @@ const SkillsSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="section-padding bg-background relative" ref={ref}>
-      <GradientOrbs variant="accent" />
+    <section id="skills" className="section-padding relative" ref={ref}>
       
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div

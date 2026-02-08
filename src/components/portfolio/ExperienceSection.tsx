@@ -2,7 +2,6 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, GraduationCap, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import GradientOrbs from "./GradientOrbs";
 
 interface ExperienceItem {
   period: string;
@@ -183,8 +182,7 @@ const ExperienceSection = () => {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="experience" className="section-padding bg-background relative" ref={ref}>
-      <GradientOrbs variant="primary" />
+    <section id="experience" className="section-padding relative" ref={ref}>
       
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div

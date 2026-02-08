@@ -3,7 +3,6 @@ import { useRef } from "react";
 import { Mail, Phone, Globe, MapPin, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MagneticButton from "./MagneticButton";
-import GradientOrbs from "./GradientOrbs";
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -44,8 +43,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding bg-background relative" ref={ref}>
-      <GradientOrbs variant="accent" />
+    <section id="contact" className="section-padding relative" ref={ref}>
       
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
