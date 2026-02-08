@@ -232,7 +232,7 @@ const filterCategories: { labelKey: string; value: ProjectCategory }[] = [
 
 const ProjectsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const { t } = useLanguage();
 
@@ -242,7 +242,7 @@ const ProjectsSection = () => {
       : projects.filter((p) => p.categories.includes(activeCategory));
 
   return (
-    <section id="projects" className="section-padding relative" ref={ref}>
+    <section id="projects" className="section-padding bg-background relative" ref={ref}>
       <GradientOrbs variant="mixed" />
       
       <div className="max-w-6xl mx-auto relative z-10">

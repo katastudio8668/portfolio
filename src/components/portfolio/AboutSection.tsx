@@ -9,7 +9,7 @@ import GradientOrbs from "./GradientOrbs";
 
 const AboutSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   const stats = [
@@ -19,7 +19,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="section-padding relative" ref={ref}>
+    <section id="about" className="section-padding bg-background relative" ref={ref}>
       <GradientOrbs variant="primary" />
       
       <div className="max-w-6xl mx-auto relative z-10">

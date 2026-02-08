@@ -61,7 +61,7 @@ const HeroSection = () => {
     <section
       id="home"
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background"
     >
       {/* Parallax background */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
