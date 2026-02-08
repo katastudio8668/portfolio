@@ -1,11 +1,11 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Mail, ChevronRight } from "lucide-react";
+import { ArrowDown, Mail, ChevronRight, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useEffect, useState, useRef } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 import MagneticButton from "./MagneticButton";
-
+import ShinyButton from "./ShinyButton";
 const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
@@ -161,14 +161,15 @@ const HeroSection = () => {
           transition={{ delay: 1.1, duration: 0.6 }}
           className="flex flex-col sm:flex-row gap-4 justify-center"
         >
-          <MagneticButton
+          <ShinyButton
             as="a"
             href="#projects"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all glow-primary group"
+            className="text-primary-foreground"
           >
+            <Sparkles size={16} />
             {t("hero.cta.projects")}
             <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-          </MagneticButton>
+          </ShinyButton>
           <MagneticButton
             as="a"
             href="#contact"

@@ -158,6 +158,55 @@
   }
 }
 
+/* Shiny button styles */
+.shiny-button-bg {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.85), hsl(var(--primary)));
+  background-size: 100% 100%;
+  transition: all 0.4s ease;
+}
+
+.shiny-button:hover .shiny-button-bg {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary)),
+    hsl(var(--accent)),
+    hsl(var(--primary)),
+    hsl(var(--accent)),
+    hsl(var(--primary))
+  );
+  background-size: 300% 100%;
+  animation: shiny-gradient-move 2s linear infinite;
+}
+
+.shiny-button-streak {
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    hsla(0, 0%, 100%, 0.25) 45%,
+    hsla(0, 0%, 100%, 0.4) 50%,
+    hsla(0, 0%, 100%, 0.25) 55%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.shiny-button:hover .shiny-button-streak {
+  opacity: 1;
+  animation: shiny-streak 1.5s ease-in-out infinite;
+}
+
+@keyframes shiny-gradient-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@keyframes shiny-streak {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
