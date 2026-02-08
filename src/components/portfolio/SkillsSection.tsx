@@ -64,6 +64,15 @@ const cardVariants = {
   },
 };
 
+const skillItemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: (i: number) => ({
+    opacity: 1,
+    x: 0,
+    transition: { delay: 0.3 + i * 0.05, duration: 0.3 },
+  }),
+};
+
 const SkillsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, margin: "-100px" });
@@ -75,7 +84,7 @@ const SkillsSection = () => {
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
@@ -85,7 +94,7 @@ const SkillsSection = () => {
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full"
             initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
+            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
         </motion.div>
@@ -123,9 +132,8 @@ const SkillsSection = () => {
                     <motion.li
                       key={skill}
                       className="text-sm text-muted-foreground group-hover:text-foreground transition-colors flex items-start gap-2"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ delay: 0.8 + skillIndex * 0.05 }}
+                      variants={skillItemVariants}
+                      custom={skillIndex}
                     >
                       <motion.span
                         className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-1.5 shrink-0"

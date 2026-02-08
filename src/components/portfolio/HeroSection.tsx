@@ -203,10 +203,16 @@ const HeroSection = () => {
         </motion.div>
       </motion.div>
 
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      <motion.button
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
         animate={{ y: [0, 12, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        onClick={() => {
+          const aboutSection = document.getElementById("about");
+          if (aboutSection) {
+            aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }}
       >
         <div className="flex flex-col items-center gap-2">
           <span className="text-xs text-muted-foreground font-mono-code tracking-widest uppercase">
@@ -214,7 +220,7 @@ const HeroSection = () => {
           </span>
           <ArrowDown size={20} className="text-primary" />
         </div>
-      </motion.div>
+      </motion.button>
     </section>
   );
 };
