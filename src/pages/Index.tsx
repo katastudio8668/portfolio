@@ -13,16 +13,16 @@ import SectionDivider from "@/components/portfolio/SectionDivider";
 
 const Index = () => {
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative min-h-screen overflow-x-hidden bg-[#16231A]">
       <GlobalBackground />
       <div className="relative z-10">
         <FallingStickers />
         <Navbar />
         <HeroSection />
-        <TechMarquee />
         <SectionDivider variant="fade" />
         <AboutSection />
         <SectionDivider variant="glow" />
+        <TechMarquee />
         <SkillsSection />
         <SectionDivider variant="wave" />
         <ProjectsSection />

@@ -6,6 +6,12 @@ import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 import MagneticButton from "./MagneticButton";
 import ShinyButton from "./ShinyButton";
+import { NebulaBackground } from "@/components/ui/animations/NebulaBackground/NebulaBackground";
+import { cn } from "@/lib/utils";
+import smokeImg from "@/assets/images/smoke.png";
+import starImg from "@/assets/images/background.png";
+
+
 const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
@@ -62,6 +68,30 @@ const HeroSection = () => {
       ref={containerRef}
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
+      <NebulaBackground
+        transparent
+        width={1920}
+        height={1700}
+        // smoke={smokeImg}
+        className={cn(
+          "absolute top-0 h-[100vh] inset-0 z-[1] overflow-visible",
+          "min-w-[1920px]"
+        )}
+        thickness={20}
+        stars={starImg}
+      />
+      <NebulaBackground
+        transparent
+        width={1920}
+        height={1200}
+        smoke={smokeImg}
+        className={cn(
+          "absolute -top-[500px] h-screen inset-0 z-[1] overflow-visible",
+          "min-w-[1920px] w-[200vw]"
+        )}
+        thickness={20}
+      />
+
       {/* Parallax background */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60 scale-110" />

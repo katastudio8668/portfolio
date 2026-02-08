@@ -5,6 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import profileImg from "@/assets/profile.jpg";
 import AnimatedCounter from "./AnimatedCounter";
 import TextReveal from "./TextReveal";
+import { cn } from "@/lib/utils";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -18,8 +19,12 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="section-padding relative" ref={ref}>
-      
+    <section id="about"
+      className={cn(
+        "relative h-[420px] overflow-visible min-[390px]:h-[480px]",
+        "min-[430px]:h-[520px] sm:mt-0 sm:h-[760px] md:h-[980px] lg:h-[1560px] xl:h-[1848px]"
+      )} ref={ref}>
+
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -99,7 +104,7 @@ const AboutSection = () => {
             >
               {t("about.desc1")}
             </TextReveal>
-            
+
             <motion.p
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : {}}
