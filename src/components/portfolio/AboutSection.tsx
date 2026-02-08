@@ -1,12 +1,13 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { MapPin, Clock, Code2 } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import profileImg from "@/assets/profile.jpg";
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
 
   return (
     <section id="about" className="section-padding" ref={ref}>
@@ -18,13 +19,12 @@ const AboutSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
-            Về Tôi
+            {t("about.title")}
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
         </motion.div>
 
         <div className="grid md:grid-cols-5 gap-12 items-center">
-          {/* Image */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -33,22 +33,17 @@ const AboutSection = () => {
           >
             <div className="relative">
               <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden border border-glass-border">
-                <img
-                  src={profileImg}
-                  alt="Tài Trần"
-                  className="w-full h-full object-cover"
-                />
+                <img src={profileImg} alt="Tài Trần" className="w-full h-full object-cover" />
               </div>
               <div className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-sm">
                 <div className="text-center">
                   <span className="text-2xl font-bold text-primary">9+</span>
-                  <p className="text-xs text-muted-foreground">Năm KN</p>
+                  <p className="text-xs text-muted-foreground">{t("about.years")}</p>
                 </div>
               </div>
             </div>
           </motion.div>
 
-          {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -56,14 +51,10 @@ const AboutSection = () => {
             className="md:col-span-3"
           >
             <p className="text-muted-foreground leading-relaxed mb-6 text-base md:text-lg">
-              Frontend Engineer với 9+ năm kinh nghiệm xây dựng ứng dụng web hiệu suất cao, 
-              kiến trúc có khả năng mở rộng và UI cho developers. Chuyên sâu về TypeScript, React, 
-              Next.js, hệ thống monorepo, design systems, micro-services và tối ưu hiệu suất.
+              {t("about.desc1")}
             </p>
             <p className="text-muted-foreground leading-relaxed mb-8 text-base">
-              Tôi có khả năng thiết kế và xây dựng ứng dụng web từ database design (PostgreSQL) đến 
-              tạo APIs với kiến trúc microservice (NestJS) và phát triển client-side với ReactJS. 
-              Ngoài ra, tôi có thể triển khai ứng dụng trên Google Cloud, Vercel, và Docker.
+              {t("about.desc2")}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -72,8 +63,8 @@ const AboutSection = () => {
                   <MapPin size={18} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Địa điểm</p>
-                  <p className="text-sm font-medium text-foreground">Đắk Nông, VN</p>
+                  <p className="text-xs text-muted-foreground">{t("about.location.label")}</p>
+                  <p className="text-sm font-medium text-foreground">{t("about.location.value")}</p>
                 </div>
               </div>
               <div className="glass-card p-4 flex items-center gap-3">
@@ -81,8 +72,8 @@ const AboutSection = () => {
                   <Clock size={18} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Kinh nghiệm</p>
-                  <p className="text-sm font-medium text-foreground">9+ Năm</p>
+                  <p className="text-xs text-muted-foreground">{t("about.experience.label")}</p>
+                  <p className="text-sm font-medium text-foreground">{t("about.experience.value")}</p>
                 </div>
               </div>
               <div className="glass-card p-4 flex items-center gap-3">
@@ -90,8 +81,8 @@ const AboutSection = () => {
                   <Code2 size={18} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Chuyên môn</p>
-                  <p className="text-sm font-medium text-foreground">Full-stack</p>
+                  <p className="text-xs text-muted-foreground">{t("about.expertise.label")}</p>
+                  <p className="text-sm font-medium text-foreground">{t("about.expertise.value")}</p>
                 </div>
               </div>
             </div>

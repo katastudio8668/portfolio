@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 import { ArrowDown, Mail } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 
 const HeroSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       id="home"
@@ -11,11 +14,7 @@ const HeroSection = () => {
     >
       {/* Background */}
       <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt=""
-          className="w-full h-full object-cover opacity-60"
-        />
+        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
       </div>
 
@@ -24,19 +23,9 @@ const HeroSection = () => {
         <motion.div
           key={i}
           className="absolute w-1 h-1 rounded-full bg-primary/40"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.8, 0.2],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 4,
-            repeat: Infinity,
-            delay: Math.random() * 3,
-          }}
+          style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
+          animate={{ y: [0, -30, 0], opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 3 + Math.random() * 4, repeat: Infinity, delay: Math.random() * 3 }}
         />
       ))}
 
@@ -59,7 +48,7 @@ const HeroSection = () => {
           transition={{ delay: 0.3, duration: 0.6 }}
           className="text-muted-foreground text-lg mb-4 font-mono"
         >
-          Xin chào, tôi là
+          {t("hero.greeting")}
         </motion.p>
 
         <motion.h1
@@ -68,7 +57,7 @@ const HeroSection = () => {
           transition={{ delay: 0.5, duration: 0.7 }}
           className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-gradient-primary"
         >
-          Tài Trần
+          {t("hero.name")}
         </motion.h1>
 
         <motion.h2
@@ -77,7 +66,7 @@ const HeroSection = () => {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="text-xl md:text-3xl font-semibold text-foreground mb-6"
         >
-          Senior Web Developer
+          {t("hero.title")}
         </motion.h2>
 
         <motion.p
@@ -86,8 +75,7 @@ const HeroSection = () => {
           transition={{ delay: 0.9, duration: 0.6 }}
           className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Frontend Engineer với 9+ năm kinh nghiệm xây dựng ứng dụng web hiệu suất cao, 
-          kiến trúc có khả năng mở rộng và giao diện người dùng chuyên nghiệp.
+          {t("hero.subtitle")}
         </motion.p>
 
         <motion.div
@@ -100,19 +88,18 @@ const HeroSection = () => {
             href="#projects"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-all glow-primary"
           >
-            Xem Dự Án
+            {t("hero.cta.projects")}
           </a>
           <a
             href="#contact"
             className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-glass-border bg-glass/40 backdrop-blur-sm text-foreground font-semibold text-sm hover:border-primary/40 transition-all"
           >
             <Mail size={18} />
-            Liên Hệ Ngay
+            {t("hero.cta.contact")}
           </a>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
         animate={{ y: [0, 10, 0] }}

@@ -1,37 +1,38 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const skillCategories = [
   {
-    title: "Frontend",
+    titleKey: "skills.frontend",
     skills: ["React + Vite", "Next.js (App Router, SSR/SSG/ISR, RSC)", "TypeScript", "HTML5 / CSS3"],
   },
   {
-    title: "Kiến Trúc",
+    titleKey: "skills.architecture",
     skills: ["Atomic + Layered + Modular design", "Monorepo (PNPM/Turbo)", "Reusable UI libraries", "Micro-frontend"],
   },
   {
-    title: "Hiệu Suất",
+    titleKey: "skills.performance",
     skills: ["Lighthouse & Web Vitals", "Virtualization", "React Profiler", "Code Splitting & Lazy Loading"],
   },
   {
-    title: "Quản Lý State",
+    titleKey: "skills.state",
     skills: ["Redux / Redux Saga", "Mobx", "TanStack Query", "Zustand"],
   },
   {
-    title: "Design Systems",
+    titleKey: "skills.design",
     skills: ["Tailwind CSS", "shadcn/ui", "Ant Design", "MUI / Mantine"],
   },
   {
-    title: "Backend & DB",
+    titleKey: "skills.backend",
     skills: ["NestJS / Node.js", "PostgreSQL / MongoDB", "REST / GraphQL", "Docker / Microservices"],
   },
   {
-    title: "Dữ Liệu & Real-Time",
+    titleKey: "skills.realtime",
     skills: ["WebSocket / SSE", "Recharts", "Web3 / Blockchain", "Cheerio Crawler"],
   },
   {
-    title: "DevOps & Tools",
+    titleKey: "skills.devops",
     skills: ["GitHub / GitLab CI/CD", "Docker", "Vercel / Google Cloud", "Koyeb"],
   },
 ];
@@ -39,6 +40,7 @@ const skillCategories = [
 const SkillsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
 
   return (
     <section id="skills" className="section-padding" ref={ref}>
@@ -50,7 +52,7 @@ const SkillsSection = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
-            Kỹ Năng Chính
+            {t("skills.title")}
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
         </motion.div>
@@ -58,14 +60,14 @@ const SkillsSection = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {skillCategories.map((category, index) => (
             <motion.div
-              key={category.title}
+              key={category.titleKey}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="glass-card-hover p-6 group"
             >
               <h3 className="text-sm font-semibold text-primary mb-4 uppercase tracking-wider font-mono">
-                {category.title}
+                {t(category.titleKey)}
               </h3>
               <ul className="space-y-2.5">
                 {category.skills.map((skill) => (

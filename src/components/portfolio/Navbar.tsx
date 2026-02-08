@@ -1,17 +1,19 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Globe } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const navItems = [
-  { label: "Trang Chủ", href: "#home" },
-  { label: "Giới Thiệu", href: "#about" },
-  { label: "Kỹ Năng", href: "#skills" },
-  { label: "Dự Án", href: "#projects" },
-  { label: "Kinh Nghiệm", href: "#experience" },
-  { label: "Liên Hệ", href: "#contact" },
+const navKeys = [
+  { key: "nav.home", href: "#home" },
+  { key: "nav.about", href: "#about" },
+  { key: "nav.skills", href: "#skills" },
+  { key: "nav.projects", href: "#projects" },
+  { key: "nav.experience", href: "#experience" },
+  { key: "nav.contact", href: "#contact" },
 ];
 
 const Navbar = () => {
+  const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -20,8 +22,8 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
 
-      const sections = navItems.map((item) => item.href.slice(1));
-      for (const section of sections.reverse()) {
+      const sections = navKeys.map((item) => item.href.slice(1));
+      for (const section of [...sections].reverse()) {
         const el = document.getElementById(section);
         if (el && el.getBoundingClientRect().top <= 150) {
           setActiveSection(section);
@@ -52,7 +54,7 @@ const Navbar = () => {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => (
+          {navKeys.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -62,18 +64,36 @@ const Navbar = () => {
                   : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
               }`}
             >
-              {item.label}
+              {t(item.key)}
             </a>
           ))}
+
+          {/* Language switcher */}
+          <button
+            onClick={() => setLang(lang === "vi" ? "en" : "vi")}
+            className="ml-3 flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-all duration-300 border border-transparent hover:border-border"
+          >
+            <Globe size={15} />
+            <span className="uppercase font-mono text-xs">{lang === "vi" ? "EN" : "VI"}</span>
+          </button>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden text-foreground p-2"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile: lang + toggle */}
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={() => setLang(lang === "vi" ? "en" : "vi")}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground border border-border transition-all"
+          >
+            <Globe size={14} />
+            <span className="uppercase font-mono">{lang === "vi" ? "EN" : "VI"}</span>
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="text-foreground p-2"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -86,7 +106,7 @@ const Navbar = () => {
             className="md:hidden glass-card mt-2 mx-4 rounded-xl overflow-hidden"
           >
             <div className="p-4 flex flex-col gap-1">
-              {navItems.map((item) => (
+              {navKeys.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -97,7 +117,7 @@ const Navbar = () => {
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </a>
               ))}
             </div>

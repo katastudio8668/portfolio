@@ -1,14 +1,14 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ExternalLink, Smartphone, Globe } from "lucide-react";
+import { Smartphone, Globe } from "lucide-react";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
-type ProjectStatus = "Đang Phát Triển" | "Hoàn Thành" | "Tạm Dừng" | "Thực Hành";
 type ProjectCategory = "web" | "mobile" | "blockchain" | "ai" | "all";
 
 interface Project {
   name: string;
-  status: ProjectStatus;
-  description: string;
+  statusKey: string;
+  descKey: string;
   tech: string[];
   role: string;
   year: string;
@@ -22,8 +22,8 @@ interface Project {
 const projects: Project[] = [
   {
     name: "Xeleb Landing",
-    status: "Hoàn Thành",
-    description: "Landing page cho nền tảng biến Social Profiles thành AI Influencers. Thiết kế hiện đại với hiệu ứng parallax, floating elements.",
+    statusKey: "projects.status.completed",
+    descKey: "project.xeleb.desc",
     tech: ["Next.js", "Tailwind", "Framer Motion", "Responsive"],
     role: "Frontend Lead",
     year: "2025",
@@ -33,52 +33,52 @@ const projects: Project[] = [
   },
   {
     name: "Kata Makeup",
-    status: "Đang Phát Triển",
-    description: "Trang landing và booking cho studio Kata Makeup. UI hiện đại, SEO tối ưu và tích hợp booking.",
+    statusKey: "projects.status.developing",
+    descKey: "project.kata.desc",
     tech: ["Next.js", "Tailwind", "Animation", "SEO"],
     role: "Frontend Lead",
     year: "2024 - nay",
     url: "https://kata.makeup/",
     categories: ["web"],
-    highlights: ["UI hiện đại", "SEO tối ưu", "Tích hợp booking"],
+    highlights: ["Modern UI", "SEO optimized", "Booking integration"],
   },
   {
     name: "Auvenir",
-    status: "Hoàn Thành",
-    description: "Hệ thống hỗ trợ kế toán viên thực hiện quy trình kiểm toán. Quản lý rủi ro và quy trình kiểm toán với team 400+ người.",
+    statusKey: "projects.status.completed",
+    descKey: "project.auvenir.desc",
     tech: ["ReactJS", "Redux", ".Net Core", "Docker", "MS SQL"],
     role: "Full-stack Developer",
     year: "2019 - 2023",
     categories: ["web"],
-    highlights: ["Team 400+ developers", "35 tháng phát triển", "Microservices architecture"],
+    highlights: ["Team 400+", "35 months", "Microservices"],
     teamSize: "400+",
   },
   {
     name: "Flymore",
-    status: "Hoàn Thành",
-    description: "Nền tảng e-commerce chuyên bán linh kiện máy bay lớn. Hệ thống đấu giá tự động và tính toán giá tối ưu.",
+    statusKey: "projects.status.completed",
+    descKey: "project.flymore.desc",
     tech: ["ReactJS", "Mantine UI", "NestJS", "PostgreSQL"],
     role: "Full-stack Developer",
     year: "2023 - 2024",
     categories: ["web"],
-    highlights: ["Automated auction system", "Optimal pricing algorithm"],
+    highlights: ["Automated auction", "Optimal pricing"],
     teamSize: "15-20",
   },
   {
     name: "0xtool",
-    status: "Hoàn Thành",
-    description: "Công cụ phân tích on-chain với Safety Checklist, Smart Money và Trading Strategy. Nhận $200K tài trợ từ Google Cloud.",
+    statusKey: "projects.status.completed",
+    descKey: "project.0xtool.desc",
     tech: ["ReactJS", "MUI", "Mobx", "Web3"],
     role: "Frontend Developer",
     year: "2022 - 2024",
     categories: ["web", "blockchain"],
-    highlights: ["$200K Google Cloud funding", "On-chain analytics"],
+    highlights: ["$200K Google Cloud", "On-chain analytics"],
     teamSize: "2",
   },
   {
     name: "Goat Games",
-    status: "Hoàn Thành",
-    description: "Trung tâm mini-game trên Telegram: Wheel of Lottery, Up & Down, Trust Battle, Goat Tap. Tích hợp blockchain token.",
+    statusKey: "projects.status.completed",
+    descKey: "project.goat.desc",
     tech: ["ReactJS", "NestJS", "Telegram Bot", "Mobx"],
     role: "Full-stack Developer",
     year: "2024",
@@ -88,19 +88,19 @@ const projects: Project[] = [
   },
   {
     name: "Command Center (ISOFH)",
-    status: "Hoàn Thành",
-    description: "Dashboard Command Center cho quản lý bệnh viện. Quản lý thông tin bệnh nhân nội/ngoại trú.",
+    statusKey: "projects.status.completed",
+    descKey: "project.command.desc",
     tech: ["ReactJS", "Ant Design", "Redux"],
     role: "Frontend Developer",
     year: "2021 - 2022",
     categories: ["web"],
-    highlights: ["Hospital management", "Solo developer cho module"],
+    highlights: ["Hospital management", "Solo module dev"],
     teamSize: "30",
   },
   {
     name: "Titan Core",
-    status: "Hoàn Thành",
-    description: "Dự án xây dựng core codebase làm backbone cho tất cả sản phẩm tương lai. Modular, monorepo, private registry.",
+    statusKey: "projects.status.completed",
+    descKey: "project.titan.desc",
     tech: ["ReactJS", "Mantine", "NestJS", "Monorepo"],
     role: "Frontend Developer",
     year: "2024",
@@ -109,9 +109,9 @@ const projects: Project[] = [
     teamSize: "6",
   },
   {
-    name: "Quản Lý Tài Chính",
-    status: "Đang Phát Triển",
-    description: "Ứng dụng quản lý tài chính cá nhân với bản web và mobile (Google Play).",
+    name: "Finance Manager",
+    statusKey: "projects.status.developing",
+    descKey: "project.finance.desc",
     tech: ["React Native", "Next.js", "PostgreSQL"],
     role: "Full-stack Developer",
     year: "2024",
@@ -121,8 +121,8 @@ const projects: Project[] = [
   },
   {
     name: "CMS/UMS TTT Galaxy",
-    status: "Hoàn Thành",
-    description: "Hệ thống CMS/UMS quản lý ứng dụng TTT Galaxy với RBAC và dashboard số liệu.",
+    statusKey: "projects.status.completed",
+    descKey: "project.cms.desc",
     tech: ["Next.js", "Ant Design", "RBAC"],
     role: "Full-stack Developer",
     year: "2024",
@@ -131,8 +131,8 @@ const projects: Project[] = [
   },
   {
     name: "SEOLEO",
-    status: "Hoàn Thành",
-    description: "Landing page giới thiệu giải pháp blockchain SEOLEO với branding và animate on scroll.",
+    statusKey: "projects.status.completed",
+    descKey: "project.seoleo.desc",
     tech: ["Next.js", "Tailwind", "AOS"],
     role: "Frontend Developer",
     year: "2022",
@@ -141,8 +141,8 @@ const projects: Project[] = [
   },
   {
     name: "4Ward AI",
-    status: "Hoàn Thành",
-    description: "Trang giới thiệu nền tảng AI 4Ward với AI theme và gradient động.",
+    statusKey: "projects.status.completed",
+    descKey: "project.4ward.desc",
     tech: ["Next.js", "Tailwind", "Motion"],
     role: "Frontend Developer",
     year: "2022",
@@ -151,8 +151,8 @@ const projects: Project[] = [
   },
   {
     name: "Nixus AI",
-    status: "Hoàn Thành",
-    description: "Landing page Nixus AI với giao diện sci-fi, hiệu ứng Lottie và CTA rõ ràng.",
+    statusKey: "projects.status.completed",
+    descKey: "project.nixus.desc",
     tech: ["Next.js", "Tailwind", "Lottie"],
     role: "Frontend Developer",
     year: "2022",
@@ -161,18 +161,18 @@ const projects: Project[] = [
   },
   {
     name: "VN Historical Map",
-    status: "Hoàn Thành",
-    description: "Bản đồ lịch sử Việt Nam tương tác với dữ liệu lịch sử chi tiết.",
+    statusKey: "projects.status.completed",
+    descKey: "project.vnmap.desc",
     tech: ["React", "Mapbox/Leaflet"],
-    role: "Cá nhân",
+    role: "Personal",
     year: "2023",
     url: "https://vn-historical-map.vercel.app/",
     categories: ["web"],
   },
   {
     name: "Maestro",
-    status: "Hoàn Thành",
-    description: "Hệ thống quản lý lịch trình và sự kiện cho người nổi tiếng. Team 20 người.",
+    statusKey: "projects.status.completed",
+    descKey: "project.maestro.desc",
     tech: ["ReactJS", "Redux", "Mocha"],
     role: "Frontend Developer",
     year: "2017 - 2018",
@@ -181,25 +181,26 @@ const projects: Project[] = [
   },
 ];
 
-const categories: { label: string; value: ProjectCategory }[] = [
-  { label: "Tất Cả", value: "all" },
-  { label: "Web", value: "web" },
-  { label: "Di Động", value: "mobile" },
-  { label: "Blockchain", value: "blockchain" },
-  { label: "AI", value: "ai" },
+const filterCategories: { labelKey: string; value: ProjectCategory }[] = [
+  { labelKey: "projects.filter.all", value: "all" },
+  { labelKey: "projects.filter.web", value: "web" },
+  { labelKey: "projects.filter.mobile", value: "mobile" },
+  { labelKey: "projects.filter.blockchain", value: "blockchain" },
+  { labelKey: "projects.filter.ai", value: "ai" },
 ];
 
-const statusColor: Record<ProjectStatus, string> = {
-  "Đang Phát Triển": "bg-primary/20 text-primary",
-  "Hoàn Thành": "bg-green-500/20 text-green-400",
-  "Tạm Dừng": "bg-accent/20 text-accent",
-  "Thực Hành": "bg-blue-500/20 text-blue-400",
+const statusColorMap: Record<string, string> = {
+  "projects.status.developing": "bg-primary/20 text-primary",
+  "projects.status.completed": "bg-green-500/20 text-green-400",
+  "projects.status.paused": "bg-accent/20 text-accent",
+  "projects.status.practice": "bg-blue-500/20 text-blue-400",
 };
 
 const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
+  const { t } = useLanguage();
 
   const filteredProjects =
     activeCategory === "all"
@@ -216,13 +217,12 @@ const ProjectsSection = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
-            Dự Án Nổi Bật
+            {t("projects.title")}
           </h2>
           <div className="w-20 h-1 bg-primary mx-auto rounded-full mb-8" />
 
-          {/* Category filter */}
           <div className="flex flex-wrap justify-center gap-2">
-            {categories.map((cat) => (
+            {filterCategories.map((cat) => (
               <button
                 key={cat.value}
                 onClick={() => setActiveCategory(cat.value)}
@@ -232,7 +232,7 @@ const ProjectsSection = () => {
                     : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary"
                 }`}
               >
-                {cat.label}
+                {t(cat.labelKey)}
               </button>
             ))}
           </div>
@@ -251,19 +251,26 @@ const ProjectsSection = () => {
             >
               <div className="flex items-start justify-between mb-3">
                 <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
-                <span className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${statusColor[project.status]}`}>
-                  {project.status}
+                <span
+                  className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${
+                    statusColorMap[project.statusKey] || ""
+                  }`}
+                >
+                  {t(project.statusKey)}
                 </span>
               </div>
 
               <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">
-                {project.description}
+                {t(project.descKey)}
               </p>
 
               {project.highlights && (
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {project.highlights.map((h) => (
-                    <span key={h} className="text-xs px-2 py-0.5 rounded-md bg-primary/5 text-primary/80 border border-primary/10">
+                    <span
+                      key={h}
+                      className="text-xs px-2 py-0.5 rounded-md bg-primary/5 text-primary/80 border border-primary/10"
+                    >
                       {h}
                     </span>
                   ))}
@@ -271,9 +278,9 @@ const ProjectsSection = () => {
               )}
 
               <div className="flex flex-wrap gap-1.5 mb-4">
-                {project.tech.map((t) => (
-                  <span key={t} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">
-                    {t}
+                {project.tech.map((techItem) => (
+                  <span key={techItem} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">
+                    {techItem}
                   </span>
                 ))}
               </div>
