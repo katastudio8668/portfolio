@@ -22,7 +22,7 @@ const GradientOrbs = ({ variant = "primary" }: GradientOrbsProps) => {
       ];
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 pointer-events-none" style={{ zIndex: -1 }}>
       {orbs.map((orb, i) => (
         <motion.div
           key={i}

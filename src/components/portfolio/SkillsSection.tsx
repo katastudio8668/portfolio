@@ -67,11 +67,11 @@ const cardVariants = {
 
 const SkillsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="section-padding relative" ref={ref}>
+    <section id="skills" className="section-padding bg-background relative" ref={ref}>
       <GradientOrbs variant="accent" />
       
       <div className="max-w-6xl mx-auto relative z-10">

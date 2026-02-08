@@ -7,7 +7,7 @@ import GradientOrbs from "./GradientOrbs";
 
 const ContactSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   const contactInfo = [
@@ -44,7 +44,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding relative" ref={ref}>
+    <section id="contact" className="section-padding bg-background relative" ref={ref}>
       <GradientOrbs variant="accent" />
       
       <div className="max-w-4xl mx-auto relative z-10">
