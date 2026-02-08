@@ -11,6 +11,9 @@ import financeThumb from "@/assets/projects/finance.png";
 import seoleoThumb from "@/assets/projects/seoleo.png";
 import forwardThumb from "@/assets/projects/4ward.png";
 import nixusThumb from "@/assets/projects/nixus.png";
+import anspaThumb from "@/assets/projects/anspa.png";
+import thansoThumb from "@/assets/projects/thanso.png";
+import vouucacThumb from "@/assets/projects/vouucac.png";
 
 const projects: Project[] = [
   {
@@ -118,13 +121,51 @@ const projects: Project[] = [
   },
   {
     name: "CMS/UMS TTT Galaxy",
-    statusKey: "projects.status.completed",
+    statusKey: "projects.status.developing",
     descKey: "project.cms.desc",
     tech: ["Next.js", "Ant Design", "RBAC"],
     role: "Full-stack Developer",
     year: "2024",
     url: "https://tttgalaxy-admin.vercel.app/",
     categories: ["web"],
+    highlights: ["RBAC system", "Analytics dashboard"],
+  },
+  {
+    name: "Vô Ưu Các",
+    statusKey: "projects.status.completed",
+    descKey: "project.vouucac.desc",
+    tech: ["Next.js", "Tailwind", "PostgreSQL", "SSR"],
+    role: "Full-stack Developer",
+    year: "2024",
+    url: "https://www.vouucac.com/",
+    mobileUrl: "https://play.google.com/store/apps/details?id=com.vouucac.tinhvancac",
+    categories: ["web", "mobile"],
+    highlights: ["Novel platform", "Google Play app", "SEO optimized"],
+    thumbnail: vouucacThumb,
+  },
+  {
+    name: "AN's Spa",
+    statusKey: "projects.status.paused",
+    descKey: "project.anspa.desc",
+    tech: ["Next.js", "Tailwind", "i18n", "Booking"],
+    role: "Full-stack Developer",
+    year: "2024",
+    url: "https://an-spa.vercel.app/",
+    categories: ["web"],
+    highlights: ["Multi-language", "Booking system", "3 branches"],
+    thumbnail: anspaThumb,
+  },
+  {
+    name: "Xem Thần Số",
+    statusKey: "projects.status.paused",
+    descKey: "project.thanso.desc",
+    tech: ["Next.js", "Tailwind", "SEO", "Blog"],
+    role: "Full-stack Developer",
+    year: "2024",
+    url: "https://xem-than-so.vercel.app/",
+    categories: ["web"],
+    highlights: ["Numerology", "E-commerce", "Blog system"],
+    thumbnail: thansoThumb,
   },
   {
     name: "SEOLEO",
