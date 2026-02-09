@@ -3,46 +3,52 @@ import { useRef, ReactNode } from "react";
 
 interface HeroFlipWrapperProps {
   children: ReactNode;
+  /** Content to show behind the hero as it flips (page 2) */
+  behindContent?: ReactNode;
 }
 
-const HeroFlipWrapper = ({ children }: HeroFlipWrapperProps) => {
+const HeroFlipWrapper = ({ children, behindContent }: HeroFlipWrapperProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
-  // Flip to the left as user scrolls down
-  const rotateY = useTransform(scrollYProgress, [0.15, 0.65], [0, 90]);
-  const scale = useTransform(scrollYProgress, [0.15, 0.65], [1, 0.92]);
-  const opacity = useTransform(scrollYProgress, [0.4, 0.65], [1, 0]);
-  const shadowOpacity = useTransform(scrollYProgress, [0.15, 0.4, 0.65], [0, 0.5, 0]);
+  // Page flips upward from the top edge
+  const rotateX = useTransform(scrollYProgress, [0, 0.55], [0, -100]);
+  const shadowOpacity = useTransform(scrollYProgress, [0, 0.25, 0.55], [0, 0.6, 0]);
 
   return (
-    <div ref={containerRef} className="relative z-20" style={{ height: "100vh", marginBottom: "0px" }}>
+    <div ref={containerRef} className="relative" style={{ height: "200vh" }}>
+      {/* Page 2 (behind): sticky, sits behind the hero */}
+      <div className="sticky top-0 h-screen z-10 overflow-hidden">
+        {behindContent}
+      </div>
+
+      {/* Page 1 (hero): sticky, overlays page 2, flips up to reveal */}
       <div
-        className="sticky top-0 h-screen overflow-hidden z-20"
+        className="sticky top-0 h-screen z-30 pointer-events-none"
         style={{
-          perspective: "1200px",
-          perspectiveOrigin: "left center",
+          perspective: "1500px",
+          perspectiveOrigin: "center top",
+          marginTop: "-100vh",
         }}
       >
         <motion.div
           style={{
-            rotateY,
-            scale,
-            opacity,
-            transformOrigin: "left center",
+            rotateX,
+            transformOrigin: "top center",
+            backfaceVisibility: "hidden",
           }}
-          className="h-full w-full relative will-change-transform"
+          className="h-full w-full relative will-change-transform pointer-events-auto"
         >
-          {/* Left edge glow during flip */}
+          {/* Bottom shadow glow during flip */}
           <motion.div
-            className="absolute top-0 left-0 bottom-0 w-40 pointer-events-none z-20"
+            className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none z-20"
             style={{
               opacity: shadowOpacity,
               background:
-                "linear-gradient(to right, hsl(var(--primary) / 0.25), transparent)",
+                "linear-gradient(to top, hsl(var(--primary) / 0.3), transparent)",
             }}
           />
           {children}
