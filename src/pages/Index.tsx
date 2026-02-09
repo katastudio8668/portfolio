@@ -21,10 +21,6 @@ const Index = () => {
         <HeroFlipWrapper>
           <HeroSection />
         </HeroFlipWrapper>
-        <SectionDivider variant="fade" />
-        <AboutSection />
-        <SectionDivider variant="glow" />
-        <SkillsSection />
         <SectionDivider variant="wave" />
         <ProjectsSection />
         <SectionDivider variant="glow" />

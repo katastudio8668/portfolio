@@ -3,7 +3,7 @@ import mountain from "@/assets/images/mountain.png";
 const GlobalBackground = () => {
   return (
     <div className="pointer-events-none absolute inset-0 z-0">
-      <div className="absolute inset-0 bg-[#16231A]" />
+      <div className="absolute inset-0" />
       <img
         src={mountain}
         alt=""

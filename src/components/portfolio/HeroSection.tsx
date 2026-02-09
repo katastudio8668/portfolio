@@ -116,7 +116,6 @@ const HeroSection = () => {
         transparent
         width={1920}
         height={1700}
-        // smoke={smokeImg}
         className={cn(
           "absolute top-0 h-[100vh] inset-0 z-[1] overflow-visible",
           "min-w-[1920px]"
