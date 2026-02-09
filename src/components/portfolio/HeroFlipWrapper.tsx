@@ -12,8 +12,8 @@ const HeroFlipWrapper = ({ children }: HeroFlipWrapperProps) => {
     offset: ["start start", "end start"],
   });
 
-  // Flip starts at 20% scroll progress, fully flipped at 70%
-  const rotateX = useTransform(scrollYProgress, [0.2, 0.7], [0, -90]);
+  // Flip to the left as user scrolls down
+  const rotateY = useTransform(scrollYProgress, [0.2, 0.7], [0, 90]);
   const scale = useTransform(scrollYProgress, [0.2, 0.7], [1, 0.92]);
   const opacity = useTransform(scrollYProgress, [0.2, 0.7], [1, 0]);
   const shadowOpacity = useTransform(scrollYProgress, [0.2, 0.45, 0.7], [0, 0.5, 0]);
@@ -24,25 +24,25 @@ const HeroFlipWrapper = ({ children }: HeroFlipWrapperProps) => {
         className="sticky top-0 h-screen overflow-hidden"
         style={{
           perspective: "1200px",
-          perspectiveOrigin: "center bottom",
+          perspectiveOrigin: "left center",
         }}
       >
         <motion.div
           style={{
-            rotateX,
+            rotateY,
             scale,
             opacity,
-            transformOrigin: "bottom center",
+            transformOrigin: "left center",
           }}
           className="h-full w-full relative will-change-transform"
         >
-          {/* Bottom edge glow during flip */}
+          {/* Left edge glow during flip */}
           <motion.div
-            className="absolute bottom-0 left-0 right-0 h-40 pointer-events-none z-20"
+            className="absolute top-0 left-0 bottom-0 w-40 pointer-events-none z-20"
             style={{
               opacity: shadowOpacity,
               background:
-                "linear-gradient(to top, hsl(var(--primary) / 0.25), transparent)",
+                "linear-gradient(to right, hsl(var(--primary) / 0.25), transparent)",
             }}
           />
           {children}
