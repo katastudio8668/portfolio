@@ -18,14 +18,14 @@ const Index = () => {
         <FallingStickers />
         <Navbar />
         <HeroSection />
-        <SectionDivider variant="fade" />
-        <AboutSection />
-        <SectionDivider variant="glow" />
-        <SkillsSection />
         <SectionDivider variant="wave" />
         <ProjectsSection />
         <SectionDivider variant="glow" />
+        <SkillsSection />
+        <SectionDivider variant="glow" />
         <ExperienceSection />
+        <SectionDivider variant="fade" />
+        <AboutSection />
         <SectionDivider variant="fade" />
         <ContactSection />
         <SectionDivider variant="wave" />
