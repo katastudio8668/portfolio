@@ -13,15 +13,15 @@ const HeroFlipWrapper = ({ children }: HeroFlipWrapperProps) => {
   });
 
   // Flip to the left as user scrolls down
-  const rotateY = useTransform(scrollYProgress, [0.2, 0.7], [0, 90]);
-  const scale = useTransform(scrollYProgress, [0.2, 0.7], [1, 0.92]);
-  const opacity = useTransform(scrollYProgress, [0.2, 0.7], [1, 0]);
-  const shadowOpacity = useTransform(scrollYProgress, [0.2, 0.45, 0.7], [0, 0.5, 0]);
+  const rotateY = useTransform(scrollYProgress, [0.15, 0.65], [0, 90]);
+  const scale = useTransform(scrollYProgress, [0.15, 0.65], [1, 0.92]);
+  const opacity = useTransform(scrollYProgress, [0.4, 0.65], [1, 0]);
+  const shadowOpacity = useTransform(scrollYProgress, [0.15, 0.4, 0.65], [0, 0.5, 0]);
 
   return (
-    <div ref={containerRef} className="relative" style={{ height: "130vh" }}>
+    <div ref={containerRef} className="relative z-20" style={{ height: "100vh", marginBottom: "0px" }}>
       <div
-        className="sticky top-0 h-screen overflow-hidden"
+        className="sticky top-0 h-screen overflow-hidden z-20"
         style={{
           perspective: "1200px",
           perspectiveOrigin: "left center",

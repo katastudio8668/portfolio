@@ -19,22 +19,27 @@ const Index = () => {
       <div className="relative z-10">
         <FallingStickers />
         <Navbar />
+        {/* Hero with flip effect - overlaps content below */}
         <HeroFlipWrapper>
           <HeroSection />
         </HeroFlipWrapper>
-        <TechMarquee />
-        <SectionDivider variant="fade" />
-        <AboutSection />
-        <SectionDivider variant="glow" />
-        <SkillsSection />
-        <SectionDivider variant="wave" />
-        <ProjectsSection />
-        <SectionDivider variant="glow" />
-        <ExperienceSection />
-        <SectionDivider variant="fade" />
-        <ContactSection />
-        <SectionDivider variant="wave" />
-        <Footer />
+        {/* Content starts immediately behind hero via negative margin */}
+        <div className="relative z-10" style={{ marginTop: "-100vh" }}>
+          <div style={{ height: "100vh" }} aria-hidden /> {/* spacer for scroll sync */}
+          <TechMarquee />
+          <SectionDivider variant="fade" />
+          <AboutSection />
+          <SectionDivider variant="glow" />
+          <SkillsSection />
+          <SectionDivider variant="wave" />
+          <ProjectsSection />
+          <SectionDivider variant="glow" />
+          <ExperienceSection />
+          <SectionDivider variant="fade" />
+          <ContactSection />
+          <SectionDivider variant="wave" />
+          <Footer />
+        </div>
       </div>
     </main>
   );
