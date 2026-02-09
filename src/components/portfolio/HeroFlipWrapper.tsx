@@ -12,35 +12,37 @@ const HeroFlipWrapper = ({ children }: HeroFlipWrapperProps) => {
     offset: ["start start", "end start"],
   });
 
-  // Flip starts at 35% scroll progress, fully flipped at 85%
-  const rotateX = useTransform(scrollYProgress, [0.35, 0.85], [0, -90]);
-  const scale = useTransform(scrollYProgress, [0.35, 0.85], [1, 0.92]);
-  const shadowOpacity = useTransform(scrollYProgress, [0.35, 0.6, 0.85], [0, 0.4, 0]);
+  // Flip to the left as user scrolls down
+  const rotateY = useTransform(scrollYProgress, [0.2, 0.7], [0, 90]);
+  const scale = useTransform(scrollYProgress, [0.2, 0.7], [1, 0.92]);
+  const opacity = useTransform(scrollYProgress, [0.2, 0.7], [1, 0]);
+  const shadowOpacity = useTransform(scrollYProgress, [0.2, 0.45, 0.7], [0, 0.5, 0]);
 
   return (
-    <div ref={containerRef} className="relative" style={{ height: "160vh" }}>
+    <div ref={containerRef} className="relative" style={{ height: "130vh" }}>
       <div
         className="sticky top-0 h-screen overflow-hidden"
         style={{
-          perspective: "1800px",
-          perspectiveOrigin: "center bottom",
+          perspective: "1200px",
+          perspectiveOrigin: "left center",
         }}
       >
         <motion.div
           style={{
-            rotateX,
+            rotateY,
             scale,
-            transformOrigin: "bottom center",
+            opacity,
+            transformOrigin: "left center",
           }}
-          className="h-full w-full relative"
+          className="h-full w-full relative will-change-transform"
         >
-          {/* Bottom edge glow during flip */}
+          {/* Left edge glow during flip */}
           <motion.div
-            className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none z-20"
+            className="absolute top-0 left-0 bottom-0 w-40 pointer-events-none z-20"
             style={{
               opacity: shadowOpacity,
               background:
-                "linear-gradient(to top, hsl(var(--primary) / 0.15), transparent)",
+                "linear-gradient(to right, hsl(var(--primary) / 0.25), transparent)",
             }}
           />
           {children}
