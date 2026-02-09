@@ -1,5 +1,6 @@
 import Navbar from "@/components/portfolio/Navbar";
 import HeroSection from "@/components/portfolio/HeroSection";
+import HeroFlipWrapper from "@/components/portfolio/HeroFlipWrapper";
 import AboutSection from "@/components/portfolio/AboutSection";
 import SkillsSection from "@/components/portfolio/SkillsSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
@@ -17,7 +18,13 @@ const Index = () => {
       <div className="relative z-10">
         <FallingStickers />
         <Navbar />
-        <HeroSection />
+        <HeroFlipWrapper>
+          <HeroSection />
+        </HeroFlipWrapper>
+        <SectionDivider variant="fade" />
+        <AboutSection />
+        <SectionDivider variant="glow" />
+        <SkillsSection />
         <SectionDivider variant="wave" />
         <ProjectsSection />
         <SectionDivider variant="glow" />

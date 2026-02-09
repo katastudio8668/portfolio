@@ -1,7 +1,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Mail, ChevronRight, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useEffect, useState, useRef } from "react";
+import { usePalette, palettes } from "@/contexts/PaletteContext";
+import { useEffect, useState, useRef, useCallback } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 import MagneticButton from "./MagneticButton";
@@ -10,7 +11,7 @@ import { NebulaBackground } from "@/components/ui/animations/NebulaBackground/Ne
 import { cn } from "@/lib/utils";
 import smokeImg from "@/assets/images/smoke.png";
 import starImg from "@/assets/images/background.png";
-
+import PaletteBurst from "./PaletteBurst";
 
 const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -53,7 +54,50 @@ const TypingText = ({ texts, className }: { texts: string[]; className?: string 
 
 const HeroSection = () => {
   const { t } = useLanguage();
+  const { currentPalette, cyclePalette } = usePalette();
   const containerRef = useRef<HTMLElement>(null);
+  const avatarRef = useRef<HTMLDivElement>(null);
+  const [burst, setBurst] = useState<{
+    active: boolean;
+    x: number;
+    y: number;
+    colors: string[];
+    name: string;
+    emoji: string;
+  }>({ active: false, x: 0, y: 0, colors: [], name: "", emoji: "" });
+
+  const handleAvatarClick = useCallback(() => {
+    if (burst.active) return;
+    const newIndex = cyclePalette();
+    const el = avatarRef.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    // Get palette colors as CSS hsl strings for particle effects
+    const isLight = document.documentElement.classList.contains("light");
+    const newPalette = palettes[newIndex];
+    const colors = isLight ? newPalette.light : newPalette.dark;
+
+    const colorStrings = [
+      `hsl(${colors.primary})`,
+      `hsl(${colors.accent})`,
+      `hsl(${colors.glowPrimary})`,
+      `hsl(${colors.glowAccent})`,
+    ];
+
+    setBurst({
+      active: true,
+      x: cx,
+      y: cy,
+      colors: colorStrings,
+      name: newPalette.name,
+      emoji: newPalette.emoji,
+    });
+  }, [burst.active, cyclePalette]);
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -66,7 +110,7 @@ const HeroSection = () => {
     <section
       id="home"
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-full min-h-screen flex items-center justify-center overflow-hidden"
     >
       <NebulaBackground
         transparent
@@ -128,10 +172,14 @@ const HeroSection = () => {
           transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           className="mb-8 inline-block"
         >
-          <div className="relative">
-            <div className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-primary/50 glow-primary mx-auto">
+          <div className="relative cursor-pointer group" ref={avatarRef} onClick={handleAvatarClick}>
+            <motion.div
+              className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-primary/50 glow-primary mx-auto transition-all duration-300 group-hover:border-primary group-active:scale-90"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.9, rotate: 15 }}
+            >
               <img src={avatar} alt="Tài Trần" className="w-full h-full object-cover" />
-            </div>
+            </motion.div>
             {/* Rotating ring */}
             <motion.div
               className="absolute -inset-3 rounded-full border border-dashed border-primary/30"
@@ -143,6 +191,14 @@ const HeroSection = () => {
               animate={{ rotate: -360 }}
               transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
             />
+            {/* Hint tooltip */}
+            <motion.div
+              className="absolute -bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            >
+              <span className="text-[10px] text-muted-foreground font-mono-code whitespace-nowrap bg-background/80 px-2 py-0.5 rounded-full border border-glass-border/30">
+                🎨 click me
+              </span>
+            </motion.div>
           </div>
         </motion.div>
 
@@ -252,6 +308,16 @@ const HeroSection = () => {
           <ArrowDown size={20} className="text-primary" />
         </div>
       </motion.button>
+      {/* Palette burst effect */}
+      <PaletteBurst
+        originX={burst.x}
+        originY={burst.y}
+        colors={burst.colors}
+        active={burst.active}
+        paletteName={burst.name}
+        paletteEmoji={burst.emoji}
+        onComplete={() => setBurst((prev) => ({ ...prev, active: false }))}
+      />
     </section>
   );
 };
