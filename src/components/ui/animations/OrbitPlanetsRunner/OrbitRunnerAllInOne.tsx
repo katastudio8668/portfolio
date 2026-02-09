@@ -1,6 +1,8 @@
+import { cn } from "@/lib/utils";
 import { OrbitPlanet } from "./constants";
+import styles from "./index.module.css"
 
-export const OrbitRunner = ({
+export const OrbitRunnerAllInOne = ({
   src,
   alt,
   sizeClass,
@@ -13,13 +15,13 @@ export const OrbitRunner = ({
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute inset-0" style={{ transform: `rotate(${startAngleDeg}deg)` }}>
         <div
-          className="absolute inset-0 animate-intro-orbit will-change-transform"
+          className={cn(styles.animateIntroOrbit, "absolute inset-0 will-change-transform")}
           style={{ animationDuration: `${durationSec}s`, animationDelay: `${orbitDelaySec}s` }}
         >
           <img
             src={src}
             alt={alt}
-            className={`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 ${sizeClass} animate-intro-planet-appear`}
+            className={cn(`absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2`, sizeClass, styles.animateIntroPlanetAppear)}
             style={{ animationDelay: `${appearDelaySec}s` }}
           />
         </div>
@@ -30,5 +32,5 @@ export const OrbitRunner = ({
 
 // USING THIS COMPONENT
 // {orbitPlanets.map((planet, index) => (
-//           <OrbitRunner key={`${planet.src}-${index}`} {...planet} />
+//           <OrbitRunnerAllInOne key={`${planet.src}-${index}`} {...planet} />
 //         ))}

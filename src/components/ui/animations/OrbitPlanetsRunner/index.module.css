@@ -1,0 +1,41 @@
+.animateIntroPlanetAppear {
+  opacity: 0;
+  animation-name: introPlanetAppear;
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes introPlanetAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -45%) scale(0.84);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animateIntroOrbit {
+  animation-name: orbitSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animateRunningOrbit {
+  animation-name: orbitSpin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

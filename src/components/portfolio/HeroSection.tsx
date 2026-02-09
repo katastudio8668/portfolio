@@ -136,7 +136,7 @@ const HeroSection = () => {
       />
 
       {/* Parallax background */}
-      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+      <motion.div className="absolute inset-0 z-[5]" style={{ y: bgY }}>
         <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60 scale-110" />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background" />
       </motion.div>
@@ -145,7 +145,7 @@ const HeroSection = () => {
       {[...Array(20)].map((_, i) => (
         <motion.div
           key={i}
-          className={`absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
+          className={` z-20 absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
           style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
           animate={{
             y: [0, -(20 + Math.random() * 40), 0],
@@ -162,7 +162,7 @@ const HeroSection = () => {
 
       {/* Content */}
       <motion.div
-        className="relative z-10 text-center max-w-4xl mx-auto px-4"
+        className=" z-20 relative z-20 text-center max-w-4xl mx-auto px-4"
         style={{ y: contentY, opacity }}
       >
         <motion.div
@@ -290,11 +290,11 @@ const HeroSection = () => {
       </motion.div>
 
       <motion.button
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
+        className="z-20 absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
         animate={{ y: [0, 12, 0] }}
         transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         onClick={() => {
-          const aboutSection = document.getElementById("about");
+          const aboutSection = document.getElementById("projects");
           if (aboutSection) {
             aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
           }

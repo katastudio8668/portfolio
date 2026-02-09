@@ -59,7 +59,7 @@ const translations: Record<Language, Record<string, string>> = {
     "skills.devops": "DevOps & Tools",
 
     // Projects
-    "projects.title": "Dự Án Nổi Bật",
+    "projects.title": "Dự Án",
     "projects.filter.all": "Tất Cả",
     "projects.filter.web": "Web",
     "projects.filter.mobile": "Di Động",
@@ -217,7 +217,7 @@ const translations: Record<Language, Record<string, string>> = {
     "skills.devops": "DevOps & Tools",
 
     // Projects
-    "projects.title": "Featured Projects",
+    "projects.title": "Projects",
     "projects.filter.all": "All",
     "projects.filter.web": "Web",
     "projects.filter.mobile": "Mobile",

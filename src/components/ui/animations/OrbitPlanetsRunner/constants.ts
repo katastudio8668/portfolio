@@ -9,11 +9,57 @@ export type OrbitPlanet = {
   sizeClass: string;
   startAngleDeg: number;
   durationSec: number;
-  orbitDelaySec: number;
-  appearDelaySec: number;
+  orbitDelaySec?: number;
+  appearDelaySec?: number;
+  orbitClass?: string;
 };
 
+export const ORBIT_DURATION = {
+  outer: 240,
+  middle: 240,
+  inner: 240,
+} as const;
+
 export const orbitPlanets: OrbitPlanet[] = [
+  {
+    // Figma node 5898:667 on the outer ring
+    src: planet3,
+    alt: "Outer orbit planet",
+    orbitClass: "w-[80%] h-[80%]",
+    sizeClass: "w-[9px] h-[9px] sm:w-[20px] sm:h-[20px]",
+    startAngleDeg: -42,
+    durationSec: ORBIT_DURATION.outer,
+  },
+  {
+    // Figma node 5898:664 on the middle ring
+    src: planet2,
+    alt: "Middle orbit planet",
+    orbitClass: "w-[52%] h-[52%]",
+    sizeClass: "w-[14px] h-[14px] sm:w-[30px] sm:h-[30px]",
+    startAngleDeg: 82,
+    durationSec: ORBIT_DURATION.middle,
+  },
+  {
+    // Figma node 5898:665 on the inner ring
+    src: planet1,
+    alt: "Inner orbit planet",
+    orbitClass: "w-[120px] h-[120px] lg:w-[226px] lg:h-[226px] max-w-[30vw] max-h-[30vw]",
+    sizeClass: "w-[14px] h-[14px] sm:w-[30px] sm:h-[30px]",
+    startAngleDeg: -165,
+    durationSec: ORBIT_DURATION.inner,
+  },
+  {
+    // Figma node 5898:666 mapped to the outer ring
+    src: planet4,
+    alt: "Far outer orbit planet",
+    orbitClass: "w-[80%] h-[80%]",
+    sizeClass: "w-[8px] h-[8px] sm:w-[15px] sm:h-[15px]",
+    startAngleDeg: -119,
+    durationSec: ORBIT_DURATION.outer,
+  },
+];
+
+export const orbitPlanetsAllInOne: OrbitPlanet[] = [
   {
     src: planet2,
     alt: "Green planet",

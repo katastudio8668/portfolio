@@ -13,6 +13,7 @@ import nixusThumb from "@/assets/projects/nixus.png";
 import anspaThumb from "@/assets/projects/anspa.png";
 import thansoThumb from "@/assets/projects/thanso.png";
 import vouucacThumb from "@/assets/projects/vouucac.png";
+import { OrbitPlanetsRunner } from "@/components/ui/animations/OrbitPlanetsRunner";
 
 const projects: Project[] = [
   {
@@ -241,8 +242,14 @@ const ProjectsSection = () => {
       : projects.filter((p) => p.categories.includes(activeCategory));
 
   return (
-    <section id="projects" className="section-padding relative" ref={ref}>
-      
+    <section id="projects" className="section-padding relative overflow-visible" ref={ref}>
+      <div className="relative z-[10]"
+        style={{
+          transform: "rotateX(75deg) translateY(-500px)"
+        }}
+      >
+        <OrbitPlanetsRunner />
+      </div>
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
