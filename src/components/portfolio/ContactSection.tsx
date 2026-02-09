@@ -25,8 +25,8 @@ const ContactSection = () => {
     {
       icon: Globe,
       labelKey: "contact.portfolio",
-      value: "tttgalaxy.vercel.app",
-      href: "https://tttgalaxy.vercel.app/",
+      value: "https://tai-tran.vercel.app",
+      href: "https://tai-tran.vercel.app/",
     },
     {
       icon: MapPin,
