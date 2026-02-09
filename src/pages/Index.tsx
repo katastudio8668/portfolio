@@ -13,7 +13,7 @@ import SectionDivider from "@/components/portfolio/SectionDivider";
 
 const Index = () => {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#16231A]">
+    <main className="relative min-h-screen overflow-x-hidden">
       <GlobalBackground />
       <div className="relative z-10">
         <FallingStickers />
