@@ -2,9 +2,9 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { MapPin, Clock, Code2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import profileImg from "@/assets/profile.jpg";
 import AnimatedCounter from "./AnimatedCounter";
 import TextReveal from "./TextReveal";
+import CodeTerminal from "./CodeTerminal";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -39,52 +39,37 @@ const AboutSection = () => {
         </motion.div>
 
         <div className="grid md:grid-cols-5 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -60, rotate: -5 }}
-            animate={isInView ? { opacity: 1, x: 0, rotate: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, type: "spring" }}
-            className="md:col-span-2"
-          >
-            <div className="relative group">
-              <div className="w-full aspect-[3/4] rounded-2xl overflow-hidden border border-glass-border transition-all duration-500 group-hover:border-primary/30 group-hover:shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
-                <motion.img
-                  src={profileImg}
-                  alt="Tài Trần"
-                  className="w-full h-full object-cover"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.6 }}
-                />
+          <div className="md:col-span-2 relative">
+            <CodeTerminal />
+
+            {/* Experience badge */}
+            <motion.div
+              className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-sm z-10"
+              initial={{ scale: 0, rotate: -20 }}
+              animate={isInView ? { scale: 1, rotate: 0 } : {}}
+              transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
+              whileHover={{ scale: 1.1, rotate: 5 }}
+            >
+              <div className="text-center">
+                <AnimatedCounter target={9} suffix="+" className="text-2xl font-bold text-primary" />
+                <p className="text-xs text-muted-foreground">{t("about.years")}</p>
               </div>
+            </motion.div>
 
-              {/* Experience badge */}
-              <motion.div
-                className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-sm"
-                initial={{ scale: 0, rotate: -20 }}
-                animate={isInView ? { scale: 1, rotate: 0 } : {}}
-                transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
-                whileHover={{ scale: 1.1, rotate: 5 }}
-              >
-                <div className="text-center">
-                  <AnimatedCounter target={9} suffix="+" className="text-2xl font-bold text-primary" />
-                  <p className="text-xs text-muted-foreground">{t("about.years")}</p>
-                </div>
-              </motion.div>
-
-              {/* Projects badge */}
-              <motion.div
-                className="absolute -top-3 -left-3 px-4 py-2 rounded-lg bg-accent/10 border border-accent/30 backdrop-blur-sm"
-                initial={{ scale: 0, rotate: 20 }}
-                animate={isInView ? { scale: 1, rotate: 0 } : {}}
-                transition={{ delay: 1, type: "spring", stiffness: 200 }}
-                whileHover={{ scale: 1.1 }}
-              >
-                <div className="text-center">
-                  <AnimatedCounter target={15} suffix="+" className="text-lg font-bold text-accent" />
-                  <p className="text-xs text-muted-foreground">{t("about.projects")}</p>
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
+            {/* Projects badge */}
+            <motion.div
+              className="absolute -top-3 -left-3 px-4 py-2 rounded-lg bg-accent/10 border border-accent/30 backdrop-blur-sm z-10"
+              initial={{ scale: 0, rotate: 20 }}
+              animate={isInView ? { scale: 1, rotate: 0 } : {}}
+              transition={{ delay: 1, type: "spring", stiffness: 200 }}
+              whileHover={{ scale: 1.1 }}
+            >
+              <div className="text-center">
+                <AnimatedCounter target={15} suffix="+" className="text-lg font-bold text-accent" />
+                <p className="text-xs text-muted-foreground">{t("about.projects")}</p>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, x: 60 }}
