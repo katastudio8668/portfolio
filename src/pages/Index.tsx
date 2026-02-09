@@ -1,6 +1,5 @@
 import Navbar from "@/components/portfolio/Navbar";
 import HeroSection from "@/components/portfolio/HeroSection";
-import TechMarquee from "@/components/portfolio/TechMarquee";
 import AboutSection from "@/components/portfolio/AboutSection";
 import SkillsSection from "@/components/portfolio/SkillsSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
@@ -22,7 +21,6 @@ const Index = () => {
         <SectionDivider variant="fade" />
         <AboutSection />
         <SectionDivider variant="glow" />
-        <TechMarquee />
         <SkillsSection />
         <SectionDivider variant="wave" />
         <ProjectsSection />

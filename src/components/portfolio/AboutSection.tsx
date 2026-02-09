@@ -21,8 +21,7 @@ const AboutSection = () => {
   return (
     <section id="about"
       className={cn(
-        "relative h-[420px] overflow-visible min-[390px]:h-[480px]",
-        "min-[430px]:h-[520px] sm:mt-0 sm:h-[760px] md:h-[980px] lg:h-[1560px] xl:h-[1848px]"
+        "relative overflow-visible",
       )} ref={ref}>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -32,7 +31,7 @@ const AboutSection = () => {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary mt-10">
             {t("about.title")}
           </h2>
           <motion.div

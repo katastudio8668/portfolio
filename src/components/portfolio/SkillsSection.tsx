@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import TechMarquee from "./TechMarquee";
 
 const skillCategories = [
   {
@@ -99,6 +100,7 @@ const SkillsSection = () => {
           />
         </motion.div>
 
+        <TechMarquee />
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
           variants={containerVariants}
