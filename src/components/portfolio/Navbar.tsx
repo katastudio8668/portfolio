@@ -6,10 +6,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const navKeys = [
   { key: "nav.home", href: "#home" },
-  { key: "nav.about", href: "#about" },
-  { key: "nav.skills", href: "#skills" },
   { key: "nav.projects", href: "#projects" },
+  { key: "nav.skills", href: "#skills" },
   { key: "nav.experience", href: "#experience" },
+  { key: "nav.about", href: "#about" },
   { key: "nav.contact", href: "#contact" },
 ];
 
