@@ -12,6 +12,16 @@ import FallingStickers from "@/components/portfolio/FallingStickers";
 import GlobalBackground from "@/components/portfolio/GlobalBackground";
 import SectionDivider from "@/components/portfolio/SectionDivider";
 
+/** Content revealed behind the hero as it flips (Page 2) */
+const BehindHeroContent = () => (
+  <div className="h-full flex flex-col">
+    <TechMarquee />
+    <div className="flex-1 overflow-hidden">
+      <AboutSection />
+    </div>
+  </div>
+);
+
 const Index = () => {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
@@ -19,27 +29,21 @@ const Index = () => {
       <div className="relative z-10">
         <FallingStickers />
         <Navbar />
-        {/* Hero with flip effect - overlaps content below */}
-        <HeroFlipWrapper>
+        {/* Page flip: Hero (page 1) flips up revealing TechMarquee + About (page 2) */}
+        <HeroFlipWrapper behindContent={<BehindHeroContent />}>
           <HeroSection />
         </HeroFlipWrapper>
-        {/* Content starts immediately behind hero via negative margin */}
-        <div className="relative z-10" style={{ marginTop: "-100vh" }}>
-          <div style={{ height: "100vh" }} aria-hidden /> {/* spacer for scroll sync */}
-          <TechMarquee />
-          <SectionDivider variant="fade" />
-          <AboutSection />
-          <SectionDivider variant="glow" />
-          <SkillsSection />
-          <SectionDivider variant="wave" />
-          <ProjectsSection />
-          <SectionDivider variant="glow" />
-          <ExperienceSection />
-          <SectionDivider variant="fade" />
-          <ContactSection />
-          <SectionDivider variant="wave" />
-          <Footer />
-        </div>
+        {/* Normal flow continues after flip area */}
+        <SectionDivider variant="glow" />
+        <SkillsSection />
+        <SectionDivider variant="wave" />
+        <ProjectsSection />
+        <SectionDivider variant="glow" />
+        <ExperienceSection />
+        <SectionDivider variant="fade" />
+        <ContactSection />
+        <SectionDivider variant="wave" />
+        <Footer />
       </div>
     </main>
   );
