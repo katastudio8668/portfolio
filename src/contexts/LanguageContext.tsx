@@ -92,6 +92,8 @@ const translations: Record<Language, Record<string, string>> = {
       "Landing page cho nền tảng biến Social Profiles thành AI Influencers. Thiết kế hiện đại với hiệu ứng parallax, floating elements.",
     "project.kata.desc":
       "Trang landing và booking cho studio Kata Makeup. UI hiện đại, SEO tối ưu và tích hợp booking.",
+    "project.kataShop.desc":
+      "Website quản lý thuê quần áo + showroom chọn đồ online. Bản v1 hoàn thành sau 6 ngày với AI hỗ trợ (Vibe code), gồm inventory, đơn thuê, thanh toán, phân quyền và trang showroom public.",
     "project.auvenir.desc":
       "Hệ thống hỗ trợ kế toán viên thực hiện quy trình kiểm toán. Quản lý rủi ro và quy trình kiểm toán với team 400+ người.",
     "project.flymore.desc":
@@ -250,6 +252,8 @@ const translations: Record<Language, Record<string, string>> = {
       "Landing page for a platform that turns Social Profiles into AI Influencers. Modern design with parallax effects and floating elements.",
     "project.kata.desc":
       "Landing and booking page for Kata Makeup studio. Modern UI, optimized SEO, and integrated booking system.",
+    "project.kataShop.desc":
+      "Clothing rental management + online showroom platform. V1 was delivered in 6 days with AI-assisted development (Vibe code), including inventory, rental orders, payments, RBAC, and a public showroom page.",
     "project.auvenir.desc":
       "Audit management system for accountants. Risk management and audit process management with a 400+ person team.",
     "project.flymore.desc":

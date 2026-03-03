@@ -17,6 +17,26 @@ import { OrbitPlanetsRunner } from "@/components/ui/animations/OrbitPlanetsRunne
 
 const projects: Project[] = [
   {
+    name: "Kata Shop Rental Management",
+    statusKey: "projects.status.developing",
+    descKey: "project.kataShop.desc",
+    tech: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "TanStack Query",
+      "MobX",
+    ],
+    role: "Full-stack Developer (AI-assisted)",
+    year: "2026",
+    url: "https://kata-shop.vercel.app/",
+    demoVideoUrl: "https://www.youtube.com/embed/AQYxZCyoE7o?si=327wgazZ7DQKEyiL",
+    categories: ["web", "ai"],
+    highlights: ["V1 in 6 days", "Admin + Showroom", "Inventory + Orders + Payments"],
+  },
+  {
     name: "Xeleb Landing",
     statusKey: "projects.status.completed",
     descKey: "project.xeleb.desc",

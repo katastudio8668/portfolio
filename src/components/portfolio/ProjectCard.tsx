@@ -14,6 +14,7 @@ export interface Project {
   year: string;
   url?: string;
   mobileUrl?: string;
+  demoVideoUrl?: string;
   categories: ProjectCategory[];
   highlights?: string[];
   teamSize?: string;
@@ -114,6 +115,25 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">
           {t(project.descKey)}
         </p>
+
+        {project.demoVideoUrl && (
+          <div className="mb-4 overflow-hidden rounded-lg border border-border bg-secondary/20">
+            <div className="aspect-video w-full">
+              <iframe
+                width="560"
+                height="315"
+                src={project.demoVideoUrl}
+                title={`${project.name} demo video`}
+                className="h-full w-full"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+        )}
 
         {project.highlights && (
           <div className="flex flex-wrap gap-1.5 mb-3">
