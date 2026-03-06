@@ -334,7 +334,7 @@ const translations: Record<Language, Record<string, string>> = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLang] = useState<Language>("vi");
+  const [lang, setLang] = useState<Language>("en");
 
   const t = (key: string): string => {
     return translations[lang][key] || key;
