@@ -241,6 +241,17 @@ const HeroSection = () => {
         </motion.p>
 
         <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 1.0, duration: 0.5 }}
+          className="mb-8 max-w-3xl mx-auto rounded-2xl border border-primary/40 bg-background/55 px-4 py-4 md:px-6 backdrop-blur-md shadow-[0_0_35px_hsl(var(--primary)/0.2)]"
+        >
+          <p className="text-sm md:text-base text-foreground/95 leading-relaxed">
+            {t("hero.vibe.pitch")}
+          </p>
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1, duration: 0.6 }}

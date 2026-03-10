@@ -24,6 +24,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.title": "Senior Web Developer",
     "hero.subtitle":
       "Frontend Engineer với 9+ năm kinh nghiệm xây dựng ứng dụng web hiệu suất cao, kiến trúc có khả năng mở rộng và giao diện người dùng chuyên nghiệp.",
+    "hero.vibe.pitch":
+      "Bạn vibe code, bug tràn lan và bạn không thể tiếp tục sửa hay cải thiện. Liên hệ mình, mình chuyên gia giúp bạn cải thiện vibe code đã bị rối.",
     "hero.cta.projects": "Xem Dự Án",
     "hero.cta.contact": "Liên Hệ Ngay",
 
@@ -184,6 +186,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.title": "Senior Web Developer",
     "hero.subtitle":
       "Frontend Engineer with 9+ years of experience building high-performance web applications, scalable architecture, and professional user interfaces.",
+    "hero.vibe.pitch":
+      "You're vibe coding, bugs everywhere, and you can't keep fixing or improving it. Contact me - I specialize in untangling messy vibe code.",
     "hero.cta.projects": "View Projects",
     "hero.cta.contact": "Contact Me",
 
