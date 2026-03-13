@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Mail, ChevronRight, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePalette, palettes } from "@/contexts/PaletteContext";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useEffect, useState, useRef, useCallback } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
@@ -13,12 +14,27 @@ import smokeImg from "@/assets/images/smoke.png";
 import starImg from "@/assets/images/background.png";
 import PaletteBurst from "./PaletteBurst";
 
-const TypingText = ({ texts, className }: { texts: string[]; className?: string }) => {
+const TypingText = ({
+  texts,
+  className,
+  disableAnimation = false,
+}: {
+  texts: string[];
+  className?: string;
+  disableAnimation?: boolean;
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (disableAnimation) {
+      setCurrentIndex(0);
+      setIsDeleting(false);
+      setDisplayed(texts[0] || "");
+      return;
+    }
+
     const current = texts[currentIndex];
     const timeout = setTimeout(
       () => {
@@ -38,21 +54,24 @@ const TypingText = ({ texts, className }: { texts: string[]; className?: string 
       isDeleting ? 40 : 80
     );
     return () => clearTimeout(timeout);
-  }, [displayed, isDeleting, currentIndex, texts]);
+  }, [disableAnimation, displayed, isDeleting, currentIndex, texts]);
 
   return (
     <span className={className}>
       {displayed}
-      <motion.span
-        animate={{ opacity: [1, 0] }}
-        transition={{ duration: 0.6, repeat: Infinity }}
-        className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle"
-      />
+      {!disableAnimation && (
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ duration: 0.6, repeat: Infinity }}
+          className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle"
+        />
+      )}
     </span>
   );
 };
 
 const HeroSection = () => {
+  const isMobile = useIsMobile();
   const { t } = useLanguage();
   const { currentPalette, cyclePalette } = usePalette();
   const containerRef = useRef<HTMLElement>(null);
@@ -69,6 +88,8 @@ const HeroSection = () => {
   const handleAvatarClick = useCallback(() => {
     if (burst.active) return;
     const newIndex = cyclePalette();
+    if (isMobile) return;
+
     const el = avatarRef.current;
     if (!el) return;
 
@@ -96,7 +117,7 @@ const HeroSection = () => {
       name: newPalette.name,
       emoji: newPalette.emoji,
     });
-  }, [burst.active, cyclePalette]);
+  }, [burst.active, cyclePalette, isMobile]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -112,28 +133,32 @@ const HeroSection = () => {
       ref={containerRef}
       className="relative h-full min-h-screen flex items-center justify-center overflow-hidden"
     >
-      <NebulaBackground
-        transparent
-        width={1920}
-        height={1700}
-        className={cn(
-          "absolute top-0 h-[100vh] inset-0 z-[1] overflow-visible",
-          "min-w-[1920px]"
-        )}
-        thickness={20}
-        stars={starImg}
-      />
-      <NebulaBackground
-        transparent
-        width={1920}
-        height={1200}
-        smoke={smokeImg}
-        className={cn(
-          "absolute -top-[500px] h-screen inset-0 z-[1] overflow-visible",
-          "min-w-[1920px] w-[200vw]"
-        )}
-        thickness={20}
-      />
+      {!isMobile && (
+        <>
+          <NebulaBackground
+            transparent
+            width={1920}
+            height={1700}
+            className={cn(
+              "absolute top-0 h-[100vh] inset-0 z-[1] overflow-visible",
+              "min-w-[1920px]"
+            )}
+            thickness={20}
+            stars={starImg}
+          />
+          <NebulaBackground
+            transparent
+            width={1920}
+            height={1200}
+            smoke={smokeImg}
+            className={cn(
+              "absolute -top-[500px] h-screen inset-0 z-[1] overflow-visible",
+              "min-w-[1920px] w-[200vw]"
+            )}
+            thickness={20}
+          />
+        </>
+      )}
 
       {/* Parallax background */}
       <motion.div className="absolute inset-0 z-[5]" style={{ y: bgY }}>
@@ -142,23 +167,24 @@ const HeroSection = () => {
       </motion.div>
 
       {/* Floating particles with variety */}
-      {[...Array(20)].map((_, i) => (
-        <motion.div
-          key={i}
-          className={` z-20 absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
-          style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-          animate={{
-            y: [0, -(20 + Math.random() * 40), 0],
-            x: [0, (Math.random() - 0.5) * 30, 0],
-            opacity: [0.1, 0.8, 0.1],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 5,
-            repeat: Infinity,
-            delay: Math.random() * 4,
-          }}
-        />
-      ))}
+      {!isMobile &&
+        [...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className={` z-20 absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
+            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
+            animate={{
+              y: [0, -(20 + Math.random() * 40), 0],
+              x: [0, (Math.random() - 0.5) * 30, 0],
+              opacity: [0.1, 0.8, 0.1],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 5,
+              repeat: Infinity,
+              delay: Math.random() * 4,
+            }}
+          />
+        ))}
 
       {/* Content */}
       <motion.div
@@ -180,16 +206,20 @@ const HeroSection = () => {
               <img src={avatar} alt="Tài Trần" className="w-full h-full object-cover" />
             </motion.div>
             {/* Rotating ring */}
-            <motion.div
-              className="absolute -inset-3 rounded-full border border-dashed border-primary/30"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.div
-              className="absolute -inset-6 rounded-full border border-dashed border-accent/20"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            />
+            {!isMobile && (
+              <motion.div
+                className="absolute -inset-3 rounded-full border border-dashed border-primary/30"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              />
+            )}
+            {!isMobile && (
+              <motion.div
+                className="absolute -inset-6 rounded-full border border-dashed border-accent/20"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              />
+            )}
             {/* Hint tooltip */}
             <motion.div
               className="absolute -bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -228,6 +258,7 @@ const HeroSection = () => {
           <TypingText
             texts={["Senior Web Developer", "Frontend Engineer", "Full-stack Developer", "UI/UX Enthusiast"]}
             className="text-gradient-accent"
+            disableAnimation={isMobile}
           />
         </motion.h2>
 
@@ -302,12 +333,12 @@ const HeroSection = () => {
 
       <motion.button
         className="z-20 absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
-        animate={{ y: [0, 12, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        animate={isMobile ? undefined : { y: [0, 12, 0] }}
+        transition={isMobile ? undefined : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
         onClick={() => {
           const aboutSection = document.getElementById("projects");
           if (aboutSection) {
-            aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            aboutSection.scrollIntoView({ behavior: isMobile ? "auto" : "smooth", block: "start" });
           }
         }}
       >
