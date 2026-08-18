@@ -38,47 +38,49 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         Math.max(cy, window.innerHeight - cy)
       );
 
-      // Create overlay
+      const washColor =
+        newTheme === "light"
+          ? "rgba(250, 250, 244, 0.13)"
+          : "rgba(4, 8, 5, 0.15)";
+      const haloColor =
+        newTheme === "light"
+          ? "rgba(148, 242, 53, 0.05)"
+          : "rgba(148, 242, 53, 0.04)";
+
       const overlay = document.createElement("div");
-      overlay.style.cssText = `
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        pointer-events: none;
-        background: ${
-          newTheme === "light"
-            ? "hsl(48, 20%, 96%)"
-            : "hsl(120, 7%, 5%)"
-        };
-        clip-path: circle(0px at ${cx}px ${cy}px);
-        transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-      `;
+      overlay.dataset.themeWash = newTheme;
+      overlay.setAttribute("aria-hidden", "true");
+      overlay.className = "theme-wash";
+      overlay.style.setProperty("--theme-origin-x", `${cx}px`);
+      overlay.style.setProperty("--theme-origin-y", `${cy}px`);
+      overlay.style.setProperty("--theme-radius", `${maxRadius}px`);
+      overlay.style.setProperty("--theme-wash-color", washColor);
+      overlay.style.setProperty("--theme-halo-color", haloColor);
+      document.documentElement.classList.add("theme-transitioning");
       document.body.appendChild(overlay);
 
       setIsTransitioning(true);
 
-      // Trigger animation
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          overlay.style.clipPath = `circle(${maxRadius}px at ${cx}px ${cy}px)`;
+          overlay.classList.add("is-active");
         });
       });
 
-      // Switch theme mid-animation
       setTimeout(() => {
         setTheme(newTheme);
         document.documentElement.classList.toggle("light", newTheme === "light");
-      }, 350);
+      }, 260);
 
-      // Clean up overlay
       setTimeout(() => {
-        overlay.style.opacity = "0";
-        overlay.style.transition = "opacity 0.3s ease";
-        setTimeout(() => {
-          overlay.remove();
-          setIsTransitioning(false);
-        }, 300);
-      }, 700);
+        overlay.classList.add("is-fading");
+      }, 520);
+
+      setTimeout(() => {
+        overlay.remove();
+        document.documentElement.classList.remove("theme-transitioning");
+        setIsTransitioning(false);
+      }, 760);
     },
     [theme, isTransitioning, reducedMotion]
   );

@@ -57,8 +57,8 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden bg-primary text-primary-foreground">
-      <div className="contact-lines absolute inset-0 opacity-25" aria-hidden="true" />
+    <section id="contact" aria-labelledby="contact-title" className="contact-section relative overflow-hidden">
+      <div className="contact-lines absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1360px] gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 28 }}
@@ -66,17 +66,17 @@ const ContactSection = () => {
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="font-mono-code text-[11px] uppercase text-primary-foreground/65">05 / {ui.eyebrow}</p>
+          <p className="font-mono-code text-[11px] uppercase text-primary">05 / {ui.eyebrow}</p>
           <h2 id="contact-title" className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.04] md:text-6xl lg:text-7xl">
             {ui.title}
           </h2>
-          <p className="mt-7 max-w-2xl text-base leading-relaxed text-primary-foreground/75 md:text-lg">{ui.intro}</p>
+          <p className="mt-7 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg">{ui.intro}</p>
 
           <div className="mt-10">
-            <p className="font-mono-code text-[10px] uppercase text-primary-foreground/55">{ui.start}</p>
+            <p className="font-mono-code text-[10px] uppercase text-white/45">{ui.start}</p>
             <a
               href={`mailto:${candidateProfile.email}`}
-              className="group mt-3 inline-flex max-w-full items-center gap-3 border-b-2 border-primary-foreground pb-2 text-xl font-semibold md:text-3xl"
+              className="group mt-3 inline-flex max-w-full items-center gap-3 border-b-2 border-primary pb-2 text-xl font-semibold transition-colors hover:text-primary md:text-3xl"
             >
               <Mail size={22} className="shrink-0" />
               <span className="break-all">{candidateProfile.email}</span>
@@ -102,19 +102,19 @@ const ContactSection = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ delay: 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="border-y border-primary-foreground/30 lg:border-l lg:border-y-0 lg:pl-12"
+          className="border-y border-white/15 lg:border-l lg:border-y-0 lg:pl-12"
         >
-          <p className="py-5 font-mono-code text-[10px] uppercase text-primary-foreground/55">{ui.profile}</p>
+          <p className="py-5 font-mono-code text-[10px] uppercase text-white/45">{ui.profile}</p>
           <div>
             {profileRows.map(([label, value]) => (
-              <div key={label} className="grid gap-2 border-t border-primary-foreground/25 py-5 sm:grid-cols-[90px_1fr] sm:gap-5">
-                <span className="font-mono-code text-[9px] uppercase text-primary-foreground/55">{label}</span>
+              <div key={label} className="grid gap-2 border-t border-white/15 py-5 sm:grid-cols-[90px_1fr] sm:gap-5">
+                <span className="font-mono-code text-[9px] uppercase text-white/45">{label}</span>
                 <span className="text-sm font-medium leading-relaxed">{value}</span>
               </div>
             ))}
           </div>
-          <div className="flex items-center gap-2 border-t border-primary-foreground/25 py-5 text-sm">
-            <MapPin size={15} />
+          <div className="flex items-center gap-2 border-t border-white/15 py-5 text-sm text-white/70">
+            <MapPin size={15} className="text-primary" />
             {copy(candidateProfile.location, lang)}
           </div>
         </motion.div>
