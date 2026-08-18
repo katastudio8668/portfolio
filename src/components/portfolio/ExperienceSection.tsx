@@ -3,6 +3,7 @@ import { GraduationCap } from "lucide-react";
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { careerHighlights, copy } from "@/data/portfolio";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
@@ -48,7 +49,7 @@ const ExperienceSection = () => {
       className="relative border-b border-border bg-card/35 py-20 md:py-28"
     >
       <div className="mx-auto grid max-w-[1360px] gap-12 px-5 md:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:h-fit">
+        <ProgressiveReveal direction="left" className="lg:sticky lg:top-28 lg:h-fit">
           <p className="font-mono-code text-[11px] uppercase text-primary">03 / {ui.eyebrow}</p>
           <h2 id="experience-title" className="mt-5 max-w-xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
             {ui.title}
@@ -63,16 +64,16 @@ const ExperienceSection = () => {
               />
             </span>
           </div>
-        </div>
+        </ProgressiveReveal>
 
         <div className="border-t border-border">
           {careerHighlights.map((item, index) => (
-            <motion.article
+            <ProgressiveReveal
+              as="article"
               key={`${item.period}-${item.company}`}
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              direction="right"
+              delay={(index % 2) * 0.04}
+              duration={0.62}
               className="grid gap-6 border-b border-border py-9 sm:grid-cols-[92px_1fr] md:py-12"
             >
               <div>
@@ -99,10 +100,10 @@ const ExperienceSection = () => {
                   ))}
                 </ul>
               </div>
-            </motion.article>
+            </ProgressiveReveal>
           ))}
 
-          <div className="grid gap-6 border-b border-border py-9 sm:grid-cols-[92px_1fr] md:py-12">
+          <ProgressiveReveal className="grid gap-6 border-b border-border py-9 sm:grid-cols-[92px_1fr] md:py-12">
             <div className="flex h-10 w-10 items-center justify-center border border-border text-primary">
               <GraduationCap size={18} />
             </div>
@@ -114,7 +115,7 @@ const ExperienceSection = () => {
               </div>
               <span className="font-mono-code text-[10px] text-primary">{ui.period}</span>
             </div>
-          </div>
+          </ProgressiveReveal>
         </div>
       </div>
     </section>

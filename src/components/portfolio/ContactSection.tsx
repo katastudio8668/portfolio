@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { candidateProfile, copy } from "@/data/portfolio";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
@@ -59,12 +59,7 @@ const ContactSection = () => {
     <section id="contact" aria-labelledby="contact-title" className="contact-section relative overflow-hidden">
       <div className="contact-lines absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1360px] gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <ProgressiveReveal direction="left" distance={24} duration={0.68}>
           <p className="font-mono-code text-[11px] uppercase text-primary">05 / {ui.eyebrow}</p>
           <h2 id="contact-title" className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.04] md:text-6xl lg:text-7xl">
             {ui.title}
@@ -94,13 +89,13 @@ const ContactSection = () => {
               </a>
             ))}
           </div>
-        </motion.div>
+        </ProgressiveReveal>
 
-        <motion.div
-          initial={false}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ delay: 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        <ProgressiveReveal
+          direction="right"
+          delay={0.08}
+          distance={24}
+          duration={0.68}
           className="border-y border-white/15 lg:border-l lg:border-y-0 lg:pl-12"
         >
           <p className="py-5 font-mono-code text-[10px] uppercase text-white/45">{ui.profile}</p>
@@ -116,7 +111,7 @@ const ContactSection = () => {
             <MapPin size={15} className="text-primary" />
             {copy(candidateProfile.location, lang)}
           </div>
-        </motion.div>
+        </ProgressiveReveal>
       </div>
     </section>
   );

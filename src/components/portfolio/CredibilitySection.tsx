@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Layers3, ShieldCheck, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { careerHighlights, copy } from "@/data/portfolio";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const sectionCopy = {
   en: {
@@ -74,22 +74,16 @@ const CredibilitySection = () => {
     <section id="profile" aria-labelledby="profile-title" className="relative border-b border-border bg-card/35 py-20 md:py-28">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <ProgressiveReveal direction="left" duration={0.62}>
             <p className="font-mono-code text-[11px] uppercase text-primary">01 / {ui.eyebrow}</p>
             <h2 id="profile-title" className="mt-5 max-w-xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
               {ui.title}
             </h2>
-          </motion.div>
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ delay: 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          </ProgressiveReveal>
+          <ProgressiveReveal
+            direction="right"
+            delay={0.06}
+            duration={0.62}
             className="lg:max-w-2xl lg:justify-self-end"
           >
             <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{ui.intro}</p>
@@ -98,19 +92,19 @@ const CredibilitySection = () => {
               <span className="h-px w-8 bg-primary" aria-hidden="true" />
               <span className="font-medium text-foreground">{ui.fitValue}</span>
             </div>
-          </motion.div>
+          </ProgressiveReveal>
         </div>
 
         <div className="mt-14 grid border-y border-border lg:grid-cols-[1.08fr_0.92fr] md:mt-20">
           <div className="py-2 lg:border-r lg:border-border lg:pr-12">
             <p className="py-5 font-mono-code text-[10px] uppercase text-muted-foreground">{ui.ownership}</p>
             {ownershipAreas.map((area, index) => (
-              <motion.article
+              <ProgressiveReveal
+                as="article"
                 key={area.title.en}
-                initial={false}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.45 }}
-                transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                direction="left"
+                delay={index * 0.06}
+                duration={0.52}
                 className="group grid gap-4 border-t border-border py-7 sm:grid-cols-[44px_1fr_auto] sm:items-start"
               >
                 <span className="flex h-10 w-10 items-center justify-center border border-border text-primary transition-colors group-hover:border-primary">
@@ -123,7 +117,7 @@ const CredibilitySection = () => {
                   </p>
                 </div>
                 <span className="hidden font-mono-code text-[10px] text-muted-foreground sm:block">0{index + 1}</span>
-              </motion.article>
+              </ProgressiveReveal>
             ))}
             <a href="#projects" className="group inline-flex items-center gap-2 py-7 text-sm font-semibold text-foreground hover:text-primary">
               {ui.projectsLink}
@@ -134,12 +128,12 @@ const CredibilitySection = () => {
           <div className="border-t border-border py-2 lg:border-t-0 lg:pl-12">
             <p className="py-5 font-mono-code text-[10px] uppercase text-muted-foreground">{ui.career}</p>
             {careerHighlights.slice(0, 3).map((item, index) => (
-              <motion.article
+              <ProgressiveReveal
+                as="article"
                 key={`${item.period}-${item.company}`}
-                initial={false}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.45 }}
-                transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                direction="right"
+                delay={index * 0.06}
+                duration={0.52}
                 className="border-t border-border py-7"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -148,7 +142,7 @@ const CredibilitySection = () => {
                 </div>
                 <p className="mt-2 text-sm font-medium text-accent">{copy(item.role, lang)}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy(item.summary, lang)}</p>
-              </motion.article>
+              </ProgressiveReveal>
             ))}
             <a href="#experience" className="group inline-flex items-center gap-2 py-7 text-sm font-semibold text-foreground hover:text-primary">
               {ui.experienceLink}

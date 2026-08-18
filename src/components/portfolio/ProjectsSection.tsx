@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ExternalLink, Smartphone } from "lucide-react";
 import type { Language } from "@/contexts/LanguageContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -10,6 +9,7 @@ import {
   type PublicProject,
 } from "@/data/portfolio";
 import CaseStudyVisual from "./CaseStudyVisual";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
@@ -63,11 +63,10 @@ const CaseStudyRow = ({ project, index, language }: CaseStudyRowProps) => {
 
   return (
     <article className="grid gap-10 border-t border-border py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      <ProgressiveReveal
+        direction={index % 2 === 0 ? "left" : "right"}
+        distance={24}
+        duration={0.68}
         className={`order-1 ${contentOrder}`}
       >
         <div className="flex flex-wrap items-center justify-between gap-3 font-mono-code text-[10px] uppercase">
@@ -109,17 +108,17 @@ const CaseStudyRow = ({ project, index, language }: CaseStudyRowProps) => {
             </span>
           ))}
         </div>
-      </motion.div>
+      </ProgressiveReveal>
 
-      <motion.div
-        initial={false}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      <ProgressiveReveal
+        direction={index % 2 === 0 ? "right" : "left"}
+        delay={0.08}
+        distance={20}
+        duration={0.7}
         className={`order-2 ${visualOrder}`}
       >
         <CaseStudyVisual visual={project.visual} label={`${ui.privateVisual}: ${copy(project.title, language)}`} />
-      </motion.div>
+      </ProgressiveReveal>
     </article>
   );
 };
@@ -128,11 +127,10 @@ const PublicProjectCard = ({ project, language, index }: { project: PublicProjec
   const ui = labels[language];
 
   return (
-    <motion.article
-      initial={false}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ delay: (index % 3) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <ProgressiveReveal
+      as="article"
+      delay={(index % 3) * 0.07}
+      duration={0.56}
       className="group border-t border-border pt-4"
     >
       <a
@@ -176,7 +174,7 @@ const PublicProjectCard = ({ project, language, index }: { project: PublicProjec
           ) : null}
         </div>
       </div>
-    </motion.article>
+    </ProgressiveReveal>
   );
 };
 

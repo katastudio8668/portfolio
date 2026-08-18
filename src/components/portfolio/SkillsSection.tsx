@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
 import { Braces, Layers3, ShieldCheck, Workflow } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { capabilityGroups, copy } from "@/data/portfolio";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
@@ -51,12 +51,12 @@ const SkillsSection = () => {
           {capabilityGroups.map((group, index) => {
             const Icon = groupIcons[index];
             return (
-              <motion.article
+              <ProgressiveReveal
+                as="article"
                 key={group.label.en}
-                initial={false}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: (index % 2) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                direction={index % 2 === 0 ? "left" : "right"}
+                delay={(index % 2) * 0.06}
+                duration={0.58}
                 className={`group relative min-h-[300px] border-b border-border p-7 transition-colors hover:bg-card/50 md:p-9 ${
                   index % 2 === 0 ? "md:border-r" : ""
                 } ${index > 1 ? "md:border-b-0" : ""}`}
@@ -76,7 +76,7 @@ const SkillsSection = () => {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </ProgressiveReveal>
             );
           })}
         </div>

@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { candidateProfile, copy, recruiterSignals } from "@/data/portfolio";
+import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
@@ -55,10 +56,8 @@ const HeroSection = () => {
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid gap-12 pb-14 pt-8 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-10">
           <motion.div style={{ y: textY }} className="max-w-3xl">
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            <ProgressiveReveal
+              duration={0.5}
               className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-code text-[11px] uppercase text-muted-foreground"
             >
               <span className="inline-flex items-center gap-2 text-primary">
@@ -67,21 +66,16 @@ const HeroSection = () => {
               </span>
               <span className="text-border" aria-hidden="true">/</span>
               <span>{candidateProfile.careerStart} - Present</span>
-            </motion.div>
+            </ProgressiveReveal>
 
-            <motion.h1
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-4xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-8xl"
-            >
-              {copy(candidateProfile.name, lang)}<span className="text-primary">.</span>
-            </motion.h1>
+            <ProgressiveReveal delay={0.06} distance={24} duration={0.64}>
+              <h1 className="max-w-4xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-8xl">
+                {copy(candidateProfile.name, lang)}<span className="text-primary">.</span>
+              </h1>
+            </ProgressiveReveal>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.18, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            <ProgressiveReveal
+              delay={0.12}
               className="mt-7 border-l-2 border-primary pl-5 md:mt-9 md:pl-7"
             >
               <p className="text-xl font-medium text-foreground md:text-2xl">
@@ -90,12 +84,10 @@ const HeroSection = () => {
               <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
                 {copy(candidateProfile.summary, lang)}
               </p>
-            </motion.div>
+            </ProgressiveReveal>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.28, duration: 0.6 }}
+            <ProgressiveReveal
+              delay={0.18}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
             >
               <span className="inline-flex items-center gap-2">
@@ -107,12 +99,10 @@ const HeroSection = () => {
                 <span className="mr-2 text-foreground">{ui.focus}</span>
                 {copy(candidateProfile.focus, lang)}
               </span>
-            </motion.div>
+            </ProgressiveReveal>
 
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.36, duration: 0.6 }}
+            <ProgressiveReveal
+              delay={0.24}
               className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
               <a href="#projects" className="button-primary group">
@@ -124,13 +114,14 @@ const HeroSection = () => {
                 {ui.email}
                 <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
-            </motion.div>
+            </ProgressiveReveal>
           </motion.div>
 
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ delay: 0.18, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          <ProgressiveReveal
+            direction="right"
+            delay={0.1}
+            distance={24}
+            duration={0.7}
             className="relative lg:pl-4"
           >
             <div className="work-preview group relative overflow-hidden border border-border bg-card shadow-[0_32px_100px_-56px_hsl(var(--primary)/0.55)]">
@@ -163,23 +154,23 @@ const HeroSection = () => {
             <div className="absolute -bottom-5 -left-2 hidden border border-border bg-background px-4 py-3 font-mono-code text-[10px] uppercase text-muted-foreground md:block lg:-left-1">
               AI workflows / React / Next.js
             </div>
-          </motion.div>
+          </ProgressiveReveal>
         </div>
 
         <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
           {recruiterSignals.map((signal, index) => (
-            <motion.div
+            <ProgressiveReveal
               key={signal.value}
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.46 + index * 0.07, duration: 0.5 }}
+              delay={0.28 + index * 0.05}
+              distance={12}
+              duration={0.46}
               className="grid min-h-[104px] grid-cols-[auto_1fr] items-center gap-4 border-b border-border px-1 py-5 sm:px-5 lg:border-b-0 lg:border-r lg:last:border-r-0"
             >
               <span className="text-3xl font-semibold text-primary">{signal.value}</span>
               <span className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
                 {copy(signal.label, lang)}
               </span>
-            </motion.div>
+            </ProgressiveReveal>
           ))}
         </div>
 
