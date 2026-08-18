@@ -3,15 +3,15 @@ import { resolve } from "node:path";
 import { describe, it, expect } from "vitest";
 
 describe("portfolio SEO shell", () => {
-  it("exposes senior frontend positioning and proof without running the app", () => {
+  it("provides complete metadata and a prerender target", () => {
     const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
 
     expect(html).toContain("Senior Frontend Engineer for SaaS & Admin Dashboards");
     expect(html).toContain("data-intensive React/Next.js apps");
-    expect(html).toContain("Led a 7-person engineering team");
-    expect(html).toContain("Clothing Rental Operations MVP");
-    expect(html).not.toContain("in 6 days");
     expect(html).toContain('"@type": "Person"');
+    expect(html).toContain('name="robots" content="index, follow');
+    expect(html).toContain('<div id="root"></div>');
+    expect(html).toContain("#root *");
   });
 
   it("publishes one canonical, crawlable portfolio URL", () => {

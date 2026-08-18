@@ -148,7 +148,6 @@ const HeroSection = () => {
                   style={{ y: imageY }}
                   width="800"
                   height="1000"
-                  fetchPriority="high"
                   className="h-[112%] w-full object-cover object-[center_34%] saturate-[0.82] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.02]"
                 />
                 <div className="portrait-shade absolute inset-0" aria-hidden="true" />

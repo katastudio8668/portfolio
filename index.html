@@ -8,11 +8,14 @@
   <meta name="description" content="Senior Frontend Engineer with 9+ years building SaaS platforms, admin dashboards, data-intensive React/Next.js apps, RBAC flows, REST API integrations, and production UI systems." />
   <meta name="author" content="Tran Thanh Tai" />
   <meta name="keywords" content="Tran Thanh Tai, Tài Trần, Senior Frontend Engineer, React, Next.js, TypeScript, SaaS, Admin Dashboard, RBAC, Data Intensive UI, Vietnam Developer" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://tai-tran.vercel.app/" />
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/avatar.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/profile.webp" />
+  <link rel="preload" as="image" href="/profile.webp" fetchpriority="high" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Tran Thanh Tai · Senior Frontend Engineer" />
@@ -66,32 +69,12 @@
 <body>
   <div id="root"></div>
   <noscript>
-    <main>
-      <h1>Tran Thanh Tai - Senior Frontend Engineer</h1>
-      <p>
-        Senior Frontend Engineer with 9+ years building SaaS platforms, responsive admin dashboards,
-        and data-intensive web applications with React, Next.js, TypeScript, reusable component systems,
-        REST API integration, RBAC, route guards, permission guards, and performance-oriented rendering.
-      </p>
-      <section>
-        <h2>Proof of work</h2>
-        <ul>
-          <li>Led a 7-person engineering team across task breakdown, code review, FE/BE alignment, and delivery planning.</li>
-          <li>Built SaaS audit workflow modules for Auvenir inside a large international delivery environment.</li>
-          <li>Built a real-time hospital Command Center dashboard for ISOFH with multiple REST API sources and large-data rendering.</li>
-          <li>Designed and delivered a Clothing Rental Operations MVP covering inventory, rental orders, payments, reports, bilingual UI, RBAC, and branch-level data isolation.</li>
-          <li>Shipped public web/mobile products including Finance Manager on Google Play.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Selected projects</h2>
-        <p>SaaS Audit Workflow Platform, Hospital Command Center Dashboard, Clothing Rental Operations MVP, Finance Manager, and Xeleb Landing.</p>
-      </section>
-      <section>
-        <h2>Contact</h2>
-        <p>Email: thanhtai.itwork@gmail.com | Phone: +84 97 282 8264 | Vietnam</p>
-      </section>
-    </main>
+    <style>
+      #root * {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    </style>
   </noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>

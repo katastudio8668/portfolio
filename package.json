@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:client && npm run build:server && npm run prerender && npm run verify:crawlability",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir node_modules/.cache/portfolio-ssr",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify:crawlability": "node scripts/verify-crawlability.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
