@@ -5,47 +5,49 @@ import xelebImage from "@/assets/projects/xeleb.webp";
 import seoleoImage from "@/assets/projects/seoleo.webp";
 import forwardImage from "@/assets/projects/4ward.webp";
 import nixusImage from "@/assets/projects/nixus.webp";
+import tinhVanCacImage from "@/assets/projects/vouucac.png";
 
 export type LocalizedText = Record<Language, string>;
 
 export const copy = (value: LocalizedText, language: Language) => value[language];
 
 export const candidateProfile = {
+  brand: "Lập Trình Thiên Đạo",
   name: {
-    en: "Tran Thanh Tai",
-    vi: "Trần Thanh Tài",
+    en: "Tài Trần",
+    vi: "Tài Trần",
   },
   role: {
-    en: "Senior Frontend Engineer",
-    vi: "Kỹ sư Frontend cao cấp",
+    en: "AI-native Software Engineer / Product Builder",
+    vi: "AI-native Software Engineer / Product Builder",
   },
   focus: {
-    en: "SaaS, admin dashboards, and data-intensive web applications",
-    vi: "SaaS, admin dashboard và ứng dụng web xử lý nhiều dữ liệu",
+    en: "AI-native products, SaaS platforms, and data-intensive systems",
+    vi: "Sản phẩm AI-native, nền tảng SaaS và hệ thống xử lý nhiều dữ liệu",
   },
   summary: {
-    en: "I turn operational complexity into maintainable React and Next.js products, from multi-role workflows and permissions to dense tables, forms, reports, and API-driven states.",
-    vi: "Tôi chuyển độ phức tạp trong vận hành thành sản phẩm React và Next.js dễ bảo trì, từ workflow đa vai trò và phân quyền đến bảng dữ liệu, form, báo cáo và trạng thái từ API.",
+    en: "I build AI-native products and operational software from product thesis to production architecture—combining 10+ years of engineering depth with human-in-the-loop AI workflows, reliable data systems, and hands-on delivery.",
+    vi: "Tôi xây dựng sản phẩm AI-native và phần mềm vận hành từ product thesis đến kiến trúc production—kết hợp hơn 10 năm kinh nghiệm kỹ thuật với AI workflow có human-in-the-loop, hệ thống dữ liệu tin cậy và delivery trực tiếp.",
   },
   location: {
     en: "Vietnam",
     vi: "Việt Nam",
   },
-  experienceYears: "9+",
+  experienceYears: "10+",
   teamLed: "7",
   careerStart: "2015",
   email: "thanhtai.itwork@gmail.com",
   phone: "+84 97 282 8264",
-  portfolioUrl: "https://tai-tran.vercel.app/",
-  primaryStack: ["React", "Next.js", "TypeScript", "REST API"],
+  portfolioUrl: "https://laptrinhthiendao.vercel.app/",
+  primaryStack: ["AI product engineering", "React", "Next.js", "TypeScript"],
 } as const;
 
 export const recruiterSignals = [
   {
-    value: "9+",
+    value: "10+",
     label: {
-      en: "years in software delivery",
-      vi: "năm phát triển sản phẩm",
+      en: "years building and shipping software",
+      vi: "năm xây dựng và ship phần mềm",
     },
   },
   {
@@ -56,17 +58,17 @@ export const recruiterSignals = [
     },
   },
   {
-    value: "3",
+    value: "0→1",
     label: {
-      en: "core domains: SaaS, healthcare, retail ops",
-      vi: "domain chính: SaaS, y tế, vận hành bán lẻ",
+      en: "product thinking through production delivery",
+      vi: "từ tư duy sản phẩm đến production delivery",
     },
   },
   {
-    value: "FE+",
+    value: "AI+",
     label: {
-      en: "frontend depth with backend context",
-      vi: "frontend chuyên sâu, hiểu backend",
+      en: "AI-native workflows with full-stack depth",
+      vi: "AI-native workflow với năng lực full-stack",
     },
   },
 ] satisfies Array<{ value: string; label: LocalizedText }>;
@@ -80,16 +82,61 @@ export interface FlagshipCaseStudy {
   period: string;
   context: LocalizedText;
   ownership: LocalizedText;
-  outcome: LocalizedText;
+  architecture: LocalizedText;
+  hardProblems: LocalizedText;
+  result: LocalizedText;
   proof: LocalizedText;
   stack: string[];
-  visual: "audit" | "healthcare" | "rental";
+  visual: "novelos" | "audit" | "healthcare";
 }
 
 export const flagshipCaseStudies: FlagshipCaseStudy[] = [
   {
-    id: "audit-saas",
+    id: "novelos",
     index: "01",
+    eyebrow: {
+      en: "AI-native flagship product",
+      vi: "Flagship product AI-native",
+    },
+    title: {
+      en: "NovelOS",
+      vi: "NovelOS",
+    },
+    role: {
+      en: "Independent Product Builder / Software Engineer",
+      vi: "Independent Product Builder / Software Engineer",
+    },
+    period: "2025 - Present",
+    context: {
+      en: "Long-form creators lose continuity across scattered notes, drafts, research, and disconnected AI chats. NovelOS explores a single product workspace for turning that fragmented process into a coherent creative system.",
+      vi: "Người sáng tác dài kỳ dễ mất tính liên tục giữa ghi chú, bản thảo, nghiên cứu và các cuộc hội thoại AI rời rạc. NovelOS hướng tới một workspace thống nhất để biến quy trình phân mảnh thành hệ thống sáng tác nhất quán.",
+    },
+    ownership: {
+      en: "Own the product thesis, workflow design, system boundaries, interaction model, and end-to-end implementation as an independent AI-native product builder.",
+      vi: "Phụ trách product thesis, thiết kế workflow, system boundary, interaction model và triển khai end-to-end với vai trò AI-native product builder độc lập.",
+    },
+    architecture: {
+      en: "Structured story context feeds reusable AI workflows; every generated artifact passes through explicit human review, versioning, and product-owned state before it can affect the working manuscript.",
+      vi: "Story context có cấu trúc cung cấp dữ liệu cho AI workflow tái sử dụng; mọi artifact được tạo đều đi qua human review, versioning và product state rõ ràng trước khi ảnh hưởng đến bản thảo.",
+    },
+    hardProblems: {
+      en: "Preserving long-context coherence, making model output reviewable, protecting author intent, and keeping the product adaptable as models and providers change.",
+      vi: "Giữ tính nhất quán của long context, làm output của model có thể review, bảo vệ ý đồ tác giả và giữ sản phẩm linh hoạt khi model hoặc provider thay đổi.",
+    },
+    result: {
+      en: "Established the product direction and system blueprint for the 2026 flagship. NovelOS is in active development; a public demo and verified usage metrics have not been published yet.",
+      vi: "Đã xác lập product direction và system blueprint cho flagship 2026. NovelOS đang được phát triển; demo public và usage metrics đã kiểm chứng chưa được công bố.",
+    },
+    proof: {
+      en: "Independent product in development — public demo and metrics forthcoming",
+      vi: "Sản phẩm độc lập đang phát triển — demo public và metrics sẽ được công bố sau",
+    },
+    stack: ["Next.js", "TypeScript", "LLM workflows", "PostgreSQL"],
+    visual: "novelos",
+  },
+  {
+    id: "audit-saas",
+    index: "02",
     eyebrow: {
       en: "Enterprise SaaS",
       vi: "SaaS doanh nghiệp",
@@ -111,20 +158,28 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       en: "Built reusable frontend and platform modules, then aligned shared UI foundations, API contracts, and service boundaries with backend teams.",
       vi: "Xây dựng module frontend và platform tái sử dụng, đồng thời thống nhất nền tảng UI, API contract và service boundary với backend.",
     },
-    outcome: {
-      en: "Improved consistency, maintainability, delivery speed, and cross-screen reliability for a large multi-team SaaS environment.",
-      vi: "Cải thiện tính nhất quán, khả năng bảo trì, tốc độ delivery và độ ổn định giữa các màn hình trong môi trường SaaS nhiều team.",
+    architecture: {
+      en: "Reusable React modules and shared UI foundations integrated with .NET Core services through stable REST contracts and explicit service boundaries.",
+      vi: "Các module React tái sử dụng và shared UI foundation tích hợp với dịch vụ .NET Core qua REST contract ổn định và service boundary rõ ràng.",
+    },
+    hardProblems: {
+      en: "Long-running stateful workflows, multi-role review chains, document-heavy screens, and maintaining consistency across a large multi-team product surface.",
+      vi: "Workflow có state kéo dài, chuỗi review đa vai trò, màn hình nhiều tài liệu và tính nhất quán trên product surface lớn với nhiều team.",
+    },
+    result: {
+      en: "Improved consistency, maintainability, delivery speed, and cross-screen reliability for a large international SaaS environment.",
+      vi: "Cải thiện tính nhất quán, khả năng bảo trì, tốc độ delivery và độ ổn định giữa các màn hình trong môi trường SaaS quốc tế quy mô lớn.",
     },
     proof: {
-      en: "Large international delivery environment",
-      vi: "Môi trường delivery quốc tế quy mô lớn",
+      en: "Large international delivery environment / 2019–2024",
+      vi: "Môi trường delivery quốc tế quy mô lớn / 2019–2024",
     },
     stack: ["React", ".NET Core", "REST API", "Docker"],
     visual: "audit",
   },
   {
     id: "hospital-command-center",
-    index: "02",
+    index: "03",
     eyebrow: {
       en: "Healthcare operations",
       vi: "Vận hành y tế",
@@ -146,51 +201,24 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       en: "Integrated multiple REST API sources, standardized Redux state, enforced permission-based data display, and tuned large-data rendering.",
       vi: "Tích hợp nhiều nguồn REST API, chuẩn hóa Redux state, áp dụng hiển thị theo quyền và tối ưu render dữ liệu lớn.",
     },
-    outcome: {
-      en: "Reduced cross-screen synchronization issues while improving responsiveness and usability for daily administrative workflows.",
-      vi: "Giảm lỗi đồng bộ giữa các màn hình, đồng thời cải thiện độ phản hồi và khả năng sử dụng trong workflow vận hành hằng ngày.",
+    architecture: {
+      en: "A permission-aware React dashboard normalized data from multiple operational APIs into predictable Redux state and reusable visualization surfaces.",
+      vi: "React dashboard theo phân quyền chuẩn hóa dữ liệu từ nhiều operational API vào Redux state nhất quán và các bề mặt visualization tái sử dụng.",
+    },
+    hardProblems: {
+      en: "Synchronizing fast-changing hospital data, rendering dense operational views, handling partial API states, and protecting role-scoped information.",
+      vi: "Đồng bộ dữ liệu bệnh viện thay đổi nhanh, render màn hình vận hành dày đặc, xử lý partial API state và bảo vệ thông tin theo vai trò.",
+    },
+    result: {
+      en: "Reduced cross-screen synchronization issues while improving responsiveness and usability for daily hospital administration workflows.",
+      vi: "Giảm lỗi đồng bộ giữa các màn hình, đồng thời cải thiện độ phản hồi và khả năng sử dụng trong workflow quản trị bệnh viện hằng ngày.",
     },
     proof: {
-      en: "Real-time, permission-aware operational UI",
-      vi: "UI vận hành real-time và theo phân quyền",
+      en: "Real-time, permission-aware operational UI / ISOFH",
+      vi: "UI vận hành real-time và theo phân quyền / ISOFH",
     },
     stack: ["React", "Redux", "REST API", "Data visualization"],
     visual: "healthcare",
-  },
-  {
-    id: "rental-operations",
-    index: "03",
-    eyebrow: {
-      en: "Retail operations MVP",
-      vi: "MVP vận hành bán lẻ",
-    },
-    title: {
-      en: "Clothing Rental Operations MVP",
-      vi: "MVP vận hành cho thuê trang phục",
-    },
-    role: {
-      en: "Senior Frontend / Full-stack Engineer",
-      vi: "Senior Frontend / Full-stack Engineer",
-    },
-    period: "2024 - Present",
-    context: {
-      en: "A bilingual admin and showroom product covering inventory lifecycle, rental orders, payments, reporting, roles, and branch-scoped data.",
-      vi: "Sản phẩm admin và showroom song ngữ cho vòng đời tồn kho, đơn thuê, thanh toán, báo cáo, vai trò và dữ liệu theo chi nhánh.",
-    },
-    ownership: {
-      en: "Designed the domain structure, reusable UI foundations, RBAC and route guards, API layers, responsive workflows, and technical handover.",
-      vi: "Thiết kế cấu trúc domain, nền tảng UI tái sử dụng, RBAC và route guard, lớp API, workflow responsive và tài liệu bàn giao.",
-    },
-    outcome: {
-      en: "Converted a manual operational model into a coherent product foundation ready for iterative delivery across admin and customer-facing surfaces.",
-      vi: "Chuyển mô hình vận hành thủ công thành nền tảng sản phẩm nhất quán để phát triển lặp cho cả admin và giao diện khách hàng.",
-    },
-    proof: {
-      en: "Private product - architecture and workflow case study",
-      vi: "Sản phẩm private - case study về kiến trúc và workflow",
-    },
-    stack: ["Next.js", "TypeScript", "Supabase", "TanStack Query"],
-    visual: "rental",
   },
 ];
 
@@ -206,6 +234,18 @@ export interface PublicProject {
 }
 
 export const publicProjectArchive: PublicProject[] = [
+  {
+    title: "Tinh Văn Các",
+    role: { en: "Independent Product Builder", vi: "Independent Product Builder" },
+    description: {
+      en: "A published Android reading product with a searchable story library, Google sign-in, synchronized reading history, favorites, and adjustable reading modes.",
+      vi: "Sản phẩm đọc truyện Android đã phát hành với thư viện có tìm kiếm, Google sign-in, đồng bộ lịch sử đọc, yêu thích và chế độ đọc tùy chỉnh.",
+    },
+    year: "2025",
+    image: tinhVanCacImage,
+    url: "https://play.google.com/store/apps/details?id=com.vouucac.tinhvancac",
+    stack: ["React Native", "Authentication", "Cloud sync"],
+  },
   {
     title: "Xeleb Landing",
     role: { en: "Frontend Lead", vi: "Frontend Lead" },
@@ -284,25 +324,25 @@ export const publicProjectArchive: PublicProject[] = [
 export const careerHighlights = [
   {
     period: "2024 - Present",
-    company: "Independent",
+    company: "Lập Trình Thiên Đạo / Independent",
     role: {
-      en: "Senior Frontend / Full-stack Engineer",
-      vi: "Senior Frontend / Full-stack Engineer",
+      en: "AI-native Software Engineer / Product Builder",
+      vi: "AI-native Software Engineer / Product Builder",
     },
     summary: {
-      en: "React and Next.js admin products, architecture, RBAC, API integration, stakeholder delivery, and handover.",
-      vi: "Sản phẩm admin React và Next.js, kiến trúc, RBAC, tích hợp API, làm việc với stakeholder và bàn giao.",
+      en: "Independent product engineering across NovelOS, production web/mobile products, AI-native workflow design, architecture, and end-to-end delivery.",
+      vi: "Product engineering độc lập với NovelOS, sản phẩm web/mobile production, thiết kế AI-native workflow, kiến trúc và delivery end-to-end.",
     },
     highlights: {
       en: [
-        "Designed responsive admin workflows for dashboards, inventory, orders, payments, reports, and settings.",
-        "Separated components, hooks, services, types, and data access to reduce duplicated and hard-coded logic.",
-        "Worked directly with stakeholders, backend, and QA through clarification, integration, review, and handover.",
+        "Defined NovelOS as an AI-native product system built around structured context, human review, versioned outputs, and author control.",
+        "Shipped public web and mobile products including Tinh Văn Các and Finance Manager with independently verifiable store releases.",
+        "Designed SaaS/admin foundations across domain modules, RBAC, API integration, responsive workflows, and technical handover.",
       ],
       vi: [
-        "Thiết kế workflow admin responsive cho dashboard, inventory, orders, payments, reports và settings.",
-        "Tách components, hooks, services, types và data access để giảm logic trùng lặp và hard-code.",
-        "Làm việc trực tiếp với stakeholder, backend và QA từ làm rõ yêu cầu đến tích hợp, review và bàn giao.",
+        "Định nghĩa NovelOS như một AI-native product system dựa trên structured context, human review, versioned output và quyền kiểm soát của tác giả.",
+        "Ship sản phẩm web/mobile public gồm Tinh Văn Các và Finance Manager với store release có thể kiểm chứng độc lập.",
+        "Thiết kế nền tảng SaaS/admin gồm domain module, RBAC, API integration, responsive workflow và technical handover.",
       ],
     },
   },
@@ -386,12 +426,12 @@ export const careerHighlights = [
 
 export const capabilityGroups = [
   {
-    label: { en: "Product UI", vi: "Product UI" },
-    items: ["Admin dashboards", "Complex forms", "Data tables", "Reports & states"],
+    label: { en: "AI-native products", vi: "Sản phẩm AI-native" },
+    items: ["Structured context", "Human review loops", "Versioned outputs", "Model-aware UX"],
   },
   {
-    label: { en: "Architecture", vi: "Kiến trúc" },
-    items: ["Domain modules", "Reusable components", "Service layers", "Shared types"],
+    label: { en: "Product architecture", vi: "Kiến trúc sản phẩm" },
+    items: ["Domain modules", "Workflow boundaries", "Service layers", "Reliable states"],
   },
   {
     label: { en: "Data & security", vi: "Dữ liệu & bảo mật" },

@@ -6,28 +6,28 @@ import { candidateProfile, copy, recruiterSignals } from "@/data/portfolio";
 
 const labels = {
   en: {
-    eyebrow: "Vietnam / Frontend specialist",
+    eyebrow: "Lập Trình Thiên Đạo / Vietnam",
     focus: "Building",
-    projects: "Selected case studies",
+    projects: "Featured Projects",
     email: "Email me",
-    visualEyebrow: "Candidate profile",
+    visualEyebrow: "AI-native builder profile",
     visualStatus: "Profile / 2026",
-    visualTitle: "Tran Thanh Tai",
-    visualMeta: "Vietnam / 9+ years",
-    visualNote: "Senior Frontend Engineer focused on SaaS, admin systems, and data-intensive product UI.",
-    scroll: "Explore proof of work",
+    visualTitle: "Tài Trần",
+    visualMeta: "Vietnam / 10+ years",
+    visualNote: "AI-native Software Engineer and Product Builder with senior production depth across SaaS, web, mobile, and operational systems.",
+    scroll: "Explore product evidence",
   },
   vi: {
-    eyebrow: "Việt Nam / Chuyên gia Frontend",
-    focus: "Tập trung",
-    projects: "Xem case study",
+    eyebrow: "Lập Trình Thiên Đạo / Việt Nam",
+    focus: "Đang xây dựng",
+    projects: "Featured Projects",
     email: "Gửi email",
-    visualEyebrow: "Hồ sơ ứng viên",
+    visualEyebrow: "Hồ sơ AI-native builder",
     visualStatus: "Hồ sơ / 2026",
-    visualTitle: "Trần Thanh Tài",
-    visualMeta: "Việt Nam / 9+ năm",
-    visualNote: "Senior Frontend Engineer tập trung vào SaaS, admin system và product UI xử lý nhiều dữ liệu.",
-    scroll: "Khám phá bằng chứng năng lực",
+    visualTitle: "Tài Trần",
+    visualMeta: "Việt Nam / 10+ năm",
+    visualNote: "AI-native Software Engineer và Product Builder với năng lực production senior trên SaaS, web, mobile và hệ thống vận hành.",
+    scroll: "Khám phá bằng chứng sản phẩm",
   },
 } as const;
 
@@ -56,7 +56,7 @@ const HeroSection = () => {
         <div className="grid gap-12 pb-14 pt-8 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-10">
           <motion.div style={{ y: textY }} className="max-w-3xl">
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-code text-[11px] uppercase text-muted-foreground"
@@ -70,7 +70,7 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 36 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-4xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-8xl"
@@ -79,7 +79,7 @@ const HeroSection = () => {
             </motion.h1>
 
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="mt-7 border-l-2 border-primary pl-5 md:mt-9 md:pl-7"
@@ -93,7 +93,7 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.28, duration: 0.6 }}
               className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
@@ -110,7 +110,7 @@ const HeroSection = () => {
             </motion.div>
 
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.36, duration: 0.6 }}
               className="mt-9 flex flex-col gap-3 sm:flex-row"
@@ -128,7 +128,7 @@ const HeroSection = () => {
           </motion.div>
 
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, x: 42, rotate: 1.5 }}
+            initial={false}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
             transition={{ delay: 0.18, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:pl-4"
@@ -144,7 +144,7 @@ const HeroSection = () => {
               <div className="relative aspect-[4/3] overflow-hidden bg-secondary/30 md:aspect-[16/11]">
                 <motion.img
                   src="/profile.webp"
-                  alt="Professional portrait of Tran Thanh Tai"
+                  alt="Professional portrait of Tài Trần"
                   style={{ y: imageY }}
                   width="800"
                   height="1000"
@@ -161,7 +161,7 @@ const HeroSection = () => {
               </div>
             </div>
             <div className="absolute -bottom-5 -left-2 hidden border border-border bg-background px-4 py-3 font-mono-code text-[10px] uppercase text-muted-foreground md:block lg:-left-1">
-              React / Next.js / TypeScript
+              AI workflows / React / Next.js
             </div>
           </motion.div>
         </div>
@@ -170,7 +170,7 @@ const HeroSection = () => {
           {recruiterSignals.map((signal, index) => (
             <motion.div
               key={signal.value}
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.46 + index * 0.07, duration: 0.5 }}
               className="grid min-h-[104px] grid-cols-[auto_1fr] items-center gap-4 border-b border-border px-1 py-5 sm:px-5 lg:border-b-0 lg:border-r lg:last:border-r-0"

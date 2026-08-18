@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { candidateProfile, copy } from "@/data/portfolio";
@@ -6,9 +6,9 @@ import { candidateProfile, copy } from "@/data/portfolio";
 const labels = {
   en: {
     eyebrow: "Contact",
-    title: "Need someone to own the complex frontend?",
+    title: "Building an AI-native product—or a system too complex for a wrapper?",
     intro:
-      "I work best on SaaS and operational products where architecture, data states, permissions, and delivery quality all matter.",
+      "I work best where product judgment and engineering depth meet: AI-native workflows, SaaS platforms, operational systems, and 0→1 product delivery.",
     start: "Start a conversation",
     profile: "Candidate profile",
     role: "Role",
@@ -22,9 +22,9 @@ const labels = {
   },
   vi: {
     eyebrow: "Liên hệ",
-    title: "Bạn cần người phụ trách phần frontend phức tạp?",
+    title: "Bạn đang xây sản phẩm AI-native—hay một hệ thống quá phức tạp cho wrapper?",
     intro:
-      "Tôi phù hợp nhất với SaaS và sản phẩm vận hành, nơi kiến trúc, trạng thái dữ liệu, phân quyền và chất lượng delivery đều quan trọng.",
+      "Tôi phù hợp nhất ở giao điểm giữa product judgment và engineering depth: AI-native workflow, SaaS platform, hệ thống vận hành và delivery sản phẩm 0→1.",
     start: "Bắt đầu trao đổi",
     profile: "Hồ sơ ứng viên",
     role: "Vai trò",
@@ -40,7 +40,6 @@ const labels = {
 
 const ContactSection = () => {
   const { lang } = useLanguage();
-  const reducedMotion = useReducedMotion();
   const ui = labels[lang];
 
   const profileRows = [
@@ -61,7 +60,7 @@ const ContactSection = () => {
       <div className="contact-lines absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1360px] gap-14 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -98,7 +97,7 @@ const ContactSection = () => {
         </motion.div>
 
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, x: 28 }}
+          initial={false}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ delay: 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

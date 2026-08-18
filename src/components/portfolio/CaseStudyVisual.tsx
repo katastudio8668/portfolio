@@ -18,6 +18,61 @@ const resetSpotlight = (event: PointerEvent<HTMLDivElement>) => {
   event.currentTarget.style.setProperty("--spot-y", "50%");
 };
 
+const NovelOSVisual = () => (
+  <div className="relative z-10 flex h-full flex-col p-5 md:p-7">
+    <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono-code text-[10px] uppercase text-white/55">
+      <span>NovelOS / Product blueprint</span>
+      <span className="inline-flex items-center gap-2 text-accent">
+        <span className="case-live-dot h-1.5 w-1.5 bg-accent" /> In development
+      </span>
+    </div>
+
+    <div className="grid flex-1 gap-4 pt-5 sm:grid-cols-[0.82fr_1.18fr]">
+      <div className="border border-white/10 bg-black/20 p-4 md:p-5">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="font-mono-code text-[9px] uppercase text-white/40">Structured context</p>
+            <p className="mt-2 text-xl font-semibold text-white">One creative system</p>
+          </div>
+          <Boxes size={21} className="text-primary" />
+        </div>
+        <div className="mt-6 space-y-3">
+          {["Story bible", "Characters & worlds", "Draft workspace", "Review queue"].map((item, index) => (
+            <div key={item} className="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-white/65">
+              <span>{item}</span>
+              <span className={index < 2 ? "text-primary" : "text-white/40"}>{index < 2 ? "Context" : "Workflow"}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex flex-col border border-white/10 bg-black/20 p-4 md:p-5">
+        <div className="flex items-center justify-between">
+          <p className="font-mono-code text-[9px] uppercase text-white/40">AI-native workflow</p>
+          <FileCheck2 size={20} className="text-accent" />
+        </div>
+        <div className="mt-7 grid grid-cols-4 gap-2">
+          {["Context", "Generate", "Review", "Version"].map((step, index) => (
+            <div key={step} className="text-center">
+              <span className={`mx-auto block h-2.5 w-2.5 ${index < 2 ? "bg-primary" : "border border-white/35 bg-black"}`} />
+              <span className="mt-2 block text-[9px] text-white/45">{step}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-7 border-t border-white/10 pt-4">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-white/55">Human approval gate</span>
+            <span className="inline-flex items-center gap-1.5 text-primary"><ShieldCheck size={14} /> Required</span>
+          </div>
+          <p className="mt-5 border-l border-primary pl-4 text-xs leading-relaxed text-white/50">
+            AI proposes. The product preserves context, reviewability, versions, and author intent.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 const AuditVisual = () => (
   <div className="relative z-10 flex h-full flex-col p-5 md:p-7">
     <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono-code text-[10px] uppercase text-white/55">
@@ -175,6 +230,7 @@ const RentalVisual = () => (
 );
 
 const visualByType = {
+  novelos: NovelOSVisual,
   audit: AuditVisual,
   healthcare: HealthcareVisual,
   rental: RentalVisual,

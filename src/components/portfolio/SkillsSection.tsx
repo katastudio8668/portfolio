@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Braces, Layers3, ShieldCheck, Workflow } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { capabilityGroups, copy } from "@/data/portfolio";
@@ -6,16 +6,16 @@ import { capabilityGroups, copy } from "@/data/portfolio";
 const labels = {
   en: {
     eyebrow: "Capabilities",
-    title: "Depth where product complexity lives.",
+    title: "AI-native product engineering, backed by production depth.",
     intro:
-      "The stack matters, but the value is knowing how to apply it across domain boundaries, unreliable states, permissions, and team delivery.",
+      "The differentiator is not an AI tool list. It is the ability to combine model-aware workflows with product architecture, reliable states, security, and delivery discipline.",
     stack: "Working stack",
   },
   vi: {
     eyebrow: "Năng lực",
-    title: "Chuyên sâu ở nơi sản phẩm thực sự phức tạp.",
+    title: "AI-native product engineering trên nền tảng production vững chắc.",
     intro:
-      "Công nghệ quan trọng, nhưng giá trị nằm ở cách áp dụng nó cho domain boundary, trạng thái không ổn định, phân quyền và delivery của team.",
+      "Điểm khác biệt không nằm ở danh sách AI tool. Nó nằm ở khả năng kết hợp model-aware workflow với product architecture, reliable state, security và kỷ luật delivery.",
     stack: "Công nghệ sử dụng",
   },
 } as const;
@@ -23,16 +23,15 @@ const labels = {
 const groupIcons = [Braces, Layers3, ShieldCheck, Workflow];
 
 const workingStack = [
+  ["AI product", "Workflow design", "Structured context", "Human review", "Evaluation-ready UX"],
   ["Core frontend", "React", "Next.js App Router", "TypeScript", "React Native"],
-  ["UI & data", "Tailwind CSS", "Ant Design", "Mantine", "Recharts"],
   ["State & API", "TanStack Query", "Redux", "MobX", "REST / OpenAPI"],
-  ["Backend context", "NestJS", ".NET Core", "PostgreSQL", "Supabase"],
+  ["Backend & data", "NestJS", ".NET Core", "PostgreSQL", "Supabase"],
   ["Delivery", "GitHub / GitLab", "Docker", "Vercel", "Google Cloud"],
 ] as const;
 
 const SkillsSection = () => {
   const { lang } = useLanguage();
-  const reducedMotion = useReducedMotion();
   const ui = labels[lang];
 
   return (
@@ -54,7 +53,7 @@ const SkillsSection = () => {
             return (
               <motion.article
                 key={group.label.en}
-                initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: (index % 2) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

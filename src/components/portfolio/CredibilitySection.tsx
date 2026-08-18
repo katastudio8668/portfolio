@@ -1,29 +1,29 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Layers3, ShieldCheck, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { careerHighlights, copy } from "@/data/portfolio";
 
 const sectionCopy = {
   en: {
-    eyebrow: "Recruiter brief",
-    title: "The frontend work I can own.",
+    eyebrow: "Credibility, not adjectives",
+    title: "Senior engineering depth. AI-native product ownership.",
     intro:
-      "Best fit for teams building operational SaaS where UI quality depends on understanding permissions, data states, business rules, and long-term maintainability.",
-    fit: "Strongest fit",
-    fitValue: "Senior IC / hands-on lead",
+      "AI-native is not a chat wrapper here. It means designing the product, context, review loops, state, and system boundaries so AI can participate without making the software unreliable.",
+    fit: "Positioning",
+    fitValue: "AI-native Software Engineer / Product Builder",
     ownership: "Ownership areas",
     career: "Recent career snapshot",
     experienceLink: "Full work experience",
     projectsLink: "See the systems behind the claims",
   },
   vi: {
-    eyebrow: "Tóm tắt cho recruiter",
-    title: "Phạm vi frontend tôi có thể phụ trách.",
+    eyebrow: "Credibility, không phải tính từ",
+    title: "Chiều sâu senior engineering. Quyền sở hữu sản phẩm AI-native.",
     intro:
-      "Phù hợp nhất với team xây dựng SaaS vận hành, nơi chất lượng UI phụ thuộc vào phân quyền, trạng thái dữ liệu, business rule và khả năng bảo trì dài hạn.",
-    fit: "Vai trò phù hợp",
-    fitValue: "Senior IC / hands-on lead",
-    ownership: "Phạm vi đảm nhiệm",
+      "AI-native ở đây không phải một chat wrapper. Đó là thiết kế product, context, review loop, state và system boundary để AI tham gia mà không làm phần mềm mất độ tin cậy.",
+    fit: "Định vị",
+    fitValue: "AI-native Software Engineer / Product Builder",
+    ownership: "Vai trò",
     career: "Tóm tắt hành trình gần đây",
     experienceLink: "Xem đầy đủ kinh nghiệm",
     projectsLink: "Xem hệ thống đứng sau các bằng chứng",
@@ -34,23 +34,23 @@ const ownershipAreas = [
   {
     icon: Layers3,
     title: {
-      en: "Product UI architecture",
-      vi: "Kiến trúc Product UI",
+      en: "AI-native product systems",
+      vi: "Hệ thống sản phẩm AI-native",
     },
     description: {
-      en: "Domain modules, reusable components, hooks, service layers, shared types, and predictable screen states.",
-      vi: "Domain module, component tái sử dụng, hooks, service layer, shared types và trạng thái màn hình nhất quán.",
+      en: "Structured context, reusable AI workflows, explicit human approval, versioned outputs, and model-aware interaction design.",
+      vi: "Structured context, AI workflow tái sử dụng, human approval rõ ràng, versioned output và interaction design hiểu giới hạn của model.",
     },
   },
   {
     icon: ShieldCheck,
     title: {
-      en: "Permissions and data boundaries",
-      vi: "Phân quyền và ranh giới dữ liệu",
+      en: "Production architecture",
+      vi: "Kiến trúc production",
     },
     description: {
-      en: "JWT and refresh flows, RBAC, route guards, permission-aware UI, and branch or unit-scoped data.",
-      vi: "JWT và refresh flow, RBAC, route guard, UI theo quyền và dữ liệu giới hạn theo chi nhánh hoặc đơn vị.",
+      en: "Domain boundaries, data contracts, RBAC, reliable async states, service layers, and systems teams can maintain after handover.",
+      vi: "Domain boundary, data contract, RBAC, async state tin cậy, service layer và hệ thống team có thể maintain sau bàn giao.",
     },
   },
   {
@@ -68,7 +68,6 @@ const ownershipAreas = [
 
 const CredibilitySection = () => {
   const { lang } = useLanguage();
-  const reducedMotion = useReducedMotion();
   const ui = sectionCopy[lang];
 
   return (
@@ -76,7 +75,7 @@ const CredibilitySection = () => {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -87,7 +86,7 @@ const CredibilitySection = () => {
             </h2>
           </motion.div>
           <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -108,7 +107,7 @@ const CredibilitySection = () => {
             {ownershipAreas.map((area, index) => (
               <motion.article
                 key={area.title.en}
-                initial={reducedMotion ? false : { opacity: 0, x: -20 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.45 }}
                 transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -137,7 +136,7 @@ const CredibilitySection = () => {
             {careerHighlights.slice(0, 3).map((item, index) => (
               <motion.article
                 key={`${item.period}-${item.company}`}
-                initial={reducedMotion ? false : { opacity: 0, x: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.45 }}
                 transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}

@@ -61,9 +61,9 @@ const Navbar = () => {
     >
       <nav className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-5 md:h-[72px] md:px-8" aria-label="Primary navigation">
         <a href="#home" className="group flex items-center gap-4" onClick={() => setMobileOpen(false)}>
-          <span className="font-display text-sm font-semibold text-foreground transition-colors group-hover:text-primary">TRAN TAI</span>
+          <span className="font-display text-xs font-semibold text-foreground transition-colors group-hover:text-primary lg:text-sm">LẬP TRÌNH THIÊN ĐẠO</span>
           <span className="hidden h-4 w-px bg-border lg:block" aria-hidden="true" />
-          <span className="hidden font-mono-code text-[9px] uppercase text-muted-foreground lg:block">Senior Frontend Engineer</span>
+          <span className="hidden font-mono-code text-[9px] uppercase text-muted-foreground xl:block">AI-native Engineer / Product Builder</span>
         </a>
 
         <div className="hidden items-center md:flex">
@@ -149,8 +149,8 @@ const Navbar = () => {
                 ))}
               </div>
               <div className="mt-auto border-t border-border pt-5">
-                <p className="text-sm font-medium text-foreground">Tran Thanh Tai</p>
-                <p className="mt-1 text-xs text-muted-foreground">Senior Frontend Engineer / Vietnam</p>
+                <p className="text-sm font-medium text-foreground">Lập Trình Thiên Đạo / Tài Trần</p>
+                <p className="mt-1 text-xs text-muted-foreground">AI-native Software Engineer / Product Builder</p>
               </div>
             </div>
           </motion.div>

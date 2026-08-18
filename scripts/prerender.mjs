@@ -24,7 +24,7 @@ if (!template.includes(rootMarker)) {
 
 const appHtml = serverEntry.render("/");
 
-if (!appHtml.includes("Tran Thanh Tai") || !appHtml.includes("SaaS Audit Workflow Platform")) {
+if (!appHtml.includes("Lập Trình Thiên Đạo") || !appHtml.includes("NovelOS")) {
   throw new Error("Cannot prerender: server output is missing critical portfolio content");
 }
 

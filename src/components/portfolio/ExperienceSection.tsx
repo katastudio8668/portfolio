@@ -7,9 +7,9 @@ import { careerHighlights, copy } from "@/data/portfolio";
 const labels = {
   en: {
     eyebrow: "Experience",
-    title: "A career built inside real delivery teams.",
+    title: "10+ years from software delivery to AI-native products.",
     intro:
-      "Hands-on frontend depth, enough backend context to make sound boundaries, and leadership experience without leaving implementation behind.",
+      "A career spanning game development, full-stack systems, enterprise SaaS, team leadership, shipped mobile products, and independent AI-native product building.",
     span: "2015 - Present",
     education: "Education",
     degree: "B.S. in Software Technology",
@@ -18,9 +18,9 @@ const labels = {
   },
   vi: {
     eyebrow: "Kinh nghiệm",
-    title: "Sự nghiệp được xây dựng trong các team delivery thực tế.",
+    title: "10+ năm từ software delivery đến sản phẩm AI-native.",
     intro:
-      "Frontend chuyên sâu, đủ ngữ cảnh backend để thiết kế boundary hợp lý và có kinh nghiệm lead mà vẫn trực tiếp triển khai.",
+      "Hành trình từ game development, hệ thống full-stack, enterprise SaaS và team leadership đến mobile product đã phát hành và sản phẩm AI-native độc lập.",
     span: "2015 - Hiện tại",
     education: "Học vấn",
     degree: "Cử nhân Công nghệ Phần mềm",
@@ -69,7 +69,7 @@ const ExperienceSection = () => {
           {careerHighlights.map((item, index) => (
             <motion.article
               key={`${item.period}-${item.company}`}
-              initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}

@@ -9,14 +9,17 @@ const [html, robots, sitemap] = await Promise.all([
 ]);
 
 const requiredHtmlSignals = [
-  "<title>Tran Thanh Tai",
+  "<title>Lập Trình Thiên Đạo · Tài Trần",
   'name="robots" content="index, follow',
   'rel="canonical"',
   'type="application/ld+json"',
-  "Senior Frontend Engineer",
+  "AI-native Software Engineer / Product Builder",
+  "10+",
+  "Featured Projects",
+  "NovelOS",
   "SaaS Audit Workflow Platform",
   "Hospital Command Center Dashboard",
-  "Clothing Rental Operations MVP",
+  "Experience",
   "Titan Technology",
   "thanhtai.itwork@gmail.com",
 ];
@@ -31,11 +34,11 @@ if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) {
   missingSignals.push("indexable robots.txt");
 }
 
-if (!robots.includes("Sitemap: https://tai-tran.vercel.app/sitemap.xml")) {
+if (!robots.includes("Sitemap: https://laptrinhthiendao.vercel.app/sitemap.xml")) {
   missingSignals.push("robots sitemap declaration");
 }
 
-if (!sitemap.includes("<loc>https://tai-tran.vercel.app/</loc>")) {
+if (!sitemap.includes("<loc>https://laptrinhthiendao.vercel.app/</loc>")) {
   missingSignals.push("canonical sitemap URL");
 }
 

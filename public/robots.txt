@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://tai-tran.vercel.app/sitemap.xml
+Sitemap: https://laptrinhthiendao.vercel.app/sitemap.xml

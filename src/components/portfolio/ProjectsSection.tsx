@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, ExternalLink, Smartphone } from "lucide-react";
 import type { Language } from "@/contexts/LanguageContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,15 +13,17 @@ import CaseStudyVisual from "./CaseStudyVisual";
 
 const labels = {
   en: {
-    eyebrow: "Selected work",
-    title: "Systems that show how I think.",
+    eyebrow: "Featured Projects",
+    title: "Products and systems I built, led, and productized.",
     intro:
-      "Three CV-backed case studies selected for product complexity, ownership, and operational value - not visual novelty alone.",
-    context: "Context",
-    ownership: "What I owned",
-    outcome: "Result",
-    proof: "Evidence signal",
-    privateVisual: "Interactive system map for a private product case study",
+      "Three flagship case studies, ordered by product ownership and seniority signal: problem, role, architecture, hard problems, result, and evidence.",
+    problem: "Problem",
+    ownership: "My role",
+    architecture: "Architecture",
+    hardProblems: "Hard problems",
+    result: "Result",
+    proof: "Evidence / status",
+    privateVisual: "Product architecture visual for case study",
     archiveEyebrow: "Public interface archive",
     archiveTitle: "Live builds you can inspect.",
     archiveIntro: "Only currently reachable public deployments are listed here.",
@@ -29,15 +31,17 @@ const labels = {
     mobile: "Open mobile app",
   },
   vi: {
-    eyebrow: "Dự án tiêu biểu",
-    title: "Những hệ thống thể hiện cách tôi tư duy.",
+    eyebrow: "Featured Projects",
+    title: "Sản phẩm và hệ thống tôi trực tiếp xây dựng, dẫn dắt và productize.",
     intro:
-      "Ba case study từ CV được chọn vì độ phức tạp sản phẩm, phạm vi sở hữu và giá trị vận hành, không chỉ vì phần nhìn.",
-    context: "Bối cảnh",
-    ownership: "Phần tôi đảm nhiệm",
-    outcome: "Kết quả",
-    proof: "Tín hiệu bằng chứng",
-    privateVisual: "System map tương tác cho case study sản phẩm private",
+      "Ba flagship case study được sắp theo product ownership và tín hiệu seniority: bài toán, vai trò, kiến trúc, vấn đề khó, kết quả và bằng chứng.",
+    problem: "Bài toán",
+    ownership: "Vai trò",
+    architecture: "Kiến trúc",
+    hardProblems: "Vấn đề khó",
+    result: "Kết quả",
+    proof: "Bằng chứng / trạng thái",
+    privateVisual: "Product architecture visual cho case study",
     archiveEyebrow: "Kho giao diện public",
     archiveTitle: "Các bản build có thể kiểm tra trực tiếp.",
     archiveIntro: "Chỉ những deployment public đang truy cập được mới xuất hiện ở đây.",
@@ -50,10 +54,9 @@ interface CaseStudyRowProps {
   project: FlagshipCaseStudy;
   index: number;
   language: Language;
-  reducedMotion: boolean | null;
 }
 
-const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowProps) => {
+const CaseStudyRow = ({ project, index, language }: CaseStudyRowProps) => {
   const ui = labels[language];
   const contentOrder = index % 2 === 0 ? "lg:order-1" : "lg:order-2";
   const visualOrder = index % 2 === 0 ? "lg:order-2" : "lg:order-1";
@@ -61,7 +64,7 @@ const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowP
   return (
     <article className="grid gap-10 border-t border-border py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
       <motion.div
-        initial={reducedMotion ? false : { opacity: 0, x: index % 2 === 0 ? -28 : 28 }}
+        initial={false}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -78,9 +81,11 @@ const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowP
 
         <dl className="mt-9 border-y border-border">
           {[
-            [ui.context, copy(project.context, language)],
+            [ui.problem, copy(project.context, language)],
             [ui.ownership, copy(project.ownership, language)],
-            [ui.outcome, copy(project.outcome, language)],
+            [ui.architecture, copy(project.architecture, language)],
+            [ui.hardProblems, copy(project.hardProblems, language)],
+            [ui.result, copy(project.result, language)],
           ].map(([label, value]) => (
             <div key={label} className="grid gap-2 border-b border-border py-5 last:border-b-0 sm:grid-cols-[120px_1fr] sm:gap-6">
               <dt className="font-mono-code text-[10px] uppercase text-muted-foreground">{label}</dt>
@@ -107,7 +112,7 @@ const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowP
       </motion.div>
 
       <motion.div
-        initial={reducedMotion ? false : { opacity: 0, y: 32, scale: 0.985 }}
+        initial={false}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
@@ -120,12 +125,11 @@ const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowP
 };
 
 const PublicProjectCard = ({ project, language, index }: { project: PublicProject; language: Language; index: number }) => {
-  const reducedMotion = useReducedMotion();
   const ui = labels[language];
 
   return (
     <motion.article
-      initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={{ delay: (index % 3) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -178,7 +182,6 @@ const PublicProjectCard = ({ project, language, index }: { project: PublicProjec
 
 const ProjectsSection = () => {
   const { lang } = useLanguage();
-  const reducedMotion = useReducedMotion();
   const ui = labels[lang];
 
   return (
@@ -201,7 +204,6 @@ const ProjectsSection = () => {
               project={project}
               index={index}
               language={lang}
-              reducedMotion={reducedMotion}
             />
           ))}
         </div>
