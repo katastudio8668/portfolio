@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useRef, ReactNode } from "react";
+import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -41,11 +41,11 @@ const MagneticButton = ({ children, className = "", as: Tag = "button", ...props
       className="inline-block"
     >
       {Tag === "a" ? (
-        <a className={className} {...(props as any)}>
+        <a className={className} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}>
           {children}
         </a>
       ) : (
-        <button className={className} {...(props as any)}>
+        <button className={className} {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}>
           {children}
         </button>
       )}

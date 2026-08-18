@@ -22,7 +22,7 @@ const FallingSticker = ({ sticker, onLand }: { sticker: Sticker; onLand: (id: nu
   const [hasLanded, setHasLanded] = useState(false);
   const [landedPosition, setLandedPosition] = useState<{ x: number; y: number } | null>(null);
 
-  const handleDragEnd = (_: any, info: PanInfo) => {
+  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     setIsDragging(false);
     setHasLanded(true);
     setLandedPosition({ x: info.point.x, y: info.point.y });

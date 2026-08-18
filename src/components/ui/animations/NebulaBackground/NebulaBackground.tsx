@@ -50,7 +50,8 @@ export const NebulaBackground = ({
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!mountRef.current) return;
+    const mountNode = mountRef.current;
+    if (!mountNode) return;
 
     /* =====================
       BASIC SETUP
@@ -79,7 +80,7 @@ export const NebulaBackground = ({
       renderer.setClearColor(scene.fog.color, opacity || 0.0001);
     }
 
-    mountRef.current.appendChild(renderer.domElement);
+    mountNode.appendChild(renderer.domElement);
 
     /* =====================
       POST PROCESSING
@@ -208,7 +209,7 @@ export const NebulaBackground = ({
 
       if (firstFrame) {
         firstFrame = false;
-        mountRef.current?.classList.add("is-visible");
+        mountNode.classList.add("is-visible");
       }
     };
 
@@ -231,7 +232,9 @@ export const NebulaBackground = ({
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
       renderer.dispose();
-      mountRef.current?.removeChild(renderer.domElement);
+      if (renderer.domElement.parentNode === mountNode) {
+        mountNode.removeChild(renderer.domElement);
+      }
     };
   }, [width, height, opacity, colorSet, transparent, smoke, stars, colorSmokes, thickness]);
 
