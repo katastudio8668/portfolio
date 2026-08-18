@@ -1,12 +1,9 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Mail, Phone, Globe, MapPin, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import MagneticButton from "./MagneticButton";
 
 const ContactSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   const contactInfo = [
@@ -43,12 +40,12 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="section-padding relative" ref={ref}>
+    <section id="contact" className="section-padding relative">
       
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
@@ -57,8 +54,8 @@ const ContactSection = () => {
           </h2>
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full mb-6"
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
           <p className="text-muted-foreground text-lg">{t("contact.subtitle")}</p>
@@ -68,8 +65,8 @@ const ContactSection = () => {
           {contactInfo.map((item, index) => (
             <motion.div
               key={item.labelKey}
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              initial={false}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.5, delay: index * 0.1, type: "spring" }}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
             >
@@ -111,8 +108,8 @@ const ContactSection = () => {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mt-12 text-center"
         >

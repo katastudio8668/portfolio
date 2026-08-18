@@ -1,5 +1,4 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { Smartphone, Globe, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -9,6 +8,7 @@ export interface Project {
   name: string;
   statusKey: string;
   descKey: string;
+  impactKey?: string;
   tech: string[];
   role: string;
   year: string;
@@ -19,9 +19,10 @@ export interface Project {
   highlights?: string[];
   teamSize?: string;
   thumbnail?: string;
+  featured?: boolean;
 }
 
-export const statusColorMap: Record<string, string> = {
+const statusColorMap: Record<string, string> = {
   "projects.status.developing": "bg-primary/20 text-primary",
   "projects.status.completed": "bg-green-500/20 text-green-400",
   "projects.status.paused": "bg-accent/20 text-accent",
@@ -35,19 +36,18 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const { t } = useLanguage();
-  const cardRef = useRef(null);
-  const isInView = useInView(cardRef, { once: false, margin: "-50px" });
 
   return (
     <motion.div
-      ref={cardRef}
       layout
-      initial={{ opacity: 0, y: 50, scale: 0.9 }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.9 }}
+      initial={false}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.5, delay: index * 0.06, type: "spring", stiffness: 80 }}
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
-      className="glass-card group overflow-hidden flex flex-col"
+      className={`glass-card group overflow-hidden flex flex-col ${
+        project.featured ? "border-primary/40 shadow-[0_22px_80px_-55px_hsl(var(--primary)/0.9)]" : ""
+      }`}
     >
       {/* Thumbnail */}
       {project.thumbnail && (
@@ -98,9 +98,16 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-start justify-between mb-3">
-          <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
-            {project.name}
-          </h3>
+          <div>
+            {project.featured && (
+              <span className="mb-2 inline-flex rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 text-[10px] font-mono-code uppercase tracking-widest text-accent">
+                {t("projects.featured")}
+              </span>
+            )}
+            <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+              {project.name}
+            </h3>
+          </div>
           {!project.thumbnail && (
             <span
               className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${
@@ -115,6 +122,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         <p className="text-sm text-muted-foreground mb-4 leading-relaxed flex-1">
           {t(project.descKey)}
         </p>
+
+        {project.impactKey && (
+          <div className="mb-4 rounded-md border border-primary/15 bg-primary/5 px-3 py-2 text-xs leading-relaxed text-foreground/85">
+            <span className="font-semibold text-primary">{t("projects.impact")}</span>{" "}
+            {t(project.impactKey)}
+          </div>
+        )}
 
         {project.demoVideoUrl && (
           <div className="mb-4 overflow-hidden rounded-lg border border-border bg-secondary/20">

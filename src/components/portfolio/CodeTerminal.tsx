@@ -1,10 +1,10 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 const codeLines = [
   { text: "const developer = {", color: "text-primary" },
   { text: '  name: "Tài Trần",', color: "text-accent" },
-  { text: '  role: "Senior Web Dev",', color: "text-accent" },
+  { text: '  role: "Senior Frontend Engineer",', color: "text-accent" },
   { text: "  experience: 9,", color: "text-muted-foreground" },
   { text: "  skills: [", color: "text-primary" },
   { text: '    "React", "TypeScript",', color: "text-accent" },
@@ -15,33 +15,25 @@ const codeLines = [
 ];
 
 const CodeTerminal = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const [visibleLines, setVisibleLines] = useState(0);
 
   useEffect(() => {
-    if (isInView) {
-      setVisibleLines(0);
-      const interval = setInterval(() => {
-        setVisibleLines((prev) => {
-          if (prev >= codeLines.length) {
-            clearInterval(interval);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }, 150);
-      return () => clearInterval(interval);
-    } else {
-      setVisibleLines(0);
-    }
-  }, [isInView]);
+    const interval = setInterval(() => {
+      setVisibleLines((prev) => {
+        if (prev >= codeLines.length) {
+          clearInterval(interval);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 150);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, x: -60, rotate: -3 }}
-      animate={isInView ? { opacity: 1, x: 0, rotate: 0 } : {}}
+      initial={false}
+      animate={{ opacity: 1, x: 0, rotate: 0 }}
       transition={{ duration: 0.8, delay: 0.2, type: "spring" }}
       className="relative group"
     >

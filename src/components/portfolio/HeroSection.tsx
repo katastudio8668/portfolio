@@ -3,7 +3,7 @@ import { ArrowDown, Mail, ChevronRight, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { usePalette, palettes } from "@/contexts/PaletteContext";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import heroBg from "@/assets/hero-bg.jpg";
 import avatar from "@/assets/avatar.png";
 import MagneticButton from "./MagneticButton";
@@ -13,62 +13,6 @@ import { cn } from "@/lib/utils";
 import smokeImg from "@/assets/images/smoke.png";
 import starImg from "@/assets/images/background.png";
 import PaletteBurst from "./PaletteBurst";
-
-const TypingText = ({
-  texts,
-  className,
-  disableAnimation = false,
-}: {
-  texts: string[];
-  className?: string;
-  disableAnimation?: boolean;
-}) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (disableAnimation) {
-      setCurrentIndex(0);
-      setIsDeleting(false);
-      setDisplayed(texts[0] || "");
-      return;
-    }
-
-    const current = texts[currentIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayed(current.slice(0, displayed.length + 1));
-          if (displayed.length === current.length) {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          setDisplayed(current.slice(0, displayed.length - 1));
-          if (displayed.length === 0) {
-            setIsDeleting(false);
-            setCurrentIndex((prev) => (prev + 1) % texts.length);
-          }
-        }
-      },
-      isDeleting ? 40 : 80
-    );
-    return () => clearTimeout(timeout);
-  }, [disableAnimation, displayed, isDeleting, currentIndex, texts]);
-
-  return (
-    <span className={className}>
-      {displayed}
-      {!disableAnimation && (
-        <motion.span
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.6, repeat: Infinity }}
-          className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle"
-        />
-      )}
-    </span>
-  );
-};
 
 const HeroSection = () => {
   const isMobile = useIsMobile();
@@ -126,6 +70,12 @@ const HeroSection = () => {
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const proofStats = [
+    { value: "9+", labelKey: "hero.stat.years" },
+    { value: "18+", labelKey: "hero.stat.projects" },
+    { value: "7", labelKey: "hero.stat.team" },
+    { value: "400+", labelKey: "proof.metric.scale" },
+  ];
 
   return (
     <section
@@ -188,7 +138,7 @@ const HeroSection = () => {
 
       {/* Content */}
       <motion.div
-        className=" z-20 relative z-20 text-center max-w-4xl mx-auto px-4"
+        className="relative z-20 text-center max-w-5xl mx-auto px-4 pt-20 pb-24"
         style={{ y: contentY, opacity }}
       >
         <motion.div
@@ -224,8 +174,8 @@ const HeroSection = () => {
             <motion.div
               className="absolute -bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             >
-              <span className="text-[10px] text-muted-foreground font-mono-code whitespace-nowrap bg-background/80 px-2 py-0.5 rounded-full border border-glass-border/30">
-                🎨 click me
+              <span className="text-[10px] text-muted-foreground font-mono-code whitespace-nowrap bg-background/80 px-2 py-0.5 rounded-md border border-glass-border/30">
+                switch palette
               </span>
             </motion.div>
           </div>
@@ -235,7 +185,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-muted-foreground text-lg mb-4 font-mono-code"
+          className="text-muted-foreground text-base md:text-lg mb-4 font-mono-code"
         >
           {t("hero.greeting")}
         </motion.p>
@@ -244,7 +194,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.5, duration: 0.7, type: "spring" }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-gradient-primary"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-gradient-primary leading-none"
         >
           {t("hero.name")}
         </motion.h1>
@@ -255,18 +205,14 @@ const HeroSection = () => {
           transition={{ delay: 0.7, duration: 0.6 }}
           className="text-xl md:text-3xl font-semibold text-foreground mb-2"
         >
-          <TypingText
-            texts={["Senior Web Developer", "Frontend Engineer", "Full-stack Developer", "UI/UX Enthusiast"]}
-            className="text-gradient-accent"
-            disableAnimation={isMobile}
-          />
+          <span className="text-gradient-accent">{t("hero.positioning")}</span>
         </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.9, duration: 0.6 }}
-          className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-muted-foreground text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
         >
           {t("hero.subtitle")}
         </motion.p>
@@ -275,7 +221,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 1.0, duration: 0.5 }}
-          className="mb-8 max-w-3xl mx-auto rounded-2xl border border-primary/40 bg-background/55 px-4 py-4 md:px-6 backdrop-blur-md shadow-[0_0_35px_hsl(var(--primary)/0.2)]"
+          className="mb-8 max-w-4xl mx-auto rounded-lg border border-primary/40 bg-background/60 px-4 py-4 md:px-6 backdrop-blur-md shadow-[0_0_35px_hsl(var(--primary)/0.18)]"
         >
           <p className="text-sm md:text-base text-foreground/95 leading-relaxed">
             {t("hero.vibe.pitch")}
@@ -312,17 +258,13 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.4, duration: 0.6 }}
-          className="mt-16 flex justify-center gap-8 md:gap-16"
+          className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto"
         >
-          {[
-            { value: "9+", labelKey: "hero.stat.years" },
-            { value: "15+", labelKey: "hero.stat.projects" },
-            { value: "400+", labelKey: "hero.stat.team" },
-          ].map((stat, i) => (
+          {proofStats.map((stat, i) => (
             <motion.div
               key={i}
-              className="text-center"
-              whileHover={{ scale: 1.1 }}
+              className="text-center rounded-md border border-border/70 bg-background/50 backdrop-blur-sm px-3 py-4 min-h-[92px]"
+              whileHover={{ y: -4 }}
             >
               <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
               <div className="text-xs text-muted-foreground mt-1">{t(stat.labelKey)}</div>

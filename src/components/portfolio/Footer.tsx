@@ -1,6 +1,5 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Heart, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const portfolioLinks = [
@@ -11,15 +10,12 @@ const portfolioLinks = [
 ];
 
 const Footer = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
   const { t } = useLanguage();
 
   return (
     <motion.footer
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : {}}
+      initial={false}
+      animate={{ opacity: 1 }}
       className="py-12 px-4 relative"
     >
       <div className="max-w-6xl mx-auto">
@@ -35,8 +31,8 @@ const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -3, scale: 1.02 }}
                 className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-secondary/50 border border-border hover:border-primary/30 hover:bg-secondary transition-all group"

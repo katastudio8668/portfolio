@@ -1,5 +1,4 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { MapPin, Clock, Code2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import AnimatedCounter from "./AnimatedCounter";
@@ -8,8 +7,6 @@ import { cn } from "@/lib/utils";
 import CodeTerminal from "./CodeTerminal";
 
 const AboutSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   const stats = [
@@ -22,12 +19,12 @@ const AboutSection = () => {
     <section id="about"
       className={cn(
         "relative overflow-visible",
-      )} ref={ref}>
+      )}>
 
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
@@ -36,8 +33,8 @@ const AboutSection = () => {
           </h2>
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full"
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
         </motion.div>
@@ -50,7 +47,7 @@ const AboutSection = () => {
             <motion.div
               className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-sm z-10"
               initial={{ scale: 0, rotate: -20 }}
-              animate={isInView ? { scale: 1, rotate: 0 } : {}}
+              animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
@@ -64,7 +61,7 @@ const AboutSection = () => {
             <motion.div
               className="absolute -top-3 -left-3 px-4 py-2 rounded-lg bg-accent/10 border border-accent/30 backdrop-blur-sm z-10"
               initial={{ scale: 0, rotate: 20 }}
-              animate={isInView ? { scale: 1, rotate: 0 } : {}}
+              animate={{ scale: 1, rotate: 0 }}
               transition={{ delay: 1, type: "spring", stiffness: 200 }}
               whileHover={{ scale: 1.1 }}
             >
@@ -76,8 +73,8 @@ const AboutSection = () => {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
+            initial={false}
+            animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.4, type: "spring" }}
             className="md:col-span-3"
           >
@@ -90,8 +87,8 @@ const AboutSection = () => {
             </TextReveal>
 
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
+              initial={false}
+              animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
               className="text-muted-foreground leading-relaxed mb-8 text-base"
             >
@@ -102,8 +99,8 @@ const AboutSection = () => {
               {stats.map((stat, index) => (
                 <motion.div
                   key={stat.labelKey}
-                  initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                  animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                  initial={false}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.8 + index * 0.15, type: "spring" }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   className="glass-card-hover p-4 flex items-center gap-3"

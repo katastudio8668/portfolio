@@ -1,48 +1,48 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { Braces, ChartNoAxesCombined, DatabaseZap, GitBranch, Layers3, LockKeyhole, MonitorCog, Rocket } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import TechMarquee from "./TechMarquee";
 
 const skillCategories = [
   {
     titleKey: "skills.frontend",
-    icon: "⚛️",
-    skills: ["React + Vite", "Next.js (App Router, SSR/SSG/ISR, RSC)", "TypeScript", "HTML5 / CSS3"],
+    icon: Braces,
+    skills: ["React + Next.js App Router", "TypeScript", "Reusable UI foundations", "Responsive production UI"],
   },
   {
     titleKey: "skills.architecture",
-    icon: "🏗️",
-    skills: ["Atomic + Layered + Modular design", "Monorepo (PNPM/Turbo)", "Reusable UI libraries", "Micro-frontend"],
+    icon: Layers3,
+    skills: ["Domain/module structure", "Component -> Hook -> Query -> Service", "Shared types", "PNPM/Turbo monorepos"],
   },
   {
     titleKey: "skills.performance",
-    icon: "⚡",
-    skills: ["Lighthouse & Web Vitals", "Virtualization", "React Profiler", "Code Splitting & Lazy Loading"],
+    icon: Rocket,
+    skills: ["Large-data rendering", "Code splitting", "React Profiler", "Loading/empty/error states"],
   },
   {
     titleKey: "skills.state",
-    icon: "🔄",
-    skills: ["Redux / Redux Saga", "Mobx", "TanStack Query", "Zustand"],
+    icon: DatabaseZap,
+    skills: ["TanStack Query", "Redux / Redux Saga", "MobX", "API service layers"],
   },
   {
     titleKey: "skills.design",
-    icon: "🎨",
-    skills: ["Tailwind CSS", "shadcn/ui", "Ant Design", "MUI / Mantine"],
+    icon: MonitorCog,
+    skills: ["Admin dashboards", "Tables / filters / forms", "Ant Design / Mantine", "Tailwind / shadcn/ui"],
   },
   {
     titleKey: "skills.backend",
-    icon: "🗄️",
-    skills: ["NestJS / Node.js", "PostgreSQL / MongoDB", "REST / GraphQL", "Docker / Microservices"],
+    icon: ChartNoAxesCombined,
+    skills: ["NestJS / Node.js", ".NET Core", "PostgreSQL / MongoDB", "Reports & operational workflows"],
   },
   {
     titleKey: "skills.realtime",
-    icon: "📊",
-    skills: ["WebSocket / SSE", "Recharts", "Web3 / Blockchain", "Cheerio Crawler"],
+    icon: LockKeyhole,
+    skills: ["JWT / refresh token", "RBAC", "Route/permission guards", "Branch-level data separation"],
   },
   {
     titleKey: "skills.devops",
-    icon: "🚀",
-    skills: ["GitHub / GitLab CI/CD", "Docker", "Vercel / Google Cloud", "Koyeb"],
+    icon: GitBranch,
+    skills: ["GitHub / GitLab", "Docker", "Vercel / Google Cloud", "Technical handover"],
   },
 ];
 
@@ -75,17 +75,15 @@ const skillItemVariants = {
 };
 
 const SkillsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   return (
-    <section id="skills" className="section-padding relative" ref={ref}>
+    <section id="skills" className="section-padding relative">
       
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
@@ -94,8 +92,8 @@ const SkillsSection = () => {
           </h2>
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full"
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
         </motion.div>
@@ -104,8 +102,8 @@ const SkillsSection = () => {
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
           variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={false}
+          animate="visible"
         >
           {skillCategories.map((category) => (
             <motion.div
@@ -124,7 +122,9 @@ const SkillsSection = () => {
 
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="text-xl">{category.icon}</span>
+                  <span className="w-9 h-9 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center">
+                    <category.icon size={18} className="text-primary" />
+                  </span>
                   <h3 className="text-sm font-semibold text-primary uppercase tracking-wider font-mono-code">
                     {t(category.titleKey)}
                   </h3>

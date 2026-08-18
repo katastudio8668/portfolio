@@ -1,5 +1,4 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 interface TechItem {
   name: string;
@@ -79,14 +78,10 @@ const MarqueeRow = ({
 };
 
 const TechMarquee = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-50px" });
-
   return (
     <motion.section
-      ref={ref}
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : { opacity: 0 }}
+      initial={false}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
       className="relative py-8 md:py-12 overflow-hidden"
     >

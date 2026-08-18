@@ -1,5 +1,5 @@
-import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ProjectCard, { type Project, type ProjectCategory } from "./ProjectCard";
 
@@ -20,6 +20,7 @@ const projects: Project[] = [
     name: "Kata Shop Rental Management",
     statusKey: "projects.status.developing",
     descKey: "project.kataShop.desc",
+    impactKey: "project.kataShop.impact",
     tech: [
       "Next.js 16",
       "React 19",
@@ -32,9 +33,9 @@ const projects: Project[] = [
     role: "Full-stack Developer (AI-assisted)",
     year: "2026",
     url: "https://kata-shop.vercel.app/",
-    demoVideoUrl: "https://www.youtube.com/embed/AQYxZCyoE7o?si=327wgazZ7DQKEyiL",
     categories: ["web", "ai"],
     highlights: ["V1 in 6 days", "Admin + Showroom", "Inventory + Orders + Payments"],
+    featured: true,
   },
   {
     name: "Xeleb Landing",
@@ -52,6 +53,7 @@ const projects: Project[] = [
     name: "Finance Manager",
     statusKey: "projects.status.developing",
     descKey: "project.finance.desc",
+    impactKey: "project.finance.impact",
     tech: ["React Native", "Next.js", "PostgreSQL"],
     role: "Full-stack Developer",
     year: "2024",
@@ -60,6 +62,7 @@ const projects: Project[] = [
     categories: ["web", "mobile"],
     highlights: ["Cross-platform", "Google Play", "Cloud sync"],
     thumbnail: financeThumb,
+    featured: true,
   },
   {
     name: "Kata Makeup",
@@ -77,12 +80,14 @@ const projects: Project[] = [
     name: "Auvenir",
     statusKey: "projects.status.completed",
     descKey: "project.auvenir.desc",
+    impactKey: "project.auvenir.impact",
     tech: ["ReactJS", "Redux", ".Net Core", "Docker", "MS SQL"],
     role: "Full-stack Developer",
     year: "2019 - 2023",
     categories: ["web"],
     highlights: ["Team 400+", "35 months", "Microservices"],
     teamSize: "400+",
+    featured: true,
   },
   {
     name: "Flymore",
@@ -99,12 +104,14 @@ const projects: Project[] = [
     name: "0xtool",
     statusKey: "projects.status.completed",
     descKey: "project.0xtool.desc",
+    impactKey: "project.0xtool.impact",
     tech: ["ReactJS", "MUI", "Mobx", "Web3"],
     role: "Frontend Developer",
     year: "2022 - 2024",
     categories: ["web", "blockchain"],
     highlights: ["$200K Google Cloud", "On-chain analytics"],
     teamSize: "2",
+    featured: true,
   },
   {
     name: "Goat Games",
@@ -251,8 +258,6 @@ const filterCategories: { labelKey: string; value: ProjectCategory }[] = [
 ];
 
 const ProjectsSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const { t } = useLanguage();
 
@@ -260,35 +265,40 @@ const ProjectsSection = () => {
     activeCategory === "all"
       ? projects
       : projects.filter((p) => p.categories.includes(activeCategory));
+  const featuredProjects = projects.filter((project) => project.featured);
+  const archiveProjects = projects.filter((project) => !project.featured);
 
   return (
-    <section id="projects" className="section-padding relative overflow-visible" ref={ref}>
-      <div className="relative z-[10]"
+    <section id="projects" className="section-padding relative overflow-hidden">
+      <div className="pointer-events-none absolute left-1/2 top-0 z-[1] hidden -translate-x-1/2 opacity-45 lg:block"
         style={{
-          transform: "rotateX(75deg) translateY(-500px)"
+          transform: "translate(-50%, -42%) rotateX(70deg)"
         }}
       >
         <OrbitPlanetsRunner />
       </div>
       <div className="max-w-6xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
           <motion.h2
             className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            initial={false}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, type: "spring" }}
           >
             {t("projects.title")}
           </motion.h2>
+          <p className="max-w-3xl mx-auto text-sm md:text-base text-muted-foreground leading-relaxed mb-7">
+            {t("projects.subtitle")}
+          </p>
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full mb-8"
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
 
@@ -297,8 +307,8 @@ const ProjectsSection = () => {
               <motion.button
                 key={cat.value}
                 onClick={() => setActiveCategory(cat.value)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + i * 0.05 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -314,13 +324,41 @@ const ProjectsSection = () => {
           </div>
         </motion.div>
 
-        <AnimatePresence mode="popLayout">
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredProjects.map((project, index) => (
-              <ProjectCard key={project.name} project={project} index={index} />
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        {activeCategory === "all" ? (
+          <>
+            <AnimatePresence mode="popLayout">
+              <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {featuredProjects.map((project, index) => (
+                  <ProjectCard key={project.name} project={project} index={index} />
+                ))}
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-14 mb-6 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-xl md:text-2xl font-bold text-foreground">{t("projects.archive.title")}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{t("projects.archive.subtitle")}</p>
+              </div>
+              <span className="hidden sm:inline-flex rounded-md border border-border bg-secondary/40 px-3 py-1 text-xs text-muted-foreground">
+                {archiveProjects.length} {t("projects.archive.count")}
+              </span>
+            </div>
+
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {archiveProjects.map((project, index) => (
+                <ProjectCard key={project.name} project={project} index={index} />
+              ))}
+            </motion.div>
+          </>
+        ) : (
+          <AnimatePresence mode="popLayout">
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredProjects.map((project, index) => (
+                <ProjectCard key={project.name} project={project} index={index} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
     </section>
   );

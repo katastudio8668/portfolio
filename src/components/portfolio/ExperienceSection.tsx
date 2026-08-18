@@ -1,4 +1,4 @@
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Briefcase, GraduationCap, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -81,8 +81,6 @@ const experiences: ExperienceItem[] = [
 
 const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) => {
   const { t } = useLanguage();
-  const cardRef = useRef(null);
-  const isCardInView = useInView(cardRef, { once: false, margin: "-80px" });
   const isLeft = index % 2 === 0;
   const displayPeriod = exp.period.endsWith(" ")
     ? exp.period + t("experience.present")
@@ -90,9 +88,8 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
 
   return (
     <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
-      animate={isCardInView ? { opacity: 1, x: 0 } : { opacity: 0, x: isLeft ? -60 : 60 }}
+      initial={false}
+      animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6, delay: 0.1, type: "spring" as const, stiffness: 80 }}
       className={`relative flex items-start mb-8 ${
         isLeft ? "md:flex-row" : "md:flex-row-reverse"
@@ -101,13 +98,13 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
       {/* Timeline dot - centered on the line */}
       <motion.div
         className="absolute left-6 md:left-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background -translate-x-1/2 mt-6 z-10"
-        initial={{ scale: 0 }}
-        animate={isCardInView ? { scale: 1 } : { scale: 0 }}
+        initial={false}
+        animate={{ scale: 1 }}
         transition={{ delay: 0.2, type: "spring" as const, stiffness: 300 }}
       >
         <motion.div
           className="absolute inset-0.5 rounded-full bg-primary"
-          animate={isCardInView ? { scale: [0, 1.5, 1] } : { scale: 0 }}
+          animate={{ scale: [0, 1.5, 1] }}
           transition={{ delay: 0.4, duration: 0.4 }}
         />
       </motion.div>
@@ -124,8 +121,8 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
           {/* Decorative line */}
           <motion.div
             className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0"
-            initial={{ scaleX: 0 }}
-            animate={isCardInView ? { scaleX: 1 } : { scaleX: 0 }}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           />
 
@@ -154,8 +151,8 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
                 key={i}
                 className="text-xs text-muted-foreground leading-relaxed flex items-start gap-1.5"
                 style={{ justifyContent: isLeft ? "flex-end" : "flex-start" }}
-                initial={{ opacity: 0 }}
-                animate={isCardInView ? { opacity: 1 } : { opacity: 0 }}
+                initial={false}
+                animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 + i * 0.1 }}
               >
                 <ChevronRight size={10} className="text-primary/50 mt-0.5 shrink-0" />
@@ -170,8 +167,6 @@ const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) 
 };
 
 const ExperienceSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: "-100px" });
   const { t } = useLanguage();
 
   const containerRef = useRef(null);
@@ -182,12 +177,12 @@ const ExperienceSection = () => {
   const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section id="experience" className="section-padding relative" ref={ref}>
+    <section id="experience" className="section-padding relative">
       
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
@@ -196,8 +191,8 @@ const ExperienceSection = () => {
           </h2>
           <motion.div
             className="w-20 h-1 bg-primary mx-auto rounded-full"
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+            initial={false}
+            animate={{ scaleX: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
         </motion.div>
