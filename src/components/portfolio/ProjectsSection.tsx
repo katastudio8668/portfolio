@@ -1,364 +1,225 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, ExternalLink, Smartphone } from "lucide-react";
+import type { Language } from "@/contexts/LanguageContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import ProjectCard, { type Project, type ProjectCategory } from "./ProjectCard";
+import {
+  copy,
+  flagshipCaseStudies,
+  publicProjectArchive,
+  type FlagshipCaseStudy,
+  type PublicProject,
+} from "@/data/portfolio";
+import CaseStudyVisual from "./CaseStudyVisual";
 
-// Import thumbnails
-import xelebThumb from "@/assets/projects/xeleb.png";
-import kataThumb from "@/assets/projects/kata.png";
-import financeThumb from "@/assets/projects/finance.png";
-import seoleoThumb from "@/assets/projects/seoleo.png";
-import forwardThumb from "@/assets/projects/4ward.png";
-import nixusThumb from "@/assets/projects/nixus.png";
-import anspaThumb from "@/assets/projects/anspa.png";
-import thansoThumb from "@/assets/projects/thanso.png";
-import vouucacThumb from "@/assets/projects/vouucac.png";
-import { OrbitPlanetsRunner } from "@/components/ui/animations/OrbitPlanetsRunner";
+const labels = {
+  en: {
+    eyebrow: "Selected work",
+    title: "Systems that show how I think.",
+    intro:
+      "Three CV-backed case studies selected for product complexity, ownership, and operational value - not visual novelty alone.",
+    context: "Context",
+    ownership: "What I owned",
+    outcome: "Result",
+    proof: "Evidence signal",
+    privateVisual: "Interactive system map for a private product case study",
+    archiveEyebrow: "Public interface archive",
+    archiveTitle: "Live builds you can inspect.",
+    archiveIntro: "Only currently reachable public deployments are listed here.",
+    open: "Open live website",
+    mobile: "Open mobile app",
+  },
+  vi: {
+    eyebrow: "Dự án tiêu biểu",
+    title: "Những hệ thống thể hiện cách tôi tư duy.",
+    intro:
+      "Ba case study từ CV được chọn vì độ phức tạp sản phẩm, phạm vi sở hữu và giá trị vận hành, không chỉ vì phần nhìn.",
+    context: "Bối cảnh",
+    ownership: "Phần tôi đảm nhiệm",
+    outcome: "Kết quả",
+    proof: "Tín hiệu bằng chứng",
+    privateVisual: "System map tương tác cho case study sản phẩm private",
+    archiveEyebrow: "Kho giao diện public",
+    archiveTitle: "Các bản build có thể kiểm tra trực tiếp.",
+    archiveIntro: "Chỉ những deployment public đang truy cập được mới xuất hiện ở đây.",
+    open: "Mở website",
+    mobile: "Mở ứng dụng mobile",
+  },
+} as const;
 
-const projects: Project[] = [
-  {
-    name: "Kata Shop Rental Management",
-    statusKey: "projects.status.developing",
-    descKey: "project.kataShop.desc",
-    impactKey: "project.kataShop.impact",
-    tech: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Supabase",
-      "Tailwind CSS",
-      "TanStack Query",
-      "MobX",
-    ],
-    role: "Full-stack Developer (AI-assisted)",
-    year: "2026",
-    url: "https://kata-shop.vercel.app/",
-    categories: ["web", "ai"],
-    highlights: ["V1 in 6 days", "Admin + Showroom", "Inventory + Orders + Payments"],
-    featured: true,
-  },
-  {
-    name: "Xeleb Landing",
-    statusKey: "projects.status.completed",
-    descKey: "project.xeleb.desc",
-    tech: ["Next.js", "Tailwind", "Framer Motion", "Responsive"],
-    role: "Frontend Lead",
-    year: "2025",
-    url: "https://xeleb-landing.vercel.app/",
-    categories: ["web", "ai"],
-    highlights: ["Parallax effects", "Complex animations", "High-converting CTA"],
-    thumbnail: xelebThumb,
-  },
-  {
-    name: "Finance Manager",
-    statusKey: "projects.status.developing",
-    descKey: "project.finance.desc",
-    impactKey: "project.finance.impact",
-    tech: ["React Native", "Next.js", "PostgreSQL"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://kata-smart-spend.vercel.app/",
-    mobileUrl: "https://play.google.com/store/apps/details?id=com.vouucac.quanlytaichinh",
-    categories: ["web", "mobile"],
-    highlights: ["Cross-platform", "Google Play", "Cloud sync"],
-    thumbnail: financeThumb,
-    featured: true,
-  },
-  {
-    name: "Kata Makeup",
-    statusKey: "projects.status.developing",
-    descKey: "project.kata.desc",
-    tech: ["Next.js", "Tailwind", "Animation", "SEO"],
-    role: "Frontend Lead",
-    year: "2024 - nay",
-    url: "https://kata.makeup/",
-    categories: ["web"],
-    highlights: ["Modern UI", "SEO optimized", "Booking integration"],
-    thumbnail: kataThumb,
-  },
-  {
-    name: "Auvenir",
-    statusKey: "projects.status.completed",
-    descKey: "project.auvenir.desc",
-    impactKey: "project.auvenir.impact",
-    tech: ["ReactJS", "Redux", ".Net Core", "Docker", "MS SQL"],
-    role: "Full-stack Developer",
-    year: "2019 - 2023",
-    categories: ["web"],
-    highlights: ["Team 400+", "35 months", "Microservices"],
-    teamSize: "400+",
-    featured: true,
-  },
-  {
-    name: "Flymore",
-    statusKey: "projects.status.completed",
-    descKey: "project.flymore.desc",
-    tech: ["ReactJS", "Mantine UI", "NestJS", "PostgreSQL"],
-    role: "Full-stack Developer",
-    year: "2023 - 2024",
-    categories: ["web"],
-    highlights: ["Automated auction", "Optimal pricing"],
-    teamSize: "15-20",
-  },
-  {
-    name: "0xtool",
-    statusKey: "projects.status.completed",
-    descKey: "project.0xtool.desc",
-    impactKey: "project.0xtool.impact",
-    tech: ["ReactJS", "MUI", "Mobx", "Web3"],
-    role: "Frontend Developer",
-    year: "2022 - 2024",
-    categories: ["web", "blockchain"],
-    highlights: ["$200K Google Cloud", "On-chain analytics"],
-    teamSize: "2",
-    featured: true,
-  },
-  {
-    name: "Goat Games",
-    statusKey: "projects.status.completed",
-    descKey: "project.goat.desc",
-    tech: ["ReactJS", "NestJS", "Telegram Bot", "Mobx"],
-    role: "Full-stack Developer",
-    year: "2024",
-    categories: ["web", "blockchain", "mobile"],
-    highlights: ["Telegram mini-app", "Multiple games", "Token airdrop"],
-    teamSize: "2",
-  },
-  {
-    name: "Titan Core",
-    statusKey: "projects.status.completed",
-    descKey: "project.titan.desc",
-    tech: ["ReactJS", "Mantine", "NestJS", "Monorepo"],
-    role: "Frontend Developer",
-    year: "2024",
-    categories: ["web"],
-    highlights: ["Modular architecture", "Private registry"],
-    teamSize: "6",
-  },
-  {
-    name: "Command Center (ISOFH)",
-    statusKey: "projects.status.completed",
-    descKey: "project.command.desc",
-    tech: ["ReactJS", "Ant Design", "Redux"],
-    role: "Frontend Developer",
-    year: "2021 - 2022",
-    categories: ["web"],
-    highlights: ["Hospital management", "Solo module dev"],
-    teamSize: "30",
-  },
-  {
-    name: "CMS/UMS TTT Galaxy",
-    statusKey: "projects.status.developing",
-    descKey: "project.cms.desc",
-    tech: ["Next.js", "Ant Design", "RBAC"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://tttgalaxy-admin.vercel.app/",
-    categories: ["web"],
-    highlights: ["RBAC system", "Analytics dashboard"],
-  },
-  {
-    name: "Vô Ưu Các",
-    statusKey: "projects.status.completed",
-    descKey: "project.vouucac.desc",
-    tech: ["Next.js", "Tailwind", "PostgreSQL", "SSR"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://www.vouucac.com/",
-    mobileUrl: "https://play.google.com/store/apps/details?id=com.vouucac.tinhvancac",
-    categories: ["web", "mobile"],
-    highlights: ["Novel platform", "Google Play app", "SEO optimized"],
-    thumbnail: vouucacThumb,
-  },
-  {
-    name: "AN's Spa",
-    statusKey: "projects.status.paused",
-    descKey: "project.anspa.desc",
-    tech: ["Next.js", "Tailwind", "i18n", "Booking"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://an-spa.vercel.app/",
-    categories: ["web"],
-    highlights: ["Multi-language", "Booking system", "3 branches"],
-    thumbnail: anspaThumb,
-  },
-  {
-    name: "Xem Thần Số",
-    statusKey: "projects.status.paused",
-    descKey: "project.thanso.desc",
-    tech: ["Next.js", "Tailwind", "SEO", "Blog"],
-    role: "Full-stack Developer",
-    year: "2024",
-    url: "https://xem-than-so.vercel.app/",
-    categories: ["web"],
-    highlights: ["Numerology", "E-commerce", "Blog system"],
-    thumbnail: thansoThumb,
-  },
-  {
-    name: "SEOLEO",
-    statusKey: "projects.status.completed",
-    descKey: "project.seoleo.desc",
-    tech: ["Next.js", "Tailwind", "AOS"],
-    role: "Frontend Developer",
-    year: "2022",
-    url: "https://seoleo.vercel.app/",
-    categories: ["web", "blockchain"],
-    thumbnail: seoleoThumb,
-  },
-  {
-    name: "4Ward AI",
-    statusKey: "projects.status.completed",
-    descKey: "project.4ward.desc",
-    tech: ["Next.js", "Tailwind", "Motion"],
-    role: "Frontend Developer",
-    year: "2022",
-    url: "https://4wardai.vercel.app/",
-    categories: ["web", "ai"],
-    thumbnail: forwardThumb,
-  },
-  {
-    name: "Nixus AI",
-    statusKey: "projects.status.completed",
-    descKey: "project.nixus.desc",
-    tech: ["Next.js", "Tailwind", "Lottie"],
-    role: "Frontend Developer",
-    year: "2022",
-    url: "https://nixus.vercel.app/",
-    categories: ["web", "ai"],
-    thumbnail: nixusThumb,
-  },
-  {
-    name: "VN Historical Map",
-    statusKey: "projects.status.developing",
-    descKey: "project.vnmap.desc",
-    tech: ["React", "Mapbox/Leaflet"],
-    role: "Personal",
-    year: "2023",
-    url: "https://vn-historical-map.vercel.app/",
-    categories: ["web"],
-  },
-  {
-    name: "Maestro",
-    statusKey: "projects.status.completed",
-    descKey: "project.maestro.desc",
-    tech: ["ReactJS", "Redux", "Mocha"],
-    role: "Frontend Developer",
-    year: "2017 - 2018",
-    categories: ["web"],
-    teamSize: "20",
-  },
-];
+interface CaseStudyRowProps {
+  project: FlagshipCaseStudy;
+  index: number;
+  language: Language;
+  reducedMotion: boolean | null;
+}
 
-const filterCategories: { labelKey: string; value: ProjectCategory }[] = [
-  { labelKey: "projects.filter.all", value: "all" },
-  { labelKey: "projects.filter.web", value: "web" },
-  { labelKey: "projects.filter.mobile", value: "mobile" },
-  { labelKey: "projects.filter.blockchain", value: "blockchain" },
-  { labelKey: "projects.filter.ai", value: "ai" },
-];
-
-const ProjectsSection = () => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
-  const { t } = useLanguage();
-
-  const filteredProjects =
-    activeCategory === "all"
-      ? projects
-      : projects.filter((p) => p.categories.includes(activeCategory));
-  const featuredProjects = projects.filter((project) => project.featured);
-  const archiveProjects = projects.filter((project) => !project.featured);
+const CaseStudyRow = ({ project, index, language, reducedMotion }: CaseStudyRowProps) => {
+  const ui = labels[language];
+  const contentOrder = index % 2 === 0 ? "lg:order-1" : "lg:order-2";
+  const visualOrder = index % 2 === 0 ? "lg:order-2" : "lg:order-1";
 
   return (
-    <section id="projects" className="section-padding relative overflow-hidden">
-      <div className="pointer-events-none absolute left-1/2 top-0 z-[1] hidden -translate-x-1/2 opacity-45 lg:block"
-        style={{
-          transform: "translate(-50%, -42%) rotateX(70deg)"
-        }}
+    <article className="grid gap-10 border-t border-border py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, x: index % 2 === 0 ? -28 : 28 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className={`order-1 ${contentOrder}`}
       >
-        <OrbitPlanetsRunner />
-      </div>
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12"
-        >
-          <motion.h2
-            className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary"
-            initial={false}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, type: "spring" }}
-          >
-            {t("projects.title")}
-          </motion.h2>
-          <p className="max-w-3xl mx-auto text-sm md:text-base text-muted-foreground leading-relaxed mb-7">
-            {t("projects.subtitle")}
-          </p>
-          <motion.div
-            className="w-20 h-1 bg-primary mx-auto rounded-full mb-8"
-            initial={false}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          />
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono-code text-[10px] uppercase">
+          <span className="text-primary">{project.index} / {copy(project.eyebrow, language)}</span>
+          <span className="text-muted-foreground">{project.period}</span>
+        </div>
+        <h3 className="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
+          {copy(project.title, language)}
+        </h3>
+        <p className="mt-4 text-sm font-medium text-accent">{copy(project.role, language)}</p>
 
-          <div className="flex flex-wrap justify-center gap-2">
-            {filterCategories.map((cat, i) => (
-              <motion.button
-                key={cat.value}
-                onClick={() => setActiveCategory(cat.value)}
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 + i * 0.05 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeCategory === cat.value
-                    ? "bg-primary text-primary-foreground shadow-[0_0_20px_-5px_hsl(var(--primary)/0.5)]"
-                    : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary"
-                }`}
-              >
-                {t(cat.labelKey)}
-              </motion.button>
+        <dl className="mt-9 border-y border-border">
+          {[
+            [ui.context, copy(project.context, language)],
+            [ui.ownership, copy(project.ownership, language)],
+            [ui.outcome, copy(project.outcome, language)],
+          ].map(([label, value]) => (
+            <div key={label} className="grid gap-2 border-b border-border py-5 last:border-b-0 sm:grid-cols-[120px_1fr] sm:gap-6">
+              <dt className="font-mono-code text-[10px] uppercase text-muted-foreground">{label}</dt>
+              <dd className="text-sm leading-relaxed text-foreground/80">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-6 flex items-start gap-3 text-sm text-foreground">
+          <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-primary" />
+          <div>
+            <span className="font-mono-code text-[10px] uppercase text-muted-foreground">{ui.proof}</span>
+            <p className="mt-1">{copy(project.proof, language)}</p>
+          </div>
+        </div>
+
+        <div className="mt-7 flex flex-wrap gap-2">
+          {project.stack.map((item) => (
+            <span key={item} className="border border-border px-3 py-1.5 font-mono-code text-[10px] text-muted-foreground">
+              {item}
+            </span>
+          ))}
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 32, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className={`order-2 ${visualOrder}`}
+      >
+        <CaseStudyVisual visual={project.visual} label={`${ui.privateVisual}: ${copy(project.title, language)}`} />
+      </motion.div>
+    </article>
+  );
+};
+
+const PublicProjectCard = ({ project, language, index }: { project: PublicProject; language: Language; index: number }) => {
+  const reducedMotion = useReducedMotion();
+  const ui = labels[language];
+
+  return (
+    <motion.article
+      initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ delay: (index % 3) * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="group border-t border-border pt-4"
+    >
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="archive-image-reveal relative block aspect-[16/11] overflow-hidden border border-border bg-secondary/30"
+        aria-label={`${ui.open}: ${project.title}`}
+      >
+        <img
+          src={project.image}
+          alt={`${project.title} interface preview`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+        />
+        <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+          <ArrowUpRight size={16} />
+        </span>
+      </a>
+      <div className="flex items-start justify-between gap-4 py-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="text-lg font-semibold text-foreground transition-colors group-hover:text-primary">{project.title}</h3>
+            <span className="font-mono-code text-[10px] text-muted-foreground">{project.year}</span>
+          </div>
+          <p className="mt-1 text-xs font-medium text-accent">{copy(project.role, language)}</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">{copy(project.description, language)}</p>
+          <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono-code text-[9px] uppercase text-muted-foreground">
+            {project.stack.map((item) => <span key={item}>{item}</span>)}
+          </div>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="icon-link" title={ui.open} aria-label={`${ui.open}: ${project.title}`}>
+            <ExternalLink size={15} />
+          </a>
+          {project.mobileUrl ? (
+            <a href={project.mobileUrl} target="_blank" rel="noopener noreferrer" className="icon-link" title={ui.mobile} aria-label={`${ui.mobile}: ${project.title}`}>
+              <Smartphone size={15} />
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
+const ProjectsSection = () => {
+  const { lang } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const ui = labels[lang];
+
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="relative border-b border-border bg-background py-20 md:py-28">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
+        <div className="grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="font-mono-code text-[11px] uppercase text-primary">02 / {ui.eyebrow}</p>
+            <h2 id="projects-title" className="mt-5 max-w-2xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
+              {ui.title}
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground lg:justify-self-end md:text-lg">{ui.intro}</p>
+        </div>
+
+        <div className="mt-14 md:mt-20">
+          {flagshipCaseStudies.map((project, index) => (
+            <CaseStudyRow
+              key={project.id}
+              project={project}
+              index={index}
+              language={lang}
+              reducedMotion={reducedMotion}
+            />
+          ))}
+        </div>
+
+        <div className="mt-10 border-t border-border pt-20 md:mt-16 md:pt-28">
+          <div className="grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="font-mono-code text-[11px] uppercase text-primary">02.B / {ui.archiveEyebrow}</p>
+              <h3 className="mt-5 text-3xl font-semibold text-foreground md:text-5xl">{ui.archiveTitle}</h3>
+            </div>
+            <p className="text-base leading-relaxed text-muted-foreground lg:justify-self-end md:text-lg">{ui.archiveIntro}</p>
+          </div>
+          <div className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {publicProjectArchive.map((project, index) => (
+              <PublicProjectCard key={project.title} project={project} language={lang} index={index} />
             ))}
           </div>
-        </motion.div>
-
-        {activeCategory === "all" ? (
-          <>
-            <AnimatePresence mode="popLayout">
-              <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {featuredProjects.map((project, index) => (
-                  <ProjectCard key={project.name} project={project} index={index} />
-                ))}
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="mt-14 mb-6 flex items-center justify-between gap-4">
-              <div>
-                <h3 className="text-xl md:text-2xl font-bold text-foreground">{t("projects.archive.title")}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{t("projects.archive.subtitle")}</p>
-              </div>
-              <span className="hidden sm:inline-flex rounded-md border border-border bg-secondary/40 px-3 py-1 text-xs text-muted-foreground">
-                {archiveProjects.length} {t("projects.archive.count")}
-              </span>
-            </div>
-
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {archiveProjects.map((project, index) => (
-                <ProjectCard key={project.name} project={project} index={index} />
-              ))}
-            </motion.div>
-          </>
-        ) : (
-          <AnimatePresence mode="popLayout">
-            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProjects.map((project, index) => (
-                <ProjectCard key={project.name} project={project} index={index} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-        )}
+        </div>
       </div>
     </section>
   );

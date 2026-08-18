@@ -1,306 +1,197 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Mail, ChevronRight, Sparkles } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { usePalette, palettes } from "@/contexts/PaletteContext";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { useState, useRef, useCallback } from "react";
-import heroBg from "@/assets/hero-bg.jpg";
-import avatar from "@/assets/avatar.png";
-import MagneticButton from "./MagneticButton";
-import ShinyButton from "./ShinyButton";
-import { NebulaBackground } from "@/components/ui/animations/NebulaBackground/NebulaBackground";
-import { cn } from "@/lib/utils";
-import smokeImg from "@/assets/images/smoke.png";
-import starImg from "@/assets/images/background.png";
-import PaletteBurst from "./PaletteBurst";
+import { candidateProfile, copy, recruiterSignals } from "@/data/portfolio";
+
+const labels = {
+  en: {
+    eyebrow: "Vietnam / Frontend specialist",
+    focus: "Building",
+    projects: "Selected case studies",
+    email: "Email me",
+    visualEyebrow: "Candidate profile",
+    visualStatus: "Profile / 2026",
+    visualTitle: "Tran Thanh Tai",
+    visualMeta: "Vietnam / 9+ years",
+    visualNote: "Senior Frontend Engineer focused on SaaS, admin systems, and data-intensive product UI.",
+    scroll: "Explore proof of work",
+  },
+  vi: {
+    eyebrow: "Việt Nam / Chuyên gia Frontend",
+    focus: "Tập trung",
+    projects: "Xem case study",
+    email: "Gửi email",
+    visualEyebrow: "Hồ sơ ứng viên",
+    visualStatus: "Hồ sơ / 2026",
+    visualTitle: "Trần Thanh Tài",
+    visualMeta: "Việt Nam / 9+ năm",
+    visualNote: "Senior Frontend Engineer tập trung vào SaaS, admin system và product UI xử lý nhiều dữ liệu.",
+    scroll: "Khám phá bằng chứng năng lực",
+  },
+} as const;
 
 const HeroSection = () => {
-  const isMobile = useIsMobile();
-  const { t } = useLanguage();
-  const { currentPalette, cyclePalette } = usePalette();
-  const containerRef = useRef<HTMLElement>(null);
-  const avatarRef = useRef<HTMLDivElement>(null);
-  const [burst, setBurst] = useState<{
-    active: boolean;
-    x: number;
-    y: number;
-    colors: string[];
-    name: string;
-    emoji: string;
-  }>({ active: false, x: 0, y: 0, colors: [], name: "", emoji: "" });
-
-  const handleAvatarClick = useCallback(() => {
-    if (burst.active) return;
-    const newIndex = cyclePalette();
-    if (isMobile) return;
-
-    const el = avatarRef.current;
-    if (!el) return;
-
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-
-    // Get palette colors as CSS hsl strings for particle effects
-    const isLight = document.documentElement.classList.contains("light");
-    const newPalette = palettes[newIndex];
-    const colors = isLight ? newPalette.light : newPalette.dark;
-
-    const colorStrings = [
-      `hsl(${colors.primary})`,
-      `hsl(${colors.accent})`,
-      `hsl(${colors.glowPrimary})`,
-      `hsl(${colors.glowAccent})`,
-    ];
-
-    setBurst({
-      active: true,
-      x: cx,
-      y: cy,
-      colors: colorStrings,
-      name: newPalette.name,
-      emoji: newPalette.emoji,
-    });
-  }, [burst.active, cyclePalette, isMobile]);
-
+  const { lang } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const proofStats = [
-    { value: "9+", labelKey: "hero.stat.years" },
-    { value: "18+", labelKey: "hero.stat.projects" },
-    { value: "7", labelKey: "hero.stat.team" },
-    { value: "400+", labelKey: "proof.metric.scale" },
-  ];
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 44]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 20]);
+  const ui = labels[lang];
 
   return (
     <section
       id="home"
-      ref={containerRef}
-      className="relative h-full min-h-screen flex items-center justify-center overflow-hidden"
+      ref={sectionRef}
+      className="relative overflow-hidden border-b border-border/70 bg-background pt-24 md:pt-28"
     >
-      {!isMobile && (
-        <>
-          <NebulaBackground
-            transparent
-            width={1920}
-            height={1700}
-            className={cn(
-              "absolute top-0 h-[100vh] inset-0 z-[1] overflow-visible",
-              "min-w-[1920px]"
-            )}
-            thickness={20}
-            stars={starImg}
-          />
-          <NebulaBackground
-            transparent
-            width={1920}
-            height={1200}
-            smoke={smokeImg}
-            className={cn(
-              "absolute -top-[500px] h-screen inset-0 z-[1] overflow-visible",
-              "min-w-[1920px] w-[200vw]"
-            )}
-            thickness={20}
-          />
-        </>
-      )}
+      <div className="portfolio-grid absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-px bg-primary/60" aria-hidden="true" />
 
-      {/* Parallax background */}
-      <motion.div className="absolute inset-0 z-[5]" style={{ y: bgY }}>
-        <img src={heroBg} alt="" className="w-full h-full object-cover opacity-60 scale-110" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/50 to-background" />
-      </motion.div>
-
-      {/* Floating particles with variety */}
-      {!isMobile &&
-        [...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className={` z-20 absolute rounded-full ${i % 3 === 0 ? "bg-primary/50 w-1.5 h-1.5" : i % 3 === 1 ? "bg-accent/40 w-1 h-1" : "bg-primary/30 w-0.5 h-0.5"}`}
-            style={{ left: `${Math.random() * 100}%`, top: `${Math.random() * 100}%` }}
-            animate={{
-              y: [0, -(20 + Math.random() * 40), 0],
-              x: [0, (Math.random() - 0.5) * 30, 0],
-              opacity: [0.1, 0.8, 0.1],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 5,
-              repeat: Infinity,
-              delay: Math.random() * 4,
-            }}
-          />
-        ))}
-
-      {/* Content */}
-      <motion.div
-        className="relative z-20 text-center max-w-5xl mx-auto px-4 pt-20 pb-24"
-        style={{ y: contentY, opacity }}
-      >
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
-          className="mb-8 inline-block"
-        >
-          <div className="relative cursor-pointer group" ref={avatarRef} onClick={handleAvatarClick}>
+      <div className="relative mx-auto max-w-[1360px] px-5 md:px-8">
+        <div className="grid gap-12 pb-14 pt-8 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-10">
+          <motion.div style={{ y: textY }} className="max-w-3xl">
             <motion.div
-              className="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-primary/50 glow-primary mx-auto transition-all duration-300 group-hover:border-primary group-active:scale-90"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.9, rotate: 15 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-code text-[11px] uppercase text-muted-foreground"
             >
-              <img src={avatar} alt="Tài Trần" className="w-full h-full object-cover" />
+              <span className="inline-flex items-center gap-2 text-primary">
+                <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+                {ui.eyebrow}
+              </span>
+              <span className="text-border" aria-hidden="true">/</span>
+              <span>{candidateProfile.careerStart} - Present</span>
             </motion.div>
-            {/* Rotating ring */}
-            {!isMobile && (
-              <motion.div
-                className="absolute -inset-3 rounded-full border border-dashed border-primary/30"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              />
-            )}
-            {!isMobile && (
-              <motion.div
-                className="absolute -inset-6 rounded-full border border-dashed border-accent/20"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              />
-            )}
-            {/* Hint tooltip */}
-            <motion.div
-              className="absolute -bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+
+            <motion.h1
+              initial={reducedMotion ? false : { opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-4xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-8xl"
             >
-              <span className="text-[10px] text-muted-foreground font-mono-code whitespace-nowrap bg-background/80 px-2 py-0.5 rounded-md border border-glass-border/30">
-                switch palette
+              {copy(candidateProfile.name, lang)}<span className="text-primary">.</span>
+            </motion.h1>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 border-l-2 border-primary pl-5 md:mt-9 md:pl-7"
+            >
+              <p className="text-xl font-medium text-foreground md:text-2xl">
+                {copy(candidateProfile.role, lang)}
+              </p>
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+                {copy(candidateProfile.summary, lang)}
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.28, duration: 0.6 }}
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
+            >
+              <span className="inline-flex items-center gap-2">
+                <MapPin size={15} className="text-accent" />
+                {copy(candidateProfile.location, lang)}
+              </span>
+              <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
+              <span>
+                <span className="mr-2 text-foreground">{ui.focus}</span>
+                {copy(candidateProfile.focus, lang)}
               </span>
             </motion.div>
-          </div>
-        </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="text-muted-foreground text-base md:text-lg mb-4 font-mono-code"
-        >
-          {t("hero.greeting")}
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.5, duration: 0.7, type: "spring" }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 text-gradient-primary leading-none"
-        >
-          {t("hero.name")}
-        </motion.h1>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          className="text-xl md:text-3xl font-semibold text-foreground mb-2"
-        >
-          <span className="text-gradient-accent">{t("hero.positioning")}</span>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.6 }}
-          className="text-muted-foreground text-base md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
-        >
-          {t("hero.subtitle")}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 1.0, duration: 0.5 }}
-          className="mb-8 max-w-4xl mx-auto rounded-lg border border-primary/40 bg-background/60 px-4 py-4 md:px-6 backdrop-blur-md shadow-[0_0_35px_hsl(var(--primary)/0.18)]"
-        >
-          <p className="text-sm md:text-base text-foreground/95 leading-relaxed">
-            {t("hero.vibe.pitch")}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-        >
-          <ShinyButton
-            as="a"
-            href="#projects"
-            className="text-primary-foreground"
-          >
-            <Sparkles size={16} />
-            {t("hero.cta.projects")}
-            <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-          </ShinyButton>
-          <MagneticButton
-            as="a"
-            href="#contact"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-glass-border bg-glass/40 backdrop-blur-sm text-foreground font-semibold text-sm hover:border-primary/40 transition-all"
-          >
-            <Mail size={18} />
-            {t("hero.cta.contact")}
-          </MagneticButton>
-        </motion.div>
-
-        {/* Stats bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 0.6 }}
-          className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 md:gap-4 max-w-3xl mx-auto"
-        >
-          {proofStats.map((stat, i) => (
             <motion.div
-              key={i}
-              className="text-center rounded-md border border-border/70 bg-background/50 backdrop-blur-sm px-3 py-4 min-h-[92px]"
-              whileHover={{ y: -4 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.36, duration: 0.6 }}
+              className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
-              <div className="text-2xl md:text-3xl font-bold text-primary">{stat.value}</div>
-              <div className="text-xs text-muted-foreground mt-1">{t(stat.labelKey)}</div>
+              <a href="#projects" className="button-primary group">
+                {ui.projects}
+                <ArrowDownRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </a>
+              <a href={`mailto:${candidateProfile.email}`} className="button-secondary group">
+                <Mail size={16} />
+                {ui.email}
+                <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, x: 42, rotate: 1.5 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
+            transition={{ delay: 0.18, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative lg:pl-4"
+          >
+            <div className="work-preview group relative overflow-hidden border border-border bg-card shadow-[0_32px_100px_-56px_hsl(var(--primary)/0.55)]">
+              <div className="flex h-12 items-center justify-between border-b border-border bg-card/95 px-4 font-mono-code text-[10px] uppercase text-muted-foreground md:px-5">
+                <span>{ui.visualEyebrow}</span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+                  {ui.visualStatus}
+                </span>
+              </div>
+              <div className="relative aspect-[4/3] overflow-hidden bg-secondary/30 md:aspect-[16/11]">
+                <motion.img
+                  src="/profile.webp"
+                  alt="Professional portrait of Tran Thanh Tai"
+                  style={{ y: imageY }}
+                  width="800"
+                  height="1000"
+                  fetchPriority="high"
+                  className="h-[112%] w-full object-cover object-[center_34%] saturate-[0.82] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+                <div className="portrait-shade absolute inset-0" aria-hidden="true" />
+              </div>
+              <div className="grid gap-4 border-t border-border bg-card p-5 sm:grid-cols-[1fr_auto] sm:items-end md:p-6">
+                <div>
+                  <p className="text-lg font-semibold text-foreground">{ui.visualTitle}</p>
+                  <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">{ui.visualNote}</p>
+                </div>
+                <span className="font-mono-code text-[10px] uppercase text-accent">{ui.visualMeta}</span>
+              </div>
+            </div>
+            <div className="absolute -bottom-5 -left-2 hidden border border-border bg-background px-4 py-3 font-mono-code text-[10px] uppercase text-muted-foreground md:block lg:-left-1">
+              React / Next.js / TypeScript
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+          {recruiterSignals.map((signal, index) => (
+            <motion.div
+              key={signal.value}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.46 + index * 0.07, duration: 0.5 }}
+              className="grid min-h-[104px] grid-cols-[auto_1fr] items-center gap-4 border-b border-border px-1 py-5 sm:px-5 lg:border-b-0 lg:border-r lg:last:border-r-0"
+            >
+              <span className="text-3xl font-semibold text-primary">{signal.value}</span>
+              <span className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
+                {copy(signal.label, lang)}
+              </span>
             </motion.div>
           ))}
-        </motion.div>
-      </motion.div>
-
-      <motion.button
-        className="z-20 absolute bottom-8 left-1/2 -translate-x-1/2 cursor-pointer"
-        animate={isMobile ? undefined : { y: [0, 12, 0] }}
-        transition={isMobile ? undefined : { duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        onClick={() => {
-          const aboutSection = document.getElementById("projects");
-          if (aboutSection) {
-            aboutSection.scrollIntoView({ behavior: isMobile ? "auto" : "smooth", block: "start" });
-          }
-        }}
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-xs text-muted-foreground font-mono-code tracking-widest uppercase">
-            Scroll
-          </span>
-          <ArrowDown size={20} className="text-primary" />
         </div>
-      </motion.button>
-      {/* Palette burst effect */}
-      <PaletteBurst
-        originX={burst.x}
-        originY={burst.y}
-        colors={burst.colors}
-        active={burst.active}
-        paletteName={burst.name}
-        paletteEmoji={burst.emoji}
-        onComplete={() => setBurst((prev) => ({ ...prev, active: false }))}
-      />
+
+        <a
+          href="#profile"
+          className="group mx-auto flex w-fit items-center gap-3 py-5 font-mono-code text-[10px] uppercase text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {ui.scroll}
+          <ArrowDownRight size={14} className="text-primary transition-transform group-hover:translate-y-0.5" />
+        </a>
+      </div>
     </section>
   );
 };

@@ -1,100 +1,162 @@
-import { motion } from "framer-motion";
-import { ArrowUpRight, BadgeCheck, Boxes, Gauge, ShieldCheck, Users } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Layers3, ShieldCheck, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { careerHighlights, copy } from "@/data/portfolio";
 
-const proofMetrics = [
-  { value: "9+", labelKey: "proof.metric.years", detailKey: "proof.metric.years.detail" },
-  { value: "7", labelKey: "proof.metric.team", detailKey: "proof.metric.team.detail" },
-  { value: "400+", labelKey: "proof.metric.scale", detailKey: "proof.metric.scale.detail" },
-  { value: "6d", labelKey: "proof.metric.mvp", detailKey: "proof.metric.mvp.detail" },
-];
+const sectionCopy = {
+  en: {
+    eyebrow: "Recruiter brief",
+    title: "The frontend work I can own.",
+    intro:
+      "Best fit for teams building operational SaaS where UI quality depends on understanding permissions, data states, business rules, and long-term maintainability.",
+    fit: "Strongest fit",
+    fitValue: "Senior IC / hands-on lead",
+    ownership: "Ownership areas",
+    career: "Recent career snapshot",
+    experienceLink: "Full work experience",
+    projectsLink: "See the systems behind the claims",
+  },
+  vi: {
+    eyebrow: "Tóm tắt cho recruiter",
+    title: "Phạm vi frontend tôi có thể phụ trách.",
+    intro:
+      "Phù hợp nhất với team xây dựng SaaS vận hành, nơi chất lượng UI phụ thuộc vào phân quyền, trạng thái dữ liệu, business rule và khả năng bảo trì dài hạn.",
+    fit: "Vai trò phù hợp",
+    fitValue: "Senior IC / hands-on lead",
+    ownership: "Phạm vi đảm nhiệm",
+    career: "Tóm tắt hành trình gần đây",
+    experienceLink: "Xem đầy đủ kinh nghiệm",
+    projectsLink: "Xem hệ thống đứng sau các bằng chứng",
+  },
+} as const;
 
-const trustAnchors = [
-  { icon: Boxes, titleKey: "proof.anchor.saas.title", descKey: "proof.anchor.saas.desc" },
-  { icon: ShieldCheck, titleKey: "proof.anchor.rbac.title", descKey: "proof.anchor.rbac.desc" },
-  { icon: Gauge, titleKey: "proof.anchor.performance.title", descKey: "proof.anchor.performance.desc" },
-  { icon: Users, titleKey: "proof.anchor.lead.title", descKey: "proof.anchor.lead.desc" },
-];
+const ownershipAreas = [
+  {
+    icon: Layers3,
+    title: {
+      en: "Product UI architecture",
+      vi: "Kiến trúc Product UI",
+    },
+    description: {
+      en: "Domain modules, reusable components, hooks, service layers, shared types, and predictable screen states.",
+      vi: "Domain module, component tái sử dụng, hooks, service layer, shared types và trạng thái màn hình nhất quán.",
+    },
+  },
+  {
+    icon: ShieldCheck,
+    title: {
+      en: "Permissions and data boundaries",
+      vi: "Phân quyền và ranh giới dữ liệu",
+    },
+    description: {
+      en: "JWT and refresh flows, RBAC, route guards, permission-aware UI, and branch or unit-scoped data.",
+      vi: "JWT và refresh flow, RBAC, route guard, UI theo quyền và dữ liệu giới hạn theo chi nhánh hoặc đơn vị.",
+    },
+  },
+  {
+    icon: Users,
+    title: {
+      en: "Cross-functional delivery",
+      vi: "Delivery đa chức năng",
+    },
+    description: {
+      en: "Requirement clarification, FE/BE contract alignment, code review, QA collaboration, and technical handover.",
+      vi: "Làm rõ yêu cầu, thống nhất contract FE/BE, code review, phối hợp QA và bàn giao kỹ thuật.",
+    },
+  },
+] as const;
 
 const CredibilitySection = () => {
-  const { t } = useLanguage();
+  const { lang } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const ui = sectionCopy[lang];
 
   return (
-    <section
-      aria-labelledby="proof-title"
-      className="relative px-4 md:px-8 -mt-16 md:-mt-24 pb-16"
-    >
-      <div className="max-w-6xl mx-auto relative z-20">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="border border-glass-border/70 bg-background/80 backdrop-blur-xl shadow-[0_28px_90px_-45px_hsl(var(--primary)/0.8)] rounded-lg overflow-hidden"
-        >
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-glass-border/60">
-              <div className="flex items-center gap-2 text-primary mb-4">
-                <BadgeCheck size={18} />
-                <span className="font-mono-code text-xs uppercase tracking-[0.28em]">
-                  {t("proof.eyebrow")}
-                </span>
-              </div>
-              <h2 id="proof-title" className="text-2xl md:text-4xl font-bold text-foreground leading-tight">
-                {t("proof.title")}
-              </h2>
-              <p className="mt-4 text-sm md:text-base text-muted-foreground leading-relaxed">
-                {t("proof.subtitle")}
-              </p>
-              <a
-                href="#projects"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-primary transition-colors"
+    <section id="profile" aria-labelledby="profile-title" className="relative border-b border-border bg-card/35 py-20 md:py-28">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:gap-16">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="font-mono-code text-[11px] uppercase text-primary">01 / {ui.eyebrow}</p>
+            <h2 id="profile-title" className="mt-5 max-w-xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
+              {ui.title}
+            </h2>
+          </motion.div>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ delay: 0.08, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:max-w-2xl lg:justify-self-end"
+          >
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">{ui.intro}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <span className="text-muted-foreground">{ui.fit}</span>
+              <span className="h-px w-8 bg-primary" aria-hidden="true" />
+              <span className="font-medium text-foreground">{ui.fitValue}</span>
+            </div>
+          </motion.div>
+        </div>
+
+        <div className="mt-14 grid border-y border-border lg:grid-cols-[1.08fr_0.92fr] md:mt-20">
+          <div className="py-2 lg:border-r lg:border-border lg:pr-12">
+            <p className="py-5 font-mono-code text-[10px] uppercase text-muted-foreground">{ui.ownership}</p>
+            {ownershipAreas.map((area, index) => (
+              <motion.article
+                key={area.title.en}
+                initial={reducedMotion ? false : { opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="group grid gap-4 border-t border-border py-7 sm:grid-cols-[44px_1fr_auto] sm:items-start"
               >
-                {t("proof.cta")}
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
-
-            <div className="p-4 md:p-6">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                {proofMetrics.map((metric, index) => (
-                  <motion.div
-                    key={metric.labelKey}
-                    initial={false}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.12 + index * 0.06, duration: 0.35 }}
-                    className="rounded-md bg-secondary/40 border border-border/70 px-4 py-4 min-h-[132px]"
-                  >
-                    <div className="text-3xl font-bold text-primary">{metric.value}</div>
-                    <div className="mt-2 text-xs font-semibold text-foreground">{t(metric.labelKey)}</div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                      {t(metric.detailKey)}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-3">
-                {trustAnchors.map((anchor, index) => (
-                  <motion.div
-                    key={anchor.titleKey}
-                    initial={false}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.28 + index * 0.06, duration: 0.35 }}
-                    className="rounded-md border border-border/70 bg-card/45 p-4 flex gap-3 min-h-[118px]"
-                  >
-                    <div className="w-10 h-10 rounded-md bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                      <anchor.icon size={18} className="text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-foreground">{t(anchor.titleKey)}</h3>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(anchor.descKey)}</p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+                <span className="flex h-10 w-10 items-center justify-center border border-border text-primary transition-colors group-hover:border-primary">
+                  <area.icon size={18} />
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">{copy(area.title, lang)}</h3>
+                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                    {copy(area.description, lang)}
+                  </p>
+                </div>
+                <span className="hidden font-mono-code text-[10px] text-muted-foreground sm:block">0{index + 1}</span>
+              </motion.article>
+            ))}
+            <a href="#projects" className="group inline-flex items-center gap-2 py-7 text-sm font-semibold text-foreground hover:text-primary">
+              {ui.projectsLink}
+              <ArrowDownRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </a>
           </div>
-        </motion.div>
+
+          <div className="border-t border-border py-2 lg:border-t-0 lg:pl-12">
+            <p className="py-5 font-mono-code text-[10px] uppercase text-muted-foreground">{ui.career}</p>
+            {careerHighlights.slice(0, 3).map((item, index) => (
+              <motion.article
+                key={`${item.period}-${item.company}`}
+                initial={reducedMotion ? false : { opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={{ delay: index * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="border-t border-border py-7"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-semibold text-foreground">{item.company}</h3>
+                  <span className="font-mono-code text-[10px] text-primary">{item.period}</span>
+                </div>
+                <p className="mt-2 text-sm font-medium text-accent">{copy(item.role, lang)}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy(item.summary, lang)}</p>
+              </motion.article>
+            ))}
+            <a href="#experience" className="group inline-flex items-center gap-2 py-7 text-sm font-semibold text-foreground hover:text-primary">
+              {ui.experienceLink}
+              <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

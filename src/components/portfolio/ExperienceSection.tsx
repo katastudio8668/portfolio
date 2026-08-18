@@ -1,219 +1,120 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { GraduationCap } from "lucide-react";
 import { useRef } from "react";
-import { Briefcase, GraduationCap, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { careerHighlights, copy } from "@/data/portfolio";
 
-interface ExperienceItem {
-  period: string;
-  company: string;
-  companyKey?: string;
-  roleKey: string;
-  descKeys: string[];
-  type: "work" | "education";
-}
-
-const experiences: ExperienceItem[] = [
-  {
-    period: "2024 - ",
-    company: "Freelance",
-    roleKey: "exp.freelance2024.role",
-    descKeys: ["exp.freelance2024.d1", "exp.freelance2024.d2", "exp.freelance2024.d3", "exp.freelance2024.d4"],
-    type: "work",
-  },
-  {
-    period: "2023 - 2024",
-    company: "TiTan Technology",
-    roleKey: "exp.titan2023.role",
-    descKeys: ["exp.titan2023.d1", "exp.titan2023.d2", "exp.titan2023.d3"],
-    type: "work",
-  },
-  {
-    period: "2022 - 2023",
-    company: "Freelance",
-    roleKey: "exp.freelance2022.role",
-    descKeys: ["exp.freelance2022.d1", "exp.freelance2022.d2"],
-    type: "work",
-  },
-  {
-    period: "2021 - 2022",
-    company: "ISOFH",
-    roleKey: "exp.isofh.role",
-    descKeys: ["exp.isofh.d1", "exp.isofh.d2", "exp.isofh.d3"],
-    type: "work",
-  },
-  {
-    period: "2019 - 2021",
-    company: "TiTan Technology",
-    roleKey: "exp.titan2019.role",
-    descKeys: ["exp.titan2019.d1", "exp.titan2019.d2", "exp.titan2019.d3"],
-    type: "work",
-  },
-  {
-    period: "2017 - 2018",
-    company: "KoLab LLC / Curio",
-    roleKey: "exp.kolab.role",
-    descKeys: ["exp.kolab.d1", "exp.kolab.d2"],
-    type: "work",
-  },
-  {
-    period: "2016 - 2017",
-    company: "Citynow",
-    roleKey: "exp.citynow.role",
-    descKeys: ["exp.citynow.d1", "exp.citynow.d2"],
-    type: "work",
-  },
-  {
-    period: "2015 - 2016",
-    company: "GameLoft",
-    roleKey: "exp.gameloft.role",
-    descKeys: ["exp.gameloft.d1"],
-    type: "work",
-  },
-  {
+const labels = {
+  en: {
+    eyebrow: "Experience",
+    title: "A career built inside real delivery teams.",
+    intro:
+      "Hands-on frontend depth, enough backend context to make sound boundaries, and leadership experience without leaving implementation behind.",
+    span: "2015 - Present",
+    education: "Education",
+    degree: "B.S. in Software Technology",
+    university: "University of Science, VNU-HCM",
     period: "2011 - 2015",
-    company: "",
-    companyKey: "exp.university.company",
-    roleKey: "exp.university.role",
-    descKeys: ["exp.university.d1", "exp.university.d2"],
-    type: "education",
   },
-];
-
-const ExperienceCard = ({ exp, index }: { exp: ExperienceItem; index: number }) => {
-  const { t } = useLanguage();
-  const isLeft = index % 2 === 0;
-  const displayPeriod = exp.period.endsWith(" ")
-    ? exp.period + t("experience.present")
-    : exp.period;
-
-  return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6, delay: 0.1, type: "spring" as const, stiffness: 80 }}
-      className={`relative flex items-start mb-8 ${
-        isLeft ? "md:flex-row" : "md:flex-row-reverse"
-      }`}
-    >
-      {/* Timeline dot - centered on the line */}
-      <motion.div
-        className="absolute left-6 md:left-1/2 w-4 h-4 rounded-full border-2 border-primary bg-background -translate-x-1/2 mt-6 z-10"
-        initial={false}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.2, type: "spring" as const, stiffness: 300 }}
-      >
-        <motion.div
-          className="absolute inset-0.5 rounded-full bg-primary"
-          animate={{ scale: [0, 1.5, 1] }}
-          transition={{ delay: 0.4, duration: 0.4 }}
-        />
-      </motion.div>
-
-      <div
-        className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${
-          isLeft ? "md:pr-0 md:mr-auto md:text-right" : "md:pl-0 md:ml-auto"
-        }`}
-      >
-        <motion.div
-          className="glass-card-hover p-5 relative overflow-hidden group"
-          whileHover={{ y: -4, transition: { duration: 0.2 } }}
-        >
-          {/* Decorative line */}
-          <motion.div
-            className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0"
-            initial={false}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          />
-
-          <div className={`flex items-center gap-2 mb-2 ${isLeft ? "md:justify-end" : ""}`}>
-            <motion.div
-              whileHover={{ rotate: 10, scale: 1.2 }}
-              transition={{ type: "spring" }}
-            >
-              {exp.type === "education" ? (
-                <GraduationCap size={16} className="text-accent" />
-              ) : (
-                <Briefcase size={16} className="text-primary" />
-              )}
-            </motion.div>
-            <span className="text-xs font-mono-code text-primary">{displayPeriod}</span>
-          </div>
-          
-          <h3 className="text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors duration-300">
-            {exp.companyKey ? t(exp.companyKey) : exp.company}
-          </h3>
-          <p className="text-sm text-accent mb-3">{t(exp.roleKey)}</p>
-          
-          <ul className={`space-y-1.5 ${isLeft ? "md:text-right" : ""}`}>
-            {exp.descKeys.map((key, i) => (
-              <motion.li
-                key={i}
-                className="text-xs text-muted-foreground leading-relaxed flex items-start gap-1.5"
-                style={{ justifyContent: isLeft ? "flex-end" : "flex-start" }}
-                initial={false}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 + i * 0.1 }}
-              >
-                <ChevronRight size={10} className="text-primary/50 mt-0.5 shrink-0" />
-                {t(key)}
-              </motion.li>
-            ))}
-          </ul>
-        </motion.div>
-      </div>
-    </motion.div>
-  );
-};
+  vi: {
+    eyebrow: "Kinh nghiệm",
+    title: "Sự nghiệp được xây dựng trong các team delivery thực tế.",
+    intro:
+      "Frontend chuyên sâu, đủ ngữ cảnh backend để thiết kế boundary hợp lý và có kinh nghiệm lead mà vẫn trực tiếp triển khai.",
+    span: "2015 - Hiện tại",
+    education: "Học vấn",
+    degree: "Cử nhân Công nghệ Phần mềm",
+    university: "Đại học Khoa học Tự nhiên, ĐHQG TP.HCM",
+    period: "2011 - 2015",
+  },
+} as const;
 
 const ExperienceSection = () => {
-  const { t } = useLanguage();
-
-  const containerRef = useRef(null);
+  const { lang } = useLanguage();
+  const reducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
+    target: sectionRef,
+    offset: ["start 0.72", "end 0.7"],
   });
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.25 });
+  const ui = labels[lang];
 
   return (
-    <section id="experience" className="section-padding relative">
-      
-      <div className="max-w-4xl mx-auto relative z-10">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-gradient-primary">
-            {t("experience.title")}
+    <section
+      id="experience"
+      ref={sectionRef}
+      aria-labelledby="experience-title"
+      className="relative border-b border-border bg-card/35 py-20 md:py-28"
+    >
+      <div className="mx-auto grid max-w-[1360px] gap-12 px-5 md:px-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:h-fit">
+          <p className="font-mono-code text-[11px] uppercase text-primary">03 / {ui.eyebrow}</p>
+          <h2 id="experience-title" className="mt-5 max-w-xl text-3xl font-semibold leading-tight text-foreground md:text-5xl">
+            {ui.title}
           </h2>
-          <motion.div
-            className="w-20 h-1 bg-primary mx-auto rounded-full"
-            initial={false}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          />
-        </motion.div>
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground md:text-lg">{ui.intro}</p>
+          <div className="mt-9 flex items-center gap-4">
+            <span className="font-mono-code text-[10px] uppercase text-muted-foreground">{ui.span}</span>
+            <span className="relative h-px flex-1 overflow-hidden bg-border">
+              <motion.span
+                className="absolute inset-0 origin-left bg-primary"
+                style={{ scaleX: reducedMotion ? 1 : progress }}
+              />
+            </span>
+          </div>
+        </div>
 
-        <div className="relative" ref={containerRef}>
-          {/* Static timeline line - centered */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-border/50 -translate-x-1/2 md:-translate-x-1/2" />
-          
-          {/* Animated progress line */}
-          <motion.div
-            className="absolute left-6 md:left-1/2 top-0 w-px bg-gradient-to-b from-primary via-primary to-transparent -translate-x-1/2 md:-translate-x-1/2 origin-top"
-            style={{ height: lineHeight }}
-          />
-
-          {experiences.map((exp, index) => (
-            <ExperienceCard
-              key={`${exp.company || exp.companyKey}-${exp.period}`}
-              exp={exp}
-              index={index}
-            />
+        <div className="border-t border-border">
+          {careerHighlights.map((item, index) => (
+            <motion.article
+              key={`${item.period}-${item.company}`}
+              initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="grid gap-6 border-b border-border py-9 sm:grid-cols-[92px_1fr] md:py-12"
+            >
+              <div>
+                <span className="font-mono-code text-[11px] text-primary">0{index + 1}</span>
+                <p className="mt-3 font-mono-code text-[10px] leading-relaxed text-muted-foreground">{item.period}</p>
+              </div>
+              <div>
+                <div className="grid gap-2 md:grid-cols-[1fr_auto] md:items-start">
+                  <div>
+                    <h3 className="text-2xl font-semibold text-foreground md:text-3xl">{item.company}</h3>
+                    <p className="mt-2 text-sm font-medium text-accent">{copy(item.role, lang)}</p>
+                  </div>
+                  <span className="hidden h-2 w-2 bg-primary md:block" aria-hidden="true" />
+                </div>
+                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {copy(item.summary, lang)}
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {item.highlights[lang].map((highlight) => (
+                    <li key={highlight} className="grid grid-cols-[16px_1fr] gap-3 text-sm leading-relaxed text-foreground/80">
+                      <span className="mt-2 h-px bg-primary" aria-hidden="true" />
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.article>
           ))}
+
+          <div className="grid gap-6 border-b border-border py-9 sm:grid-cols-[92px_1fr] md:py-12">
+            <div className="flex h-10 w-10 items-center justify-center border border-border text-primary">
+              <GraduationCap size={18} />
+            </div>
+            <div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-start">
+              <div>
+                <p className="font-mono-code text-[10px] uppercase text-muted-foreground">{ui.education}</p>
+                <h3 className="mt-3 text-xl font-semibold text-foreground md:text-2xl">{ui.degree}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{ui.university}</p>
+              </div>
+              <span className="font-mono-code text-[10px] text-primary">{ui.period}</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

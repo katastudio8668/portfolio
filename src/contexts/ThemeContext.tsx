@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
 
 export type Theme = "dark" | "light";
 
@@ -13,6 +14,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("dark");
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   const toggleTheme = useCallback(
     (buttonRef: React.RefObject<HTMLButtonElement>) => {
@@ -20,7 +22,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
       const newTheme = theme === "dark" ? "light" : "dark";
       const button = buttonRef.current;
-      if (!button) {
+      if (!button || reducedMotion) {
         setTheme(newTheme);
         document.documentElement.classList.toggle("light", newTheme === "light");
         return;
@@ -45,8 +47,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         pointer-events: none;
         background: ${
           newTheme === "light"
-            ? "radial-gradient(circle at center, hsl(48, 90%, 95%), hsl(45, 80%, 97%))"
-            : "radial-gradient(circle at center, hsl(222, 47%, 8%), hsl(210, 50%, 4%))"
+            ? "hsl(48, 20%, 96%)"
+            : "hsl(120, 7%, 5%)"
         };
         clip-path: circle(0px at ${cx}px ${cy}px);
         transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
@@ -78,7 +80,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         }, 300);
       }, 700);
     },
-    [theme, isTransitioning]
+    [theme, isTransitioning, reducedMotion]
   );
 
   return (

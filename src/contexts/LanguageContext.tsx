@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 export type Language = "vi" | "en";
 
@@ -126,11 +126,11 @@ const translations: Record<Language, Record<string, string>> = {
     "project.kata.desc":
       "Trang landing và booking cho studio Kata Makeup. UI hiện đại, SEO tối ưu và tích hợp booking.",
     "project.kataShop.desc":
-      "Website quản lý thuê quần áo + showroom chọn đồ online. Bản v1 hoàn thành sau 6 ngày với AI hỗ trợ (Vibe code), gồm inventory, đơn thuê, thanh toán, phân quyền và trang showroom public.",
+      "MVP vận hành thuê quần áo với admin và showroom song ngữ, bao gồm inventory, đơn thuê, thanh toán, báo cáo, RBAC và dữ liệu theo chi nhánh.",
     "project.kataShop.impact":
       "Biến workflow thuê đồ ngoài đời thành hệ thống admin + public showroom có phân quyền, dữ liệu chi nhánh và quy trình đơn thuê/thu tiền.",
     "project.auvenir.desc":
-      "Hệ thống hỗ trợ kế toán viên thực hiện quy trình kiểm toán. Quản lý rủi ro và quy trình kiểm toán với team 400+ người.",
+      "Hệ thống hỗ trợ kế toán viên thực hiện quy trình kiểm toán trong môi trường delivery quốc tế nhiều team.",
     "project.auvenir.impact":
       "Đóng góp frontend/platform module trong SaaS quốc tế, phối hợp nhiều team và chuẩn hóa UI/API cho audit workflow dài hạn.",
     "project.flymore.desc":
@@ -190,7 +190,7 @@ const translations: Record<Language, Record<string, string>> = {
     "exp.isofh.d3": "Tối ưu large-data rendering, responsiveness và usability cho admin workflow",
 
     "exp.titan2019.role": "Full-stack Developer",
-    "exp.titan2019.d1": "Phát triển Auvenir - hệ thống kiểm toán với team 400+ người",
+    "exp.titan2019.d1": "Phát triển Auvenir - hệ thống workflow kiểm toán trong môi trường SaaS quốc tế",
     "exp.titan2019.d2": "Xây dựng cả frontend (ReactJS) & backend (.Net Core)",
     "exp.titan2019.d3": "Triển khai microservices, Docker containerization",
 
@@ -327,11 +327,11 @@ const translations: Record<Language, Record<string, string>> = {
     "project.kata.desc":
       "Landing and booking page for Kata Makeup studio. Modern UI, optimized SEO, and integrated booking system.",
     "project.kataShop.desc":
-      "Clothing rental management + online showroom platform. V1 was delivered in 6 days with AI-assisted development (Vibe code), including inventory, rental orders, payments, RBAC, and a public showroom page.",
+      "A bilingual clothing-rental operations MVP with admin and showroom surfaces covering inventory, rental orders, payments, reports, RBAC, and branch-scoped data.",
     "project.kataShop.impact":
       "Translated a real rental workflow into admin + public showroom software with permissions, branch-aware data, rental orders, and payment flows.",
     "project.auvenir.desc":
-      "Audit management system for accountants. Risk management and audit process management with a 400+ person team.",
+      "Audit workflow system for accountants delivered inside a large international, multi-team SaaS environment.",
     "project.auvenir.impact":
       "Contributed frontend/platform modules inside an international SaaS delivery environment, aligning UI and API contracts for long-running audit workflows.",
     "project.flymore.desc":
@@ -391,7 +391,7 @@ const translations: Record<Language, Record<string, string>> = {
     "exp.isofh.d3": "Optimized large-data rendering, responsiveness, and usability for admin workflows",
 
     "exp.titan2019.role": "Full-stack Developer",
-    "exp.titan2019.d1": "Developed Auvenir - audit system with 400+ person team",
+    "exp.titan2019.d1": "Developed Auvenir audit workflows inside an international SaaS delivery environment",
     "exp.titan2019.d2": "Built frontend (ReactJS) & backend (.Net Core)",
     "exp.titan2019.d3": "Implemented microservices, Docker containerization",
 
@@ -417,6 +417,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Language>("en");
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const t = (key: string): string => {
     return translations[lang][key] || key;
