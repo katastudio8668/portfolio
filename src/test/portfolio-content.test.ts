@@ -36,6 +36,13 @@ describe("recruiter-facing portfolio content", () => {
     expect(flagshipCaseStudies[0].proof.en).toContain("in development");
   });
 
+  it("puts the newest personal products first in the public archive", () => {
+    expect(publicProjectArchive.slice(0, 2).map((project) => project.url)).toEqual([
+      "https://gpts-mcp.vercel.app/",
+      "https://novelos-studio.vercel.app/",
+    ]);
+  });
+
   it("includes independently verifiable product proof", () => {
     const tinhVanCac = publicProjectArchive.find((project) => project.title === "Tinh Văn Các");
 

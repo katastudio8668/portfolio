@@ -29,6 +29,7 @@ const labels = {
     archiveIntro: "Only currently reachable public deployments are listed here.",
     open: "Open live website",
     mobile: "Open mobile app",
+    personalProduct: "Personal product",
   },
   vi: {
     eyebrow: "Featured Projects",
@@ -47,6 +48,7 @@ const labels = {
     archiveIntro: "Chỉ những deployment public đang truy cập được mới xuất hiện ở đây.",
     open: "Mở website",
     mobile: "Mở ứng dụng mobile",
+    personalProduct: "Sản phẩm cá nhân",
   },
 } as const;
 
@@ -140,13 +142,29 @@ const PublicProjectCard = ({ project, language, index }: { project: PublicProjec
         className="archive-image-reveal relative block aspect-[16/11] overflow-hidden border border-border bg-secondary/30"
         aria-label={`${ui.open}: ${project.title}`}
       >
-        <img
-          src={project.image}
-          alt={`${project.title} interface preview`}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
-        />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={`${project.title} interface preview`}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+          />
+        ) : (
+          <div className="flex h-full flex-col justify-between bg-secondary/40 p-6 transition-colors duration-500 group-hover:bg-secondary/60">
+            <span className="font-mono-code text-[10px] uppercase tracking-[0.22em] text-primary">
+              {ui.personalProduct}
+            </span>
+            <div>
+              <p className="max-w-[12ch] text-3xl font-semibold leading-tight text-foreground md:text-4xl">
+                {project.title}
+              </p>
+              <p className="mt-3 font-mono-code text-[10px] uppercase text-muted-foreground">
+                {project.stack.slice(0, 2).join(" · ")}
+              </p>
+            </div>
+          </div>
+        )}
         <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
           <ArrowUpRight size={16} />
         </span>

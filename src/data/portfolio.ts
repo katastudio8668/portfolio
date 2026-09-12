@@ -227,13 +227,35 @@ export interface PublicProject {
   role: LocalizedText;
   description: LocalizedText;
   year: string;
-  image: string;
+  image?: string;
   url?: string;
   mobileUrl?: string;
   stack: string[];
 }
 
 export const publicProjectArchive: PublicProject[] = [
+  {
+    title: "MCP Gateway",
+    role: { en: "Independent Product Builder", vi: "Independent Product Builder" },
+    description: {
+      en: "A secure control plane for connecting Custom GPTs to MCP services with runtime tool discovery, Open ID entitlement, and provider credentials kept outside GPT context.",
+      vi: "Control plane bảo mật để kết nối Custom GPT với MCP service, hỗ trợ runtime tool discovery, Open ID entitlement và giữ provider credential ngoài GPT context.",
+    },
+    year: "2026",
+    url: "https://gpts-mcp.vercel.app/",
+    stack: ["MCP", "Custom GPT", "Open ID"],
+  },
+  {
+    title: "NovelOS Studio",
+    role: { en: "Independent Product Builder", vi: "Independent Product Builder" },
+    description: {
+      en: "An author-first story operating system that unifies outlines, canon, chapters, review, publishing, and explicit Local ↔ Cloud synchronization with optional AI assistance.",
+      vi: "Story operating system ưu tiên tác giả, hợp nhất outline, canon, chapter, review, publishing và đồng bộ Local ↔ Cloud có chủ đích với AI là capability tùy chọn.",
+    },
+    year: "2026",
+    url: "https://novelos-studio.vercel.app/",
+    stack: ["AI-native", "Author workflow", "Local / Cloud"],
+  },
   {
     title: "Tinh Văn Các",
     role: { en: "Independent Product Builder", vi: "Independent Product Builder" },
