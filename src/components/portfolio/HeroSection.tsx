@@ -7,28 +7,28 @@ import ProgressiveReveal from "./ProgressiveReveal";
 
 const labels = {
   en: {
-    eyebrow: "Lập Trình Thiên Đạo / Vietnam",
-    focus: "Building",
-    projects: "Featured Projects",
-    email: "Email me",
-    visualEyebrow: "AI-native builder profile",
+    eyebrow: "Senior Technical Dossier / Vietnam",
+    focus: "Current focus",
+    projects: "View case studies",
+    email: "Start a conversation",
+    visualEyebrow: "Editorial portrait / technical profile",
     visualStatus: "Profile / 2026",
-    visualTitle: "Tài Trần",
-    visualMeta: "Vietnam / 10+ years",
+    visualTitle: "AI-NATIVE / PROD ARCHITECTURE",
+    visualMeta: "10+ YEARS / SYSTEMS + PRODUCT",
     visualNote: "AI-native Software Engineer and Product Builder with senior production depth across SaaS, web, mobile, and operational systems.",
-    scroll: "Explore product evidence",
+    scroll: "Read the dossier",
   },
   vi: {
-    eyebrow: "Lập Trình Thiên Đạo / Việt Nam",
-    focus: "Đang xây dựng",
-    projects: "Featured Projects",
-    email: "Gửi email",
-    visualEyebrow: "Hồ sơ AI-native builder",
+    eyebrow: "Hồ sơ kỹ thuật senior / Việt Nam",
+    focus: "Trọng tâm hiện tại",
+    projects: "Xem case study",
+    email: "Bắt đầu trao đổi",
+    visualEyebrow: "Editorial portrait / technical profile",
     visualStatus: "Hồ sơ / 2026",
-    visualTitle: "Tài Trần",
-    visualMeta: "Việt Nam / 10+ năm",
+    visualTitle: "AI-NATIVE / PROD ARCHITECTURE",
+    visualMeta: "10+ NĂM / SYSTEMS + PRODUCT",
     visualNote: "AI-native Software Engineer và Product Builder với năng lực production senior trên SaaS, web, mobile và hệ thống vận hành.",
-    scroll: "Khám phá bằng chứng sản phẩm",
+    scroll: "Đọc hồ sơ kỹ thuật",
   },
 } as const;
 
@@ -36,151 +36,76 @@ const HeroSection = () => {
   const { lang } = useLanguage();
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 44]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 20]);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 28]);
   const ui = labels[lang];
 
   return (
-    <section
-      id="home"
-      ref={sectionRef}
-      className="relative overflow-hidden border-b border-border/70 bg-background pt-24 md:pt-28"
-    >
-      <div className="portfolio-grid absolute inset-0 opacity-50" aria-hidden="true" />
-      <div className="absolute inset-x-0 top-0 h-px bg-primary/60" aria-hidden="true" />
-
-      <div className="relative mx-auto max-w-[1360px] px-5 md:px-8">
-        <div className="grid gap-12 pb-14 pt-8 lg:min-h-[680px] lg:grid-cols-[minmax(0,1.02fr)_minmax(420px,0.98fr)] lg:items-center lg:gap-16 lg:pb-16 lg:pt-10">
-          <motion.div style={{ y: textY }} className="max-w-3xl">
-            <ProgressiveReveal
-              duration={0.5}
-              className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-code text-[11px] uppercase text-muted-foreground"
-            >
+    <section id="home" ref={sectionRef} className="relative overflow-hidden border-b border-[#1f242e] bg-[#0b0d11] pt-16">
+      <div className="portfolio-grid absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8 xl:px-0">
+        <div className="grid gap-12 border-x border-[#1f242e] px-0 pb-12 pt-12 md:pb-16 md:pt-16 lg:min-h-[700px] lg:grid-cols-12 lg:items-center lg:gap-0">
+          <div className="lg:col-span-7 lg:border-r lg:border-[#1f242e] lg:pr-14">
+            <ProgressiveReveal duration={0.45} className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono-code text-[10px] uppercase tracking-[.08em] text-[#606979]">
               <span className="inline-flex items-center gap-2 text-primary">
-                <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+                <span className="h-1 w-1 bg-primary" aria-hidden="true" />
                 {ui.eyebrow}
               </span>
-              <span className="text-border" aria-hidden="true">/</span>
-              <span>{candidateProfile.careerStart} - Present</span>
+              <span>/</span>
+              <span>{candidateProfile.careerStart} — Present</span>
             </ProgressiveReveal>
 
-            <ProgressiveReveal delay={0.06} distance={24} duration={0.64}>
-              <h1 className="max-w-4xl text-5xl font-semibold leading-[0.96] text-foreground md:text-7xl lg:text-8xl">
+            <ProgressiveReveal delay={0.05} distance={18} duration={0.58}>
+              <h1 className="max-w-[11ch] text-[2.75rem] leading-[1.08] tracking-[-.03em] text-foreground sm:text-6xl md:text-[4.5rem] md:leading-[1.05]">
                 {copy(candidateProfile.name, lang)}<span className="text-primary">.</span>
               </h1>
             </ProgressiveReveal>
 
-            <ProgressiveReveal
-              delay={0.12}
-              className="mt-7 border-l-2 border-primary pl-5 md:mt-9 md:pl-7"
-            >
-              <p className="text-xl font-medium text-foreground md:text-2xl">
-                {copy(candidateProfile.role, lang)}
-              </p>
-              <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                {copy(candidateProfile.summary, lang)}
-              </p>
+            <ProgressiveReveal delay={0.1} className="mt-8 max-w-2xl border-l border-primary pl-5">
+              <p className="text-base font-medium text-foreground md:text-lg">{copy(candidateProfile.role, lang)}</p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-[#9ca3af] md:text-base">{copy(candidateProfile.summary, lang)}</p>
             </ProgressiveReveal>
 
-            <ProgressiveReveal
-              delay={0.18}
-              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground"
-            >
-              <span className="inline-flex items-center gap-2">
-                <MapPin size={15} className="text-accent" />
-                {copy(candidateProfile.location, lang)}
-              </span>
-              <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-              <span>
-                <span className="mr-2 text-foreground">{ui.focus}</span>
-                {copy(candidateProfile.focus, lang)}
-              </span>
+            <ProgressiveReveal delay={0.15} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[#9ca3af]">
+              <span className="inline-flex items-center gap-2"><MapPin size={14} className="text-accent" />{copy(candidateProfile.location, lang)}</span>
+              <span className="hidden h-4 w-px bg-[#28303e] sm:block" aria-hidden="true" />
+              <span><span className="mr-2 font-mono-code text-[10px] uppercase tracking-[.08em] text-[#606979]">{ui.focus}</span>{copy(candidateProfile.focus, lang)}</span>
             </ProgressiveReveal>
 
-            <ProgressiveReveal
-              delay={0.24}
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-            >
-              <a href="#projects" className="button-primary group">
-                {ui.projects}
-                <ArrowDownRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-              <a href={`mailto:${candidateProfile.email}`} className="button-secondary group">
-                <Mail size={16} />
-                {ui.email}
-                <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+            <ProgressiveReveal delay={0.2} className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#projects" className="button-primary group">{ui.projects}<ArrowDownRight size={16} /></a>
+              <a href={`mailto:${candidateProfile.email}`} className="button-secondary group"><Mail size={15} />{ui.email}<ArrowUpRight size={14} /></a>
             </ProgressiveReveal>
-          </motion.div>
+          </div>
 
-          <ProgressiveReveal
-            direction="right"
-            delay={0.1}
-            distance={24}
-            duration={0.7}
-            className="relative lg:pl-4"
-          >
-            <div className="work-preview group relative overflow-hidden border border-border bg-card shadow-[0_32px_100px_-56px_hsl(var(--primary)/0.55)]">
-              <div className="flex h-12 items-center justify-between border-b border-border bg-card/95 px-4 font-mono-code text-[10px] uppercase text-muted-foreground md:px-5">
-                <span>{ui.visualEyebrow}</span>
-                <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
-                  {ui.visualStatus}
-                </span>
+          <ProgressiveReveal direction="right" delay={0.08} distance={18} duration={0.6} className="lg:col-span-5 lg:pl-14">
+            <div className="work-preview group overflow-hidden border border-[#28303e] bg-[#11141b]">
+              <div className="flex h-11 items-center justify-between border-b border-[#1f242e] px-4 font-mono-code text-[9px] uppercase tracking-[.08em] text-[#606979]">
+                <span>{ui.visualEyebrow}</span><span className="text-primary">{ui.visualStatus}</span>
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden bg-secondary/30 md:aspect-[16/11]">
-                <motion.img
-                  src="/profile.webp"
-                  alt="Professional portrait of Tài Trần"
-                  style={{ y: imageY }}
-                  width="800"
-                  height="1000"
-                  className="h-[112%] w-full object-cover object-[center_34%] saturate-[0.82] contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.02]"
-                />
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#161b22]">
+                <motion.img src="/profile.webp" alt="Professional portrait of Tài Trần" style={{ y: imageY }} width="800" height="1000" className="h-[106%] w-full object-cover object-[center_34%] grayscale contrast-[1.06] brightness-[.92]" />
                 <div className="portrait-shade absolute inset-0" aria-hidden="true" />
+                <span className="absolute bottom-0 left-0 border-r border-t border-[#28303e] bg-[#0b0d11]/90 px-3 py-2 font-mono-code text-[9px] uppercase tracking-[.08em] text-primary">{ui.visualTitle}</span>
               </div>
-              <div className="grid gap-4 border-t border-border bg-card p-5 sm:grid-cols-[1fr_auto] sm:items-end md:p-6">
-                <div>
-                  <p className="text-lg font-semibold text-foreground">{ui.visualTitle}</p>
-                  <p className="mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">{ui.visualNote}</p>
-                </div>
-                <span className="font-mono-code text-[10px] uppercase text-accent">{ui.visualMeta}</span>
+              <div className="border-t border-[#1f242e] p-5">
+                <p className="text-sm leading-relaxed text-[#9ca3af]">{ui.visualNote}</p>
+                <p className="mt-4 font-mono-code text-[9px] uppercase tracking-[.08em] text-accent">{ui.visualMeta}</p>
               </div>
-            </div>
-            <div className="absolute -bottom-5 -left-2 hidden border border-border bg-background px-4 py-3 font-mono-code text-[10px] uppercase text-muted-foreground md:block lg:-left-1">
-              AI workflows / React / Next.js
             </div>
           </ProgressiveReveal>
         </div>
 
-        <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid border-x border-t border-[#1f242e] sm:grid-cols-2 lg:grid-cols-4">
           {recruiterSignals.map((signal, index) => (
-            <ProgressiveReveal
-              key={signal.value}
-              delay={0.28 + index * 0.05}
-              distance={12}
-              duration={0.46}
-              className="grid min-h-[104px] grid-cols-[auto_1fr] items-center gap-4 border-b border-border px-1 py-5 sm:px-5 lg:border-b-0 lg:border-r lg:last:border-r-0"
-            >
-              <span className="text-3xl font-semibold text-primary">{signal.value}</span>
-              <span className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
-                {copy(signal.label, lang)}
-              </span>
+            <ProgressiveReveal key={signal.value} delay={0.22 + index * 0.04} distance={10} duration={0.4} className="min-h-[112px] border-b border-[#1f242e] px-5 py-5 lg:border-b-0 lg:border-r lg:last:border-r-0">
+              <span className="font-display text-3xl text-primary">{signal.value}</span>
+              <span className="mt-2 block max-w-[190px] text-xs leading-relaxed text-[#9ca3af]">{copy(signal.label, lang)}</span>
             </ProgressiveReveal>
           ))}
         </div>
 
-        <a
-          href="#profile"
-          className="group mx-auto flex w-fit items-center gap-3 py-5 font-mono-code text-[10px] uppercase text-muted-foreground transition-colors hover:text-foreground"
-        >
-          {ui.scroll}
-          <ArrowDownRight size={14} className="text-primary transition-transform group-hover:translate-y-0.5" />
-        </a>
+        <a href="#profile" className="group mx-auto flex w-fit items-center gap-3 py-5 font-mono-code text-[9px] uppercase tracking-[.08em] text-[#606979] transition-colors hover:text-foreground">{ui.scroll}<ArrowDownRight size={13} className="text-primary" /></a>
       </div>
     </section>
   );

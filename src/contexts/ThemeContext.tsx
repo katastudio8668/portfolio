@@ -31,21 +31,13 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       const rect = button.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-
-      // Calculate max radius to cover entire viewport
       const maxRadius = Math.hypot(
         Math.max(cx, window.innerWidth - cx),
-        Math.max(cy, window.innerHeight - cy)
+        Math.max(cy, window.innerHeight - cy),
       );
 
-      const washColor =
-        newTheme === "light"
-          ? "rgba(250, 250, 244, 0.13)"
-          : "rgba(4, 8, 5, 0.15)";
-      const haloColor =
-        newTheme === "light"
-          ? "rgba(148, 242, 53, 0.05)"
-          : "rgba(148, 242, 53, 0.04)";
+      const washColor = newTheme === "light" ? "rgba(246, 243, 234, 0.14)" : "rgba(11, 13, 17, 0.22)";
+      const haloColor = newTheme === "light" ? "rgba(230, 198, 135, 0.05)" : "rgba(45, 212, 191, 0.035)";
 
       const overlay = document.createElement("div");
       overlay.dataset.themeWash = newTheme;
@@ -82,7 +74,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
         setIsTransitioning(false);
       }, 760);
     },
-    [theme, isTransitioning, reducedMotion]
+    [theme, isTransitioning, reducedMotion],
   );
 
   return (
