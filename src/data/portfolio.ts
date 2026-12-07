@@ -131,7 +131,7 @@ export const flagshipCaseStudies: FlagshipCaseStudy[] = [
       en: "Independent product in development — public demo and metrics forthcoming",
       vi: "Sản phẩm độc lập đang phát triển — demo public và metrics sẽ được công bố sau",
     },
-    stack: ["Next.js", "TypeScript", "LLM workflows", "PostgreSQL"],
+    stack: ["TanStack Start", "TypeScript", "LLM workflows", "PostgreSQL"],
     visual: "novelos",
   },
   {
@@ -255,6 +255,17 @@ export const publicProjectArchive: PublicProject[] = [
     year: "2026",
     url: "https://novelos-studio.vercel.app/",
     stack: ["AI-native", "Author workflow", "Local / Cloud"],
+  },
+  {
+    title: "KATA Rental",
+    role: { en: "Independent Product Builder", vi: "Independent Product Builder" },
+    description: {
+      en: "A production SaaS for dress-rental shops: inventory, rental orders, payments (SePay), revenue reports, multi-branch data separation, and RBAC — running live for a real shop.",
+      vi: "SaaS quản lý thuê đồ đang chạy thật cho một cửa hàng: kho hàng, đơn thuê, thanh toán (SePay), báo cáo doanh thu, phân tách dữ liệu đa chi nhánh và RBAC.",
+    },
+    year: "2026",
+    url: "https://tiem-thue-do-vn.vercel.app/",
+    stack: ["Next.js", "NestJS", "Supabase", "PostgreSQL"],
   },
   {
     title: "Tinh Văn Các",
