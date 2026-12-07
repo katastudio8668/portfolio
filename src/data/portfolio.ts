@@ -242,7 +242,7 @@ export const publicProjectArchive: PublicProject[] = [
       vi: "Control plane bảo mật để kết nối Custom GPT với MCP service, hỗ trợ runtime tool discovery, Open ID entitlement và giữ provider credential ngoài GPT context.",
     },
     year: "2026",
-    url: "https://gpts-mcp.vercel.app/",
+    url: "https://kata-mcp.vercel.app/",
     stack: ["MCP", "Custom GPT", "Open ID"],
   },
   {
@@ -253,7 +253,7 @@ export const publicProjectArchive: PublicProject[] = [
       vi: "Story operating system ưu tiên tác giả, hợp nhất outline, canon, chapter, review, publishing và đồng bộ Local ↔ Cloud có chủ đích với AI là capability tùy chọn.",
     },
     year: "2026",
-    url: "https://novelos-studio.vercel.app/",
+    url: "https://novelos-studio-beta.vercel.app/",
     stack: ["AI-native", "Author workflow", "Local / Cloud"],
   },
   {
