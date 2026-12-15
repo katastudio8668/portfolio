@@ -1,16 +1,32 @@
+# Public portfolio: crawlers may fetch and index its public pages.
+User-agent: *
+Allow: /
+
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: ChatGPT-User
 Allow: /
 
-User-agent: *
+User-agent: GPTBot
 Allow: /
 
-Sitemap: https://laptrinhthiendao.vercel.app/sitemap.xml
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://thanhtai-tran.vercel.app/sitemap.xml

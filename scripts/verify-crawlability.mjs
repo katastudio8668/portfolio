@@ -2,10 +2,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const projectRoot = process.cwd();
-const [html, robots, sitemap] = await Promise.all([
+const [html, robots, sitemap, llms] = await Promise.all([
   readFile(path.join(projectRoot, "dist", "index.html"), "utf8"),
   readFile(path.join(projectRoot, "dist", "robots.txt"), "utf8"),
   readFile(path.join(projectRoot, "dist", "sitemap.xml"), "utf8"),
+  readFile(path.join(projectRoot, "dist", "llms.txt"), "utf8"),
 ]);
 
 const requiredHtmlSignals = [
@@ -34,12 +35,26 @@ if (!robots.includes("User-agent: *") || !robots.includes("Allow: /")) {
   missingSignals.push("indexable robots.txt");
 }
 
-if (!robots.includes("Sitemap: https://laptrinhthiendao.vercel.app/sitemap.xml")) {
+if (!robots.includes("Sitemap: https://thanhtai-tran.vercel.app/sitemap.xml")) {
   missingSignals.push("robots sitemap declaration");
 }
 
-if (!sitemap.includes("<loc>https://laptrinhthiendao.vercel.app/</loc>")) {
+if (!sitemap.includes("<loc>https://thanhtai-tran.vercel.app/</loc>")) {
   missingSignals.push("canonical sitemap URL");
+}
+
+for (const crawler of ["OAI-SearchBot", "ChatGPT-User", "GPTBot", "ClaudeBot", "PerplexityBot"]) {
+  if (!robots.includes(`User-agent: ${crawler}`)) {
+    missingSignals.push(`crawler allow rule: ${crawler}`);
+  }
+}
+
+if (!llms.includes("Tài Trần") || !llms.includes("https://thanhtai-tran.vercel.app/")) {
+  missingSignals.push("machine-readable llms.txt");
+}
+
+if ([html, robots, sitemap, llms].some((value) => value.includes("https://laptrinhthiendao.vercel.app"))) {
+  missingSignals.push("legacy canonical domain reference");
 }
 
 if (missingSignals.length > 0) {

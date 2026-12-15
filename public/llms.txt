@@ -1,0 +1,32 @@
+# Tài Trần — AI-native Software Engineer & Product Builder
+
+> Personal portfolio of Tran Thanh Tai (Tài Trần), an independent software engineer and product builder based in Vietnam, with over 10 years of experience.
+
+Canonical website: https://thanhtai-tran.vercel.app/
+Contact: thanhtai.itwork@gmail.com
+Language: English
+Specialties: React, Next.js, TypeScript, SaaS, AI-native workflows, frontend architecture, full-stack product engineering, RBAC, REST APIs, engineering leadership.
+
+## What I do
+
+I turn complex business requirements into production-ready software, with an emphasis on maintainable product architecture, human-in-the-loop AI workflows, dependable data contracts, and end-to-end delivery.
+
+## Selected work
+
+- **NovelOS** — AI-native creative-writing product in active development, with structured context, draft workflows, review, and human approval. Public demo and usage metrics are not yet available.
+- **SaaS Audit Workflow Platform** — Enterprise audit workflow and reusable platform modules.
+- **Hospital Command Center Dashboard** — Real-time operational dashboard for healthcare workflows.
+- **KATA Rental** — Clothing and costume rental management platform.
+
+## Experience
+
+- **Independent / Lập Trình Thiên Đạo (2024–present)** — AI-native Software Engineer / Product Builder.
+- **Titan Technology (2019–2024)** — Team Lead / Platform / Full-stack Engineer; led a seven-person engineering team.
+- **ISOFH (2021–2022)** — Frontend Developer on a hospital command-center product.
+
+## Links
+
+- [Portfolio](https://thanhtai-tran.vercel.app/)
+- [GitHub source](https://github.com/katastudio8668/portfolio)
+
+This file summarizes publicly presented portfolio information for search assistants and other crawlers. For the most up-to-date claims, follow the portfolio's canonical HTML page.
